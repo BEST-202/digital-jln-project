@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JLN Mission">
+  <circle cx="32" cy="32" r="30" fill="#12213f" stroke="#e0a526" stroke-width="2"/>
+  <g stroke="#e0a526" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M32 6v6M32 52v6M6 32h6M52 32h6M13.6 13.6l4.2 4.2M46.2 46.2l4.2 4.2M13.6 50.4l4.2-4.2M46.2 17.8l4.2-4.2"/>
+  </g>
+  <path d="M29 16h6v10h10v6H35v16h-6V32H19v-6h10z" fill="#fbe9b7"/>
+</svg>

@@ -1,0 +1,48 @@
+# Digital JLN Project
+
+Digitalisation de la **Mission Jésus Lumière des Nations (JLN Mission)**.
+
+## Site officiel `jlnmission.org` (dossier `site/`)
+
+Site statique en français : HTML et CSS simples, sans dépendance externe, pour rester rapide sur les connexions mobiles lentes.
+
+| Page | Fichier |
+|---|---|
+| Accueil | `index.html` |
+| Qui sommes-nous (vision, pasteur, croyances) | `a-propos.html` |
+| Nos églises (Kinshasa, Mbanza-Ngungu, Brazzaville) | `eglises.html` |
+| Prédications (ADNJ TV, livres, audio) | `predications.html` |
+| Agenda | `evenements.html` |
+| Soutenir (Mobile Money, diaspora) | `soutenir.html` |
+| Contact (téléphone, WhatsApp, prière) | `contact.html` |
+
+Référencement inclus : titres et descriptions par page, balises Open Graph, données structurées `Church` (schema.org), `sitemap.xml`, `robots.txt`, page 404.
+
+### Aperçu local
+
+Ouvrir `site/index.html` dans un navigateur, ou :
+
+```bash
+cd site && python3 -m http.server 8000
+```
+
+### Mise en ligne sur Hostinger
+
+1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
+2. Sauvegarder puis vider `public_html` (le site Hostinger Horizons actuel doit être désactivé ou remplacé).
+3. Téléverser **le contenu** du dossier `site/` dans `public_html` (y compris `.htaccess`).
+4. Dans Google Search Console, ajouter jlnmission.org et soumettre `https://jlnmission.org/sitemap.xml`.
+
+### Contenu à compléter avec la mission
+
+Les éléments manquants sont signalés sur les pages par un encadré jaune « à compléter ».
+
+- Adresses, responsables et horaires des cultes des trois églises
+- Année de fondation, parcours du Pasteur Lévi Kongolo Kazadi et sa photo
+- Lien de la chaîne YouTube ADNJ TV, vidéo récente et playlists par thème
+- Titres des livres et brochures du pasteur
+- Numéros Mobile Money officiels (M-Pesa, Orange Money, Airtel Money, MTN) et noms des comptes
+- Adresse e-mail officielle et adresse du siège
+- Dates et lieux des prochains événements
+- Confirmer le numéro +243 999 964 995 et les pages Facebook `pasteurlevi` et `terresacree.jln`
+- Valider le résumé « Ce que nous croyons »
