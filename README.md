@@ -11,6 +11,7 @@ Site statique en français : HTML et CSS simples, sans dépendance externe, pour
 | Accueil | `index.html` |
 | Qui sommes-nous (vision, pasteur, croyances) | `a-propos.html` |
 | Nos églises (Kinshasa, Mbanza-Ngungu, Brazzaville) | `eglises.html` |
+| Nos structures (Terre Sacrée, Losambo, Alliance Academy, Allô Grossesse, Clinique de l'âme, Éditions Kenawe, Alliance Méditation du jour) | `structures.html` |
 | Prédications (ADNJ TV, livres, audio) | `predications.html` |
 | Agenda | `evenements.html` |
 | Soutenir (Mobile Money, diaspora) | `soutenir.html` |
@@ -38,7 +39,8 @@ cd site && python3 -m http.server 8000
 Les éléments manquants sont signalés sur les pages par un encadré jaune « à compléter ».
 
 - Adresses, responsables et horaires des cultes des trois églises
-- Année de fondation, parcours du Pasteur Lévi Kongolo Kazadi et sa photo
+- Responsables de chaque structure
+- Parcours du Pasteur Lévi Kongolo Kazadi et sa photo
 - Lien de la chaîne YouTube ADNJ TV, vidéo récente et playlists par thème
 - Titres des livres et brochures du pasteur
 - Numéros Mobile Money officiels (M-Pesa, Orange Money, Airtel Money, MTN) et noms des comptes
