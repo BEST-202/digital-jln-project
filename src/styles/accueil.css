@@ -78,6 +78,12 @@
   .cultes>.lien{margin-top:1.5rem}
 
   /* Les rendez-vous de la semaine ; le prochain est plein. */
+  /* Photos des cultes : la deuxième colonne est calculée pour que rien ne soit coupé. */
+  .vie{padding:clamp(3rem,6vw,5.5rem) var(--spacing-marge) 0}
+  .vie p{margin:1rem 0 0}
+  .photos{--e:1rem;display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 2.5*var(--e))/3);gap:var(--e);margin-top:2.25rem}
+  .photos img{display:block;width:100%;height:auto;border-radius:16px}
+  .photos img:first-child{grid-row:1/3}
   .cultes{background:var(--color-sable)}
   .cultes ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:2.25rem 0 0;padding:0;list-style:none}
   .cultes li{display:flex;flex-direction:column;padding:1.4rem 1.25rem;border-radius:16px;background:var(--color-blanc)}
@@ -125,6 +131,8 @@
     .acces{grid-template-columns:minmax(0,1fr);gap:0;padding-block:.75rem}
     .acces li+li{border-top:1px solid #3f6677}
     .acces a{min-height:72px}
+    .photos{--e:.6rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.75rem}
+    .photos img:first-child{grid-area:1/1/2/3}
     .cultes ul{grid-template-columns:minmax(0,1fr);gap:.6rem;margin-top:1.75rem}
     .cultes li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:1.1rem}
     .cultes li b,.cultes li p{grid-column:1/-1}

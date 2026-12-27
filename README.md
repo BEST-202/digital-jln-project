@@ -71,4 +71,4 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 - Liens de Kenawe, Losambo et Allô Grossesse
 - Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
 - Témoignages, avec l'accord des personnes
-- Photos des cultes et des événements
+- L'accord des personnes visibles sur `culte-assemblee.jpg` (accueil), avant la mise en ligne

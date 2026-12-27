@@ -135,6 +135,12 @@
   .jours li{line-height:1.3;color:var(--color-doux)}
   .jours b{display:block;font-weight:700;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em;color:#1b6f72}
 
+  .matondo{display:grid;grid-template-columns:var(--colonnes);align-items:center;gap:2.5rem var(--gouttiere)}
+  .matondo img{display:block;width:100%;height:auto;border-radius:16px}
+  .matondo p{max-width:52ch;margin:1rem 0 .5rem}
+  .matondo div img{margin-top:1.75rem}
+  @media (max-width:760px){.matondo{grid-template-columns:minmax(0,1fr)}.matondo>img{order:1}}
+
   /* Programmes de la semaine et services : une ligne chacun. */
   .hebdo{display:grid;gap:1.75rem}
   .hebdo>div>p{max-width:34ch;margin:1.25rem 0 .5rem}
