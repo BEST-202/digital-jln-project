@@ -47,6 +47,8 @@ Quand un horaire change, le corriger à quatre endroits : `src/pages/evenements.
 
 Les vidéos mises en avant sont dans `src/pages/index.html` et `src/pages/predications.html` : une ligne par vidéo, avec le lien YouTube, le titre et l'orateur.
 
+Un lien vers `https://www.youtube.com/watch?v=…` ouvre la vidéo dans la page dès que `video` figure dans la ligne `scripts:` de cette page. Les vidéos ne se lancent pas en ouvrant le fichier directement : il faut un serveur (Hostinger, ou `npx serve site`).
+
 ## Mettre en ligne sur Hostinger
 
 1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
@@ -71,4 +73,5 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 - Liens de Kenawe, Losambo et Allô Grossesse
 - Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
 - Témoignages, avec l'accord des personnes
-- L'accord des personnes visibles sur `culte-assemblee.jpg` (accueil), avant la mise en ligne
+- L'accord des personnes visibles sur `culte-assemblee.jpg` (Nos églises) et sur les photos de la consécration (Agenda), avant la mise en ligne
+- Photos et dates des vernissages des Éditions Kenawe et des activités de Losambo

@@ -17,7 +17,7 @@
       const quand = !i && heure >= p.debut ? 'En ce moment' : ['Aujourd’hui', 'Demain'][i] || nomDuJour[0].toUpperCase() + nomDuJour.slice(1);
       const lien = document.getElementById('prochain');
       lien.querySelector('b').textContent = p.nom;
-      lien.querySelector('span span').textContent = `${quand}, ${p.debut}\u00a0h à ${p.fin}\u00a0h${p.lieu || ''}`;
+      lien.querySelector('span span').textContent = `${p.lieu ? quand : 'Dans nos églises, ' + quand.toLowerCase()}, ${p.debut}\u00a0h à ${p.fin}\u00a0h${p.lieu || ''}`;
       document.querySelector(`[data-programme="${cle}"]`).classList.add('suivant');
       break chercher;
     }

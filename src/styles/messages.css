@@ -9,3 +9,18 @@
   .messages .ic{flex:none;display:block;width:1.75rem;height:1.75rem;fill:var(--fort,var(--color-petrole))}
   .messages a:hover b{text-decoration:underline 1px;text-underline-offset:.25em}
 }
+
+/* Lecteur : la vidéo s'ouvre au-dessus de la page. */
+@layer components{
+  .lecteur{width:min(100vw - 2rem,70rem,(100vh - 11rem)*16/9);max-width:none;margin:auto;padding:0;border:0;border-radius:16px;background:var(--color-encre);color:var(--color-blanc);overflow:hidden}
+  .lecteur::backdrop{background:rgb(10 24 31/.82)}
+  .lecteur .barre{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .6rem .6rem 1.25rem}
+  .lecteur p{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.35}
+  .lecteur button{flex:none;min-height:44px;padding:.5rem 1.1rem;border:0;border-radius:10px;background:var(--color-blanc);color:var(--color-encre);font:600 1rem/1.2 var(--font-sans);cursor:pointer}
+  .lecteur button:hover{background:var(--color-brume)}
+  .lecteur .ecran{position:relative;aspect-ratio:16/9;background:#000}
+  .lecteur iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lecteur .refus{position:absolute;inset:0;display:grid;place-content:center;padding:1.5rem;text-align:center;font-weight:400}
+  .lecteur>a{display:inline-flex;align-items:center;min-height:48px;margin-inline:1.25rem;color:#cfdfe5;text-underline-offset:.3em}
+  .lecteur :focus-visible{outline:3px solid var(--color-or);outline-offset:2px}
+}
