@@ -15,12 +15,14 @@
   --color-or:#e6cb94;
   --color-blanc:#fff;
   --color-bord:#7b929c;
-  --spacing-marge:clamp(1.25rem,5vw,5rem);
+  /* Au-delà de 1240 px de contenu, les marges grandissent : tout reste aligné au centre. */
+  --spacing-marge:max(clamp(1.25rem,5vw,5rem),(100vw - 77.5rem)/2);
   --spacing-bande:clamp(3.5rem,8vw,7rem);
 }
 
 @layer base{
-  :root{color-scheme:light}
+  /* Sur ordinateur, chaque partie suit les deux mêmes colonnes : le titre, puis le contenu. */
+  :root{color-scheme:light;--colonnes:minmax(0,1fr) minmax(0,2fr);--gouttiere:4rem}
   /* Tailwind retire le soulignement des liens : on le garde, sauf indication contraire. */
   a{text-decoration:underline}
 }
@@ -43,7 +45,7 @@
   .pages .appel::after{display:none}
   .pages svg{flex:none;width:1.1em;height:1.1em;fill:currentColor}
   .pages a:not(.appel) svg,.bascule{display:none}
-  /* Huit liens : sous 1180 px, le menu passe derrière le bouton. */
+  /* Huit liens : sous 1280 px, le menu passe derrière le bouton. */
   @media (min-width:1280px) and (max-width:1365px){
     .pages a{padding-inline:.6rem;font-size:1rem}
     .pages a[aria-current]::after{inset-inline:.6rem}

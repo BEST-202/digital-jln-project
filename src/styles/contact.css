@@ -159,6 +159,15 @@
     .clinique form>button{width:auto}
   }
   @media (max-width:360px){.clinique .entete{grid-template-columns:minmax(0,1fr)}.embleme{grid-row:1}}
+
+  /* Ordinateur : le formulaire s'arrête au même bord droit que l'en-tête. */
+  @media (min-width:1025px){
+    h1{font-size:clamp(3.25rem,4.6vw,4rem);letter-spacing:-.02em}
+    .corps{grid-template-columns:calc(var(--spacing-marge) + 25rem) minmax(0,1fr)}
+    .choix{padding:3.5rem 3rem 4rem var(--spacing-marge)}
+    main{padding-left:3rem}
+    main section,#pret{max-width:none}
+  }
 }
 
 @keyframes arrive{from{opacity:0;transform:translate(var(--dx,0),var(--dy,16px))}}
