@@ -1,0 +1,11 @@
+/* Liste de vidéos : le portrait de l'orateur, le titre, le signe de lecture. */
+@layer components{
+  .messages{margin:0;padding:0;list-style:none}
+  .messages a{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;align-items:center;gap:1.1rem;padding-block:.9rem;text-decoration:none}
+  .messages li+li{border-top:1px solid var(--trait,var(--color-filet))}
+  .messages img{display:block;width:4.5rem;height:4.5rem;border-radius:12px;object-fit:cover;background:linear-gradient(#cfdfe5,#f3efe6)}
+  .messages span{font-size:1rem;line-height:1.4;color:var(--pale,var(--color-doux))}
+  .messages b{display:block;margin-bottom:.15rem;font-weight:600;font-size:1.1875rem;line-height:1.3;color:var(--fort,var(--color-encre))}
+  .messages .ic{flex:none;display:block;width:1.75rem;height:1.75rem;fill:var(--fort,var(--color-petrole))}
+  .messages a:hover b{text-decoration:underline 1px;text-underline-offset:.25em}
+}

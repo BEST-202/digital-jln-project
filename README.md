@@ -43,6 +43,10 @@ La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter un
 
 Aperçu local : `cd site && python3 -m http.server 8000`, puis ouvrir http://localhost:8000.
 
+Quand un horaire change, le corriger à quatre endroits : `src/pages/evenements.html`, `src/pages/index.html`, `src/public/assets/js/prochain.js` (prochain programme de l'accueil) et, pour les Cliniques de l'âme, `src/public/assets/js/contact.js`.
+
+Les vidéos mises en avant sont dans `src/pages/index.html` et `src/pages/predications.html` : une ligne par vidéo, avec le lien YouTube, le titre et l'orateur.
+
 ## Mettre en ligne sur Hostinger
 
 1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
@@ -66,3 +70,5 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 - Adresse e-mail officielle et adresse du siège
 - Liens de Kenawe, Losambo et Allô Grossesse
 - Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
+- Témoignages, avec l'accord des personnes
+- Photos des cultes et des événements
