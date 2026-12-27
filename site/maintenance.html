@@ -25,10 +25,11 @@ a{color:inherit}
 h1{margin:0;font-weight:800;font-size:clamp(2.6rem,6vw,5.75rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
 .texte p{max-width:34ch;margin:1.75rem 0 2rem;font-size:clamp(1.125rem,1.5vw,1.3125rem);line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.4rem;border:2px solid var(--encre);font-weight:700;font-size:1.0625rem;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s}
+.actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.1rem;border:2px solid var(--encre);font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s}
 .actions .plein,.actions a:hover{background:var(--encre);color:var(--blanc)}
 .actions .plein:hover{background:var(--blanc);color:var(--encre)}
-.lien{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;font-weight:700;text-decoration:underline 2px;text-underline-offset:.3em}
+.liens{display:flex;flex-wrap:wrap;column-gap:1.75rem;margin-top:1rem}
+.liens a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline 2px;text-underline-offset:.3em}
 .logo{align-self:center;justify-self:end;width:min(100%,62vh);height:auto;fill:var(--blanc);display:block}
 
 footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem 4rem;padding:clamp(1.75rem,3vw,2.5rem) clamp(1.25rem,5vw,5rem);background:var(--encre);color:var(--blanc)}
@@ -62,12 +63,17 @@ footer nav a:hover{color:var(--safran)}
   <p class="nom">Mission Jésus Lumière des Nations</p>
   <div class="texte">
     <h1>Notre site est en maintenance</h1>
-    <p>Nous le mettons à jour et il sera bientôt de nouveau en ligne. En attendant, vous pouvez nous joindre directement.</p>
+    <p>Nous le mettons à jour et il sera bientôt de nouveau en ligne. En attendant, vous pouvez nous écrire ou nous appeler.</p>
     <div class="actions">
-      <a class="plein" href="https://wa.me/243999964995">Écrire sur WhatsApp</a>
-      <a href="tel:+243999964995">Appeler le +243&nbsp;999&nbsp;964&nbsp;995</a>
+      <a class="plein" href="/nous-ecrire.html#rendez-vous">Prendre rendez-vous</a>
+      <a href="/nous-ecrire.html#priere">Demander une prière</a>
+      <a href="/nous-ecrire.html#question">Poser une question</a>
     </div>
-    <a class="lien" href="/qui-sommes-nous.html">Qui sommes-nous</a>
+    <div class="liens">
+      <a href="https://wa.me/243999964995">WhatsApp</a>
+      <a href="tel:+243999964995">+243&nbsp;999&nbsp;964&nbsp;995</a>
+      <a href="/qui-sommes-nous.html">Qui sommes-nous</a>
+    </div>
   </div>
   <!-- Logo JLN. Le script lit ces tracés (commandes M, L, C et Z uniquement) pour calculer les ombres. -->
   <svg class="logo" viewBox="66 62 379.500 320" role="img" aria-label="Logo JLN">

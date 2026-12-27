@@ -36,9 +36,11 @@ cd site && python3 -m http.server 8000
 
 ### Page de maintenance (`site/maintenance.html`)
 
-La page tient dans un seul fichier (police, logo et animation inclus). Elle renvoie vers `site/qui-sommes-nous.html`, qui reste consultable pendant la maintenance.
+La page tient dans un seul fichier (police, logo et animation inclus). Elle renvoie vers `site/qui-sommes-nous.html` et `site/nous-ecrire.html`, qui restent consultables pendant la maintenance.
 
-1. Téléverser `maintenance.html`, `qui-sommes-nous.html` et `.htaccess` dans `public_html`.
+`nous-ecrire.html` contient trois formulaires (rendez-vous, prière, question). Le visiteur envoie lui-même le message depuis WhatsApp ; le site ne stocke rien. Pour changer le numéro ou passer à l'e-mail, modifier `WHATSAPP` ou `EMAIL` au début du script de la page.
+
+1. Téléverser `maintenance.html`, `qui-sommes-nous.html`, `nous-ecrire.html` et `.htaccess` dans `public_html`.
 2. Dans `.htaccess`, retirer le `#` devant les six lignes du bloc « Mode maintenance » : toutes les autres adresses du site affichent alors la page de maintenance, avec le code 503.
 3. Pour rouvrir le site, remettre les `#`.
 
