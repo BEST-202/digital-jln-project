@@ -60,7 +60,7 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 
 ## À compléter avec la mission
 
-- Adresses et horaires des cultes de chaque église
+- Adresse de chaque église, heures du mercredi et du samedi, et villes concernées par les programmes
 - Responsable de Mbanza-Ngungu
 - Moyens officiels pour les dons (Mobile Money, noms des comptes)
 - Adresse e-mail officielle et adresse du siège

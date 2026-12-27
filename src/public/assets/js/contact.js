@@ -51,6 +51,11 @@
 
   // Clinique de l'âme : chaque mardi et jeudi, à partir de demain. Un autre jour : rendez-vous exceptionnel.
   const JOURS_CLINIQUE = [2, 4]; // 0 = dimanche, 2 = mardi, 4 = jeudi
+  // Heures possibles sur rendez-vous. Le mardi avant 15 h, on vient sans rendez-vous.
+  const HEURES = {
+    2: { min: '15:00', max: '', texte: 'Le mardi, à partir de 15\u00a0h.' },
+    4: { min: '08:00', max: '12:00', texte: 'Le jeudi, de 8\u00a0h à 12\u00a0h.' },
+  };
   const SEMAINES = 12;           // nombre de semaines proposées
   const enClair = date => date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const dates = document.getElementById('rdv-dates');
@@ -67,6 +72,7 @@
       name: 'Créneau', value: enClair(date), required: true,
     });
     choix.dataset.nom = 'Jour souhaité';
+    choix.dataset.semaine = date.getDay();
     if (!nombre) choix.dataset.erreur = 'Choisissez un mardi ou un jeudi.';
     const texte = document.createElement('span');
     const numero = document.createElement('b');
@@ -87,8 +93,22 @@
     jour.closest('label').hidden = jour.disabled = !exception.checked;
     document.getElementById('rdv-type-note').hidden = !exception.checked;
   }
-  exception.form.addEventListener('change', choisirType);
+  // L'heure demandée doit tomber dans les heures du jour choisi.
+  const heure = document.getElementById('rdv-heure');
+  const plage = document.getElementById('rdv-plage');
+  const plageGenerale = plage.textContent;
+  function choisirHeures() {
+    const choix = dates.querySelector('input:checked');
+    const h = !exception.checked && choix ? HEURES[choix.dataset.semaine] : null;
+    heure.min = h ? h.min : '';
+    heure.max = h ? h.max : '';
+    heure.dataset.erreur = h ? `${h.texte} Choisissez une heure.` : 'Choisissez une heure.';
+    plage.textContent = exception.checked ? '' : h ? h.texte : plageGenerale;
+    if (heure.value || heure.hasAttribute('aria-invalid')) verifier(heure);
+  }
+  exception.form.addEventListener('change', () => { choisirType(); choisirHeures(); });
   choisirType();
+  choisirHeures();
 
   // Menu des pasteurs : la ligne fermée reprend la photo et le nom du choix en cours.
   const menu = document.querySelector('.pasteurs details');
@@ -146,7 +166,9 @@
       champ.removeAttribute('aria-invalid');
       if (champ.dataset.aide) champ.setAttribute('aria-describedby', champ.dataset.aide);
       else champ.removeAttribute('aria-describedby');
-    } else if (!texte) {
+    } else if (texte) {
+      texte.textContent = champ.dataset.erreur;
+    } else {
       texte = document.createElement('span');
       texte.id = champ.id + '-erreur';
       texte.className = 'erreur';
