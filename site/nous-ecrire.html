@@ -14,7 +14,7 @@
 :root{color-scheme:light;--encre:#16303b;--petrole:#1d4556;--brume:#e6eef1;--sable:#f7f0e6;--filet:#c9d7dc;--doux:#4a626d;--or:#e6cb94;--blanc:#fff;--bord:#7b929c;--titre:"Source Serif",Georgia,"Times New Roman",serif;--marge:clamp(1.25rem,5vw,5rem)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);background:var(--blanc);color:var(--encre);font:400 1.125rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);background:var(--blanc);color:var(--encre);font:400 1.125rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
@@ -23,15 +23,54 @@ h1,h2{font-family:var(--titre);font-weight:560;letter-spacing:-.015em;line-heigh
 h1{font-size:clamp(2.4rem,4.6vw,4.25rem)}
 h2{font-size:clamp(1.8rem,3vw,2.5rem)}
 
+/* En-tête du site, le même sur les trois pages. */
+.haut{position:relative;z-index:5;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem var(--marge);background:var(--blanc);box-shadow:0 1px 0 #d9e3e7;view-transition-name:haut}
+.marque{display:flex;align-items:center;gap:.9rem;color:var(--encre);text-decoration:none}
+.marque svg{flex:none;width:52px;height:auto;fill:var(--petrole)}
+.marque b{display:block;font:560 1.375rem/1.15 var(--titre);letter-spacing:-.01em}
+.marque small{display:block;font-size:.9375rem;line-height:1.3;color:var(--doux)}
+.pages{display:flex;align-items:center;gap:.35rem}
+.pages a{position:relative;display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.5rem 1rem;border-radius:12px;font-weight:500;font-size:1.0625rem;line-height:1.2;color:var(--encre);text-decoration:none;transition:background-color .2s,color .2s}
+.pages a:hover{background:var(--brume)}
+.pages a[aria-current]{font-weight:600;color:var(--petrole)}
+.pages a[aria-current]::after{content:"";position:absolute;inset:auto 1rem .3rem;height:2px;border-radius:2px;background:currentColor}
+.pages .appel{margin-left:.6rem;padding-inline:1.25rem;background:var(--petrole);color:var(--blanc);font-weight:600}
+.pages .appel:hover{background:var(--encre)}
+.pages .appel[aria-current]{color:var(--blanc)}
+.pages .appel::after{display:none}
+.pages svg{flex:none;width:1.1em;height:1.1em;fill:currentColor}
+.pages a:not(.appel) svg,.bascule{display:none}
+@media (max-width:760px){
+  .haut{gap:1rem;padding-block:.7rem}
+  .haut:not(.pret){flex-wrap:wrap}
+  .marque{gap:.75rem}
+  .marque svg{width:46px}
+  .marque b{font-size:1.25rem}
+  .marque small{font-size:.875rem}
+  .pret .bascule{flex:none;display:grid;place-content:center;gap:5px;width:48px;height:48px;min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:var(--brume);cursor:pointer}
+  .bascule i{display:block;width:20px;height:2px;border-radius:2px;background:var(--petrole);transition:transform .3s cubic-bezier(.3,.8,.2,1),opacity .2s}
+  .ouvert .bascule i:first-child{transform:translateY(7px) rotate(45deg)}
+  .ouvert .bascule i:nth-child(2){opacity:0}
+  .ouvert .bascule i:last-child{transform:translateY(-7px) rotate(-45deg)}
+  .pret .pages{position:absolute;inset:100% 0 auto;display:grid;gap:.35rem;padding:.75rem var(--marge) 1.25rem;border-radius:0 0 20px 20px;background:var(--blanc);box-shadow:0 24px 40px -20px rgb(22 48 59/.4);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+  .pret.ouvert .pages{visibility:visible;opacity:1;transform:none}
+  .pret .pages a{gap:.9rem;min-height:54px;padding-inline:1rem;font-size:1.125rem}
+  .pret .pages a:not(.appel) svg{display:block;color:var(--petrole)}
+  .pret .pages a[aria-current]:not(.appel){background:var(--brume)}
+  .pret .pages .appel{justify-content:center;margin:.35rem 0 0;background:var(--petrole)}
+  .pages a::after{display:none}
+}
+
+@media (max-width:360px){.marque small{font-size:.8125rem;letter-spacing:-.01em}.marque svg{width:42px}.haut{gap:.6rem}}
+
 /* Titre : les mots montent l'un après l'autre. */
 .mot{display:inline-block;overflow:hidden;padding:.06em .04em .2em 0;margin:-.06em -.04em -.2em 0;vertical-align:top}
 .mot>span{display:inline-block;animation:monte .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 120ms)}
 .entre{animation:entre .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 420ms)}
 @keyframes monte{from{transform:translateY(115%)}}
 @keyframes entre{from{opacity:0;transform:translateY(16px)}}
-/* Passage d'une page à l'autre : le logo se déplace vers sa nouvelle place. */
+/* Passage d'une page à l'autre : fondu, l'en-tête ne bouge pas. */
 @view-transition{navigation:auto}
-::view-transition-group(logo){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
 
 /* Une couleur par onglet : --c (forte), --d (douce), --f (fond de page). */
 body,[data-onglet=rendez-vous]{--c:#1b6f72;--d:#d9eeec;--f:#eff7f6}
@@ -40,20 +79,18 @@ body,[data-onglet=rendez-vous]{--c:#1b6f72;--d:#d9eeec;--f:#eff7f6}
 .ic{flex:none;display:block;width:1.15em;height:1.15em;fill:currentColor}
 
 .choix{display:flex;flex-direction:column;gap:clamp(1.75rem,5vh,3.5rem);padding:clamp(1.25rem,3vw,2.5rem) var(--marge) clamp(2rem,5vw,4rem);background:linear-gradient(#d5e3e8,#eaf0f0 55%,#f9eddc)}
-.barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem}
-.barre svg{view-transition-name:logo;display:block;width:60px;height:auto}
 .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline 1px;text-underline-offset:.35em;transition:text-decoration-thickness .2s}
 .lien:hover{text-decoration-thickness:2px}
 .titre p{margin-top:.75rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
 
 /* Onglets : chacun garde sa couleur, celui en cours est plein. */
-nav ul{display:grid;gap:.6rem}
-nav a{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.6rem 1rem .6rem .6rem;border-radius:16px;background:var(--blanc);color:var(--encre);font-weight:600;font-size:1.1875rem;line-height:1.2;text-decoration:none;transition:background-color .3s,color .3s,transform .15s}
-nav a>.ic{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:12px;background:var(--d);color:var(--c);transition:background-color .3s,color .3s}
-nav a:hover{background:var(--d)}
-nav a:active{transform:scale(.98)}
-nav a[aria-current]{background:var(--c);color:var(--blanc)}
-nav a[aria-current]>.ic{background:rgb(255 255 255/.18);color:var(--blanc)}
+.onglets ul{display:grid;gap:.6rem}
+.onglets a{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.6rem 1rem .6rem .6rem;border-radius:16px;background:var(--blanc);color:var(--encre);font-weight:600;font-size:1.1875rem;line-height:1.2;text-decoration:none;transition:background-color .3s,color .3s,transform .15s}
+.onglets a>.ic{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:12px;background:var(--d);color:var(--c);transition:background-color .3s,color .3s}
+.onglets a:hover{background:var(--d)}
+.onglets a:active{transform:scale(.98)}
+.onglets a[aria-current]{background:var(--c);color:var(--blanc)}
+.onglets a[aria-current]>.ic{background:rgb(255 255 255/.18);color:var(--blanc)}
 .court{display:none}
 
 main{align-self:start;min-height:100%;padding:clamp(1.5rem,4vw,3.5rem) var(--marge) clamp(2.5rem,5vw,4rem);background:var(--f);transition:background-color .4s}
@@ -153,14 +190,13 @@ button:active,.bouton:active{transform:scale(.98)}
   body{display:block}
   /* Onglets collés en haut de l'écran : on change de formulaire sans remonter. */
   .choix{display:contents}
-  .barre,.titre,nav{background:#dde8ec;padding-inline:var(--marge)}
-  .barre{padding-block:1.25rem .75rem}
-  .titre{padding-bottom:1.25rem}
+  .titre,.onglets{background:#dde8ec;padding-inline:var(--marge)}
+  .titre{padding-block:1.25rem}
   .titre p{margin-top:.35rem}
-  nav{position:sticky;top:0;z-index:3;padding-bottom:1rem}
-  nav ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-  nav a{flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
-  nav a>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
+  .onglets{position:sticky;top:0;z-index:3;padding-bottom:1rem}
+  .onglets ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .onglets a{flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
+  .onglets a>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
   .long{display:none}.court{display:inline}
   main section,#pret{scroll-margin-top:7rem}
 }
@@ -197,24 +233,52 @@ button:active,.bouton:active{transform:scale(.98)}
 <symbol id="i-comment-dots" viewBox="0 0 512 512"><path d="M256 480c141.4 0 256-107.5 256-240S397.4 0 256 0 0 107.5 0 240c0 54.3 19.2 104.3 51.6 144.5L2.8 476.8c-4.8 9-3.3 20 3.6 27.5s17.8 9.8 27.1 5.8l118.4-50.7C183.7 472.6 218.9 480 256 480zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
 <symbol id="i-hospital-user" viewBox="0 0 640 512"><path d="M64 64C64 28.7 92.7 0 128 0L384 0c35.3 0 64 28.7 64 64l0 121.3c-46.9 19-80 65-80 118.7 0 27.7 8.8 53.4 23.8 74.4-51.5 21-87.8 71.6-87.8 130.7 0 1 0 1.9 0 2.9l-176 0c-35.3 0-64-28.7-64-64L64 64zM208 400l0 64 53.4 0c7.2-29.4 21.3-56.1 40.4-78.3-6.1-19.5-24.3-33.7-45.8-33.7-26.5 0-48 21.5-48 48zM248 88c-8.8 0-16 7.2-16 16l0 32-32 0c-8.8 0-16 7.2-16 16l0 16c0 8.8 7.2 16 16 16l32 0 0 32c0 8.8 7.2 16 16 16l16 0c8.8 0 16-7.2 16-16l0-32 32 0c8.8 0 16-7.2 16-16l0-16c0-8.8-7.2-16-16-16l-32 0 0-32c0-8.8-7.2-16-16-16l-16 0zM416 304a80 80 0 1 1 160 0 80 80 0 1 1 -160 0zM352 512c0-53 43-96 96-96l96 0c53 0 96 43 96 96 0 17.7-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32z"/></symbol>
 <symbol id="i-clipboard-list" viewBox="0 0 384 512"><path d="M311.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0c23.7 0 44.4 12.9 55.4 32zM248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0zM128 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm32 0c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zm0 128c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zM96 416a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
+<symbol id="i-house" viewBox="0 0 512 512"><path d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272l16 0 0 176c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-176 16 0c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1l-224-208zM240 320l32 0c26.5 0 48 21.5 48 48l0 96-128 0 0-96c0-26.5 21.5-48 48-48z"/></symbol>
+<symbol id="i-people-group" viewBox="0 0 512 512"><path d="M256 0a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm96 312c0 25-12.7 47-32 59.9l0 92.1c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-92.1C172.7 359 160 337 160 312l0-40c0-53 43-96 96-96s96 43 96 96l0 40zM96 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112zm16 240l0 32c0 32.5 12.1 62.1 32 84.7l0 75.3c0 1.2 0 2.5 .1 3.7-8.5 7.6-19.7 12.3-32.1 12.3l-32 0c-26.5 0-48-21.5-48-48l0-56.6C12.9 364.4 0 343.7 0 320l0-32c0-53 43-96 96-96 12.7 0 24.8 2.5 35.9 6.9-12.6 21.4-19.9 46.4-19.9 73.1zM368 464l0-75.3c19.9-22.5 32-52.2 32-84.7l0-32c0-26.7-7.3-51.6-19.9-73.1 11.1-4.5 23.2-6.9 35.9-6.9 53 0 96 43 96 96l0 32c0 23.7-12.9 44.4-32 55.4l0 56.6c0 26.5-21.5 48-48 48l-32 0c-12.3 0-23.6-4.6-32.1-12.3 0-1.2 .1-2.5 .1-3.7zM416 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
 </svg>
-<header class="choix">
-  <div class="barre">
-    <a href="/" aria-label="JLN Mission, accueil"><svg viewBox="66 62 379.500 320" fill="#1d4556" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></a>
-    <a class="lien" href="/">Retour à l’accueil</a>
-  </div>
+<header class="haut">
+  <a class="marque" href="/" aria-label="JLN Mission, accueil"><svg viewBox="66 62 379.500 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg><span><b>JLN Mission</b><small>Jésus Lumière des Nations</small></span></a>
+  <button class="bascule" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pages"><i></i><i></i><i></i></button>
+  <nav class="pages" id="pages" aria-label="Pages du site">
+    <a href="/"><svg aria-hidden="true"><use href="#i-house"/></svg>Accueil</a>
+    <a href="/qui-sommes-nous.html"><svg aria-hidden="true"><use href="#i-people-group"/></svg>Qui sommes-nous</a>
+    <a class="appel" href="/nous-ecrire.html" aria-current="page"><svg aria-hidden="true"><use href="#i-envelope"/></svg>Contact</a>
+  </nav>
+</header>
+<script>
+{
+  // Menu sur téléphone. Sans script, les liens restent affichés sous le nom.
+  const haut = document.querySelector('.haut');
+  const bascule = haut.querySelector('.bascule');
+  const ouvrir = oui => {
+    haut.classList.toggle('ouvert', oui);
+    bascule.setAttribute('aria-expanded', oui);
+  };
+  haut.classList.add('pret');
+  bascule.addEventListener('click', () => ouvrir(!haut.classList.contains('ouvert')));
+  haut.querySelector('.pages').addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
+  document.addEventListener('pointerdown', e => { if (!haut.contains(e.target)) ouvrir(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !haut.classList.contains('ouvert')) return;
+    ouvrir(false);
+    bascule.focus();
+  });
+}
+</script>
+<div class="choix">
   <div class="titre">
     <h1><span class="mot" style="--n:0"><span>Contact</span></span></h1>
     <p class="entre" style="--n:0">Comment pouvons-nous vous aider&nbsp;?</p>
   </div>
-  <nav aria-label="Formulaires">
+  <nav class="onglets" aria-label="Formulaires">
     <ul>
       <li data-onglet="rendez-vous"><a href="#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></span></a></li>
       <li data-onglet="priere"><a href="#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><span><span class="long">Demander une prière</span><span class="court">Prière</span></span></a></li>
       <li data-onglet="question"><a href="#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><span><span class="long">Poser une question</span><span class="court">Question</span></span></a></li>
     </ul>
   </nav>
-</header>
+</div>
 <main>
   <section id="rendez-vous" class="clinique" data-onglet="rendez-vous">
     <div class="entete">
@@ -344,7 +408,7 @@ button:active,.bouton:active{transform:scale(.98)}
   // ----------------------------------------------------------------
 
   const sections = [...document.querySelectorAll('main section')];
-  const liens = [...document.querySelectorAll('nav a')];
+  const liens = [...document.querySelectorAll('.onglets a')];
   const pret = document.getElementById('pret');
   const bouton = pret.querySelector('.bouton');
   const copier = pret.querySelector('[data-copier]');
