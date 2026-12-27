@@ -44,7 +44,11 @@
   .pages svg{flex:none;width:1.1em;height:1.1em;fill:currentColor}
   .pages a:not(.appel) svg,.bascule{display:none}
   /* Huit liens : sous 1180 px, le menu passe derrière le bouton. */
-  @media (max-width:1180px){
+  @media (min-width:1280px) and (max-width:1365px){
+    .pages a{padding-inline:.6rem;font-size:1rem}
+    .pages a[aria-current]::after{inset-inline:.6rem}
+  }
+  @media (max-width:1279px){
     .haut{gap:1rem;padding-block:.7rem}
     .haut:not(.pret){flex-wrap:wrap}
     .pret .bascule{flex:none;display:grid;place-content:center;gap:5px;width:48px;height:48px;min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:var(--color-brume);cursor:pointer}
