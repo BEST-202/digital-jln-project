@@ -15,4 +15,20 @@
     jour.setDate(jour.getDate() + 1);
   }
   liste.hidden = false;
+
+  // Prochain 1er du mois et prochain 1er mercredi, aujourd'hui compris.
+  const auj = new Date();
+  auj.setHours(0, 0, 0, 0);
+  const REGLES = {
+    premier: (a, m) => new Date(a, m, 1),
+    mercredi: (a, m) => new Date(a, m, 1 + (3 - new Date(a, m, 1).getDay() + 7) % 7),
+  };
+  for (const place of document.querySelectorAll('[data-prochain]')) {
+    const regle = REGLES[place.dataset.prochain];
+    let date = regle(auj.getFullYear(), auj.getMonth());
+    if (date < auj) date = regle(auj.getFullYear(), auj.getMonth() + 1);
+    const numero = date.getDate() === 1 ? '1er' : date.getDate();
+    place.textContent = `Prochain : ${numero} ${date.toLocaleDateString('fr-FR', { month: 'long' })}`;
+    place.hidden = false;
+  }
 }

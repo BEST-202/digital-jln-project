@@ -33,5 +33,5 @@ export const FICHE = {
     'https://www.youtube.com/@terresacreetv-canalmission',
     'https://www.instagram.com/levi_kongolo/',
   ],
-  areaServed: ['Kinshasa', 'Lubumbashi', 'Mbanza-Ngungu', 'Brazzaville'],
+  areaServed: ['Kinshasa', 'Lubumbashi', 'Mbanza-Ngungu', 'Brazzaville', 'Paris'],
 };
