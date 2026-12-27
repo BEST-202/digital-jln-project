@@ -44,7 +44,7 @@ La page tient dans un seul fichier (police, logo et animation inclus). Elle renv
 
 Les trois pages utilisent [Tailwind CSS](https://tailwindcss.com) 4. Le CSS est compilé puis rangé dans la balise `<style>` de chaque page : il n'y a rien de plus à téléverser.
 
-- `styles/commun.css` : couleurs, police et en-tête communs aux trois pages.
+- `styles/commun.css` : couleurs, police, en-tête et pied de page communs aux trois pages.
 - `styles/maintenance.css`, `styles/qui-sommes-nous.css`, `styles/nous-ecrire.css` : le style propre à chaque page.
 - Dans le HTML, les classes Tailwind sont disponibles, y compris avec les couleurs JLN (`bg-petrole`, `text-doux`, `px-marge`).
 
