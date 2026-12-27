@@ -3,96 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | JLN Mission</title>
-<meta name="description" content="Contacter JLN Mission : téléphone, WhatsApp, Facebook, demande de prière et visite.">
+<title>Contact · JLN Mission</title>
+<meta name="description" content="Prenez rendez-vous avec un pasteur, demandez une prière ou posez une question à la Mission Jésus Lumière des Nations.">
 <link rel="canonical" href="https://jlnmission.org/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JLN Mission">
-<meta property="og:title" content="Contact | JLN Mission">
-<meta property="og:description" content="Contacter JLN Mission : téléphone, WhatsApp, Facebook, demande de prière et visite.">
-<meta property="og:url" content="https://jlnmission.org/contact.html">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#12213f">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:title" content="Contact · JLN Mission">
+<meta property="og:description" content="Prenez rendez-vous avec un pasteur, demandez une prière ou posez une question à la Mission Jésus Lumière des Nations.">
+<meta property="og:url" content="https://jlnmission.org/contact.html">
+<meta name="theme-color" content="#1d4556">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/polices/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/contact.css?v=14ffe5dc">
 </head>
-<body>
-<a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
-  <div class="conteneur">
-    <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#12213f" stroke="#e0a526" stroke-width="2"/><g stroke="#e0a526" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M32 6v6M32 52v6M6 32h6M52 32h6M13.6 13.6l4.2 4.2M46.2 46.2l4.2 4.2M13.6 50.4l4.2-4.2M46.2 17.8l4.2-4.2"/></g><path d="M29 16h6v10h10v6H35v16h-6V32H19v-6h10z" fill="#fbe9b7"/></svg><span>JLN Mission<small>Jésus Lumière des Nations</small></span></a>
-    <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="nav" id="menu" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li><a href="a-propos.html">Qui sommes-nous</a></li><li><a href="eglises.html">Nos églises</a></li><li><a href="structures.html">Structures</a></li><li><a href="predications.html">Prédications</a></li><li><a href="evenements.html">Agenda</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li><a class="btn-don" href="soutenir.html">Soutenir</a></li></ul></nav>
-  </div>
+<body data-onglet="rendez-vous">
+<!-- Icônes : Font Awesome Free (Solid et Brands), fontawesome.com/license/free, licence CC BY 4.0. -->
+<svg hidden>
+<symbol id="i-house" viewBox="0 0 512 512"><path d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272l16 0 0 176c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-176 16 0c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1l-224-208zM240 320l32 0c26.5 0 48 21.5 48 48l0 96-128 0 0-96c0-26.5 21.5-48 48-48z"/></symbol>
+<symbol id="i-people-group" viewBox="0 0 512 512"><path d="M256 0a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm96 312c0 25-12.7 47-32 59.9l0 92.1c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-92.1C172.7 359 160 337 160 312l0-40c0-53 43-96 96-96s96 43 96 96l0 40zM96 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112zm16 240l0 32c0 32.5 12.1 62.1 32 84.7l0 75.3c0 1.2 0 2.5 .1 3.7-8.5 7.6-19.7 12.3-32.1 12.3l-32 0c-26.5 0-48-21.5-48-48l0-56.6C12.9 364.4 0 343.7 0 320l0-32c0-53 43-96 96-96 12.7 0 24.8 2.5 35.9 6.9-12.6 21.4-19.9 46.4-19.9 73.1zM368 464l0-75.3c19.9-22.5 32-52.2 32-84.7l0-32c0-26.7-7.3-51.6-19.9-73.1 11.1-4.5 23.2-6.9 35.9-6.9 53 0 96 43 96 96l0 32c0 23.7-12.9 44.4-32 55.4l0 56.6c0 26.5-21.5 48-48 48l-32 0c-12.3 0-23.6-4.6-32.1-12.3 0-1.2 .1-2.5 .1-3.7zM416 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></symbol>
+<symbol id="i-church" viewBox="0 0 512 512"><path fill="currentColor" d="M280-8c0-13.3-10.7-24-24-24S232-21.3 232-8l0 24-32 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 48-98.6 65.8C120 186.7 112 201.6 112 217.7l0 38.3-79.8 45.6C12.3 313 0 334.2 0 357.1L0 448c0 35.3 28.7 64 64 64 74.7 0 85.4 0 320 0l64 0c35.3 0 64-28.7 64-64l0-90.9c0-23-12.3-44.2-32.2-55.6L400 256 400 217.7c0-16-8-31-21.4-39.9l-98.6-65.8 0-48 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-32 0 0-24zM256 320c35.3 0 64 28.7 64 64l0 80-128 0 0-80c0-35.3 28.7-64 64-64z"/></symbol>
+<symbol id="i-handshake-angle" viewBox="0 0 576 512"><path fill="currentColor" d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z"/></symbol>
+<symbol id="i-circle-play" viewBox="0 0 512 512"><path fill="currentColor" d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9l0 176c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 448 512"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-32c0-17.7 14.3-32 32-32zM64 240l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 368l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></symbol>
+<symbol id="i-hand-holding-heart" viewBox="0 0 576 512"><path fill="currentColor" d="M279.6 31C265.5 11.5 242.9 0 218.9 0 177.5 0 144 33.5 144 74.9l0 2.4c0 64.4 82 133.4 122.2 163.3 13 9.7 30.5 9.7 43.5 0 40.2-30 122.2-98.9 122.2-163.3l0-2.4c0-41.4-33.5-74.9-74.9-74.9-24 0-46.6 11.5-60.7 31L288 42.7 279.6 31zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 448 512"><path d="M320 0c17.7 0 32 14.3 32 32l0 32 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32zm22 161.7c-10.7-7.8-25.7-5.4-33.5 5.3L189.1 331.2 137 279.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.9 7.5 18.8 7s13.4-4.1 17.5-9.8L347.3 195.2c7.8-10.7 5.4-25.7-5.3-33.5z"/></symbol>
+<symbol id="i-hands-praying" viewBox="0 0 640 512"><path d="M224 296c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112.6 88.2-119.7c13.1-17.8 9.3-42.8-8.5-55.9s-42.8-9.3-55.9 8.5L106.5 142.9C89.3 166.2 80 194.5 80 223.6l0 110.7-58.1 19.4C8.8 358 0 370.2 0 384l0 96c0 10 4.7 19.5 12.7 25.5s18.4 8 28.1 5.2l154.4-44.1c55-15.7 92.8-65.9 92.8-123.1L288 224c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 72zm192 0l0-72c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 119.6c0 57.2 37.9 107.4 92.8 123.1l154.4 44.1c9.7 2.8 20 .8 28.1-5.2S640 490 640 480l0-96c0-13.8-8.8-26-21.9-30.4l-58.1-19.4 0-110.7c0-29-9.3-57.3-26.5-80.7L440.2 16.3C427.1-1.5 402.1-5.3 384.3 7.8s-21.6 38.1-8.5 55.9L464 183.4 464 296c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></symbol>
+<symbol id="i-circle-question" viewBox="0 0 512 512"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm0-336c-17.7 0-32 14.3-32 32 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-44.2 35.8-80 80-80s80 35.8 80 80c0 47.2-36 67.2-56 74.5l0 3.8c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-8.1c0-20.5 14.8-35.2 30.1-40.2 6.4-2.1 13.2-5.5 18.2-10.3 4.3-4.2 7.7-10 7.7-19.6 0-17.7-14.3-32-32-32zM224 368a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+<symbol id="i-address-card" viewBox="0 0 576 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm80 256l64 0c44.2 0 80 35.8 80 80 0 8.8-7.2 16-16 16L80 384c-8.8 0-16-7.2-16-16 0-44.2 35.8-80 80-80zm-24-96a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm240-48l112 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-112 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 96l112 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-112 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/></symbol>
+<symbol id="i-user" viewBox="0 0 448 512"><path d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 512 512"><path d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"/></symbol>
+<symbol id="i-location-dot" viewBox="0 0 384 512"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></symbol>
+<symbol id="i-user-doctor" viewBox="0 0 448 512"><path d="M224 8a120 120 0 1 0 0 240 120 120 0 1 0 0-240zm60 312.8c-5.4-.5-11-.8-16.6-.8l-86.9 0c-5.6 0-11.1 .3-16.6 .8l0 67.5c16.5 7.6 28 24.3 28 43.6 0 26.5-21.5 48-48 48s-48-21.5-48-48c0-19.4 11.5-36.1 28-43.6l0-58.4C61 353 16 413.6 16 484.6 16 499.7 28.3 512 43.4 512l361.1 0c15.1 0 27.4-12.3 27.4-27.4 0-71-45-131.5-108-154.6l0 37.4c23.3 8.2 40 30.5 40 56.6l0 32c0 11-9 20-20 20s-20-9-20-20l0-32c0-11-9-20-20-20s-20 9-20 20l0 32c0 11-9 20-20 20s-20-9-20-20l0-32c0-26.1 16.7-48.3 40-56.6l0-46.6z"/></symbol>
+<symbol id="i-circle-info" viewBox="0 0 512 512"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-8 64l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 512 512"><path d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol>
+<symbol id="i-notes-medical" viewBox="0 0 512 512"><path d="M96 352c0 35.3 28.7 64 64 64l181.5 0c17 0 33.3-6.7 45.3-18.7L493.3 290.7c12-12 18.7-28.3 18.7-45.3L512 64c0-35.3-28.7-64-64-64L160 0C124.7 0 96 28.7 96 64l0 288zM288 112l32 0c8.8 0 16 7.2 16 16l0 48 48 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-48 0 0 48c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-48-48 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l48 0 0-48c0-8.8 7.2-16 16-16zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120L0 448c0 35.3 28.7 64 64 64l264 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L64 464c-8.8 0-16-7.2-16-16l0-328z"/></symbol>
+<symbol id="i-comment-medical" viewBox="0 0 512 512"><path d="M256 480c141.4 0 256-107.5 256-240S397.4 0 256 0 0 107.5 0 240c0 54.3 19.2 104.3 51.6 144.5L2.8 476.8c-4.8 9-3.3 20 3.6 27.5s17.8 9.8 27.1 5.8l118.4-50.7C183.7 472.6 218.9 480 256 480zM217.6 153.6c0-10.6 8.6-19.2 19.2-19.2l38.4 0c10.6 0 19.2 8.6 19.2 19.2l0 48 48 0c10.6 0 19.2 8.6 19.2 19.2l0 38.4c0 10.6-8.6 19.2-19.2 19.2l-48 0 0 48c0 10.6-8.6 19.2-19.2 19.2l-38.4 0c-10.6 0-19.2-8.6-19.2-19.2l0-48-48 0c-10.6 0-19.2-8.6-19.2-19.2l0-38.4c0-10.6 8.6-19.2 19.2-19.2l48 0 0-48z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 384 512"><path d="M128 96l0 64 128 0 0-64c0-35.3-28.7-64-64-64s-64 28.7-64 64zM64 160l0-64C64 25.3 121.3-32 192-32S320 25.3 320 96l0 64c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64z"/></symbol>
+<symbol id="i-comments" viewBox="0 0 576 512"><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"/></symbol>
+<symbol id="i-comment-dots" viewBox="0 0 512 512"><path d="M256 480c141.4 0 256-107.5 256-240S397.4 0 256 0 0 107.5 0 240c0 54.3 19.2 104.3 51.6 144.5L2.8 476.8c-4.8 9-3.3 20 3.6 27.5s17.8 9.8 27.1 5.8l118.4-50.7C183.7 472.6 218.9 480 256 480zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 512 512"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="insta" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></svg>
+<header class="haut">
+  <a class="marque" href="index.html" aria-label="JLN Mission, accueil"><svg viewBox="66 62 379.500 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg><span><b>JLN Mission</b><small>Jésus Lumière des Nations</small></span></a>
+  <button class="bascule" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pages"><i></i><i></i><i></i></button>
+  <nav class="pages" id="pages" aria-label="Pages du site">
+    <a href="index.html"><svg aria-hidden="true"><use href="#i-house"/></svg>Accueil</a>
+    <a href="qui-sommes-nous.html"><svg aria-hidden="true"><use href="#i-people-group"/></svg>Qui sommes-nous</a>
+    <a href="eglises.html"><svg aria-hidden="true"><use href="#i-church"/></svg>Nos églises</a>
+    <a href="oeuvres.html"><svg aria-hidden="true"><use href="#i-handshake-angle"/></svg>Nos œuvres</a>
+    <a href="predications.html"><svg aria-hidden="true"><use href="#i-circle-play"/></svg>Prédications</a>
+    <a href="evenements.html"><svg aria-hidden="true"><use href="#i-calendar-days"/></svg>Agenda</a>
+    <a href="soutenir.html"><svg aria-hidden="true"><use href="#i-hand-holding-heart"/></svg>Soutenir</a>
+    <a class="appel" href="contact.html" aria-current="page"><svg aria-hidden="true"><use href="#i-envelope"/></svg>Contact</a>
+  </nav>
 </header>
-<main id="contenu">
-<section class="bandeau bandeau-page">
-  <div class="conteneur">
-    <span class="surtitre">Contact</span>
-    <h1>Parlons ensemble</h1>
-    <p class="accroche">Une question, un sujet de prière, une visite ? L'équipe de la mission vous répond.</p>
+<div class="corps">
+<div class="choix">
+  <div class="titre">
+    <h1><span class="mot" style="--n:0"><span>Contact</span></span></h1>
+    <p class="entre" style="--n:0">Un rendez-vous, une prière, une question&nbsp;: nous vous lisons.</p>
   </div>
-</section>
-<section class="section">
-  <div class="conteneur grille">
-    <div class="carte"><div class="icone" aria-hidden="true">📞</div><h3>Téléphone</h3><p><a href="tel:+243999964995">+243 999 964 995</a></p></div>
-    <div class="carte"><div class="icone" aria-hidden="true">💬</div><h3>WhatsApp</h3><p>Le moyen le plus rapide de nous joindre.</p><a class="btn btn-whatsapp" href="https://wa.me/243999964995">Écrire sur WhatsApp</a></div>
-    <div class="carte"><div class="icone" aria-hidden="true">✉️</div><h3>E-mail</h3><p><span class="a-completer">adresse e-mail officielle à ajouter</span></p></div>
-    <div class="carte"><div class="icone" aria-hidden="true">👍</div><h3>Facebook</h3><ul><li><a href="https://www.facebook.com/pasteurlevi" rel="noopener">Pasteur Lévi</a></li><li><a href="https://www.facebook.com/terresacree.jln" rel="noopener">Terre Sacrée</a></li></ul></div>
-  </div>
-</section>
-<section class="section section-alt">
-  <div class="conteneur grille-2">
-    <div>
-      <h2>Demande de prière</h2>
-      <p>Envoyez votre sujet de prière sur WhatsApp. Il sera transmis à l'équipe pastorale et restera confidentiel.</p>
-      <a class="btn btn-whatsapp" href="https://wa.me/243999964995?text=Bonjour%2C%20j%27ai%20un%20sujet%20de%20pri%C3%A8re%20%3A%20">Envoyer un sujet de prière</a>
+  <nav class="onglets" aria-label="Formulaires">
+    <ul>
+      <li data-onglet="rendez-vous"><a href="#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></span></a></li>
+      <li data-onglet="priere"><a href="#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><span><span class="long">Demander une prière</span><span class="court">Prière</span></span></a></li>
+      <li data-onglet="question"><a href="#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><span><span class="long">Poser une question</span><span class="court">Question</span></span></a></li>
+    </ul>
+  </nav>
+</div>
+<main>
+  <section id="rendez-vous" class="clinique" data-onglet="rendez-vous">
+    <div class="entete">
+      <div><h2>CLINIQUES DE L’ÂME</h2><p>Un service d’écoute et d’accompagnement moral et spirituel.</p></div>
+      <svg class="embleme" viewBox="0 -10 400 400" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="400"><path fill="#fff" d="M0 0H420V400H0Z"/><g fill="none" stroke="#000" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><path d="M150 22C140 58 158 92 200 104C242 92 260 58 250 22"/><path d="M200 104C204 142 246 112 284 118C330 126 328 184 288 212"/></g><circle cx="268" cy="237" r="41"/></mask></defs>
+<path fill="#1d4556" fill-rule="evenodd" mask="url(#m)" d="M200 372C176 352 60 268 48 176C40 112 82 74 128 74C162 74 188 94 200 122C212 94 238 74 272 74C318 74 360 112 352 176C340 268 224 352 200 372ZM145 146Q145 142 149 142H177Q181 142 181 146V174H209Q213 174 213 178V204Q213 208 209 208H181V290Q181 294 177 294H149Q145 294 145 290V208H117Q113 208 113 204V178Q113 174 117 174H145Z"/>
+<g fill="none" stroke="#d79a4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M150 22C140 58 158 92 200 104C242 92 260 58 250 22"/><path d="M200 104C204 142 246 112 284 118C330 126 328 184 288 212"/></g>
+<g fill="#d79a4a"><rect x="139" y="8" width="24" height="30" rx="11" transform="rotate(14 151 23)"/><rect x="237" y="8" width="24" height="30" rx="11" transform="rotate(-14 249 23)"/><path fill-rule="evenodd" d="M268 206a31 31 0 1 0 0 62a31 31 0 1 0 0-62ZM268 221a16 16 0 1 1 0 32a16 16 0 1 1 0-32Z"/></g></svg>
     </div>
-    <div class="carte">
-      <h3>Siège de la mission</h3>
-      <p><strong>Adresse :</strong> <span class="a-completer">à compléter</span></p>
-      <p><strong>Ville :</strong> Kinshasa, RDC</p>
+    <p class="accueil">Nos pasteurs vous reçoivent chaque mardi et chaque jeudi, uniquement sur rendez-vous. Vous choisissez avec qui vous voulez parler.</p>
+    <form action="https://wa.me/243999964995" data-titre="Demande de rendez-vous, Cliniques de l’âme">
+      <div class="fiche" role="group" aria-labelledby="f1">
+        <h3 id="f1"><svg class="ic" aria-hidden="true"><use href="#i-address-card"/></svg>Qui êtes-vous&nbsp;?</h3>
+        <label>Votre nom<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="rdv-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></span></label>
+        <label>Votre téléphone<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><input id="rdv-tel" name="Téléphone" data-erreur="Écrivez votre numéro de téléphone." type="tel" autocomplete="tel" maxlength="30" required></span></label>
+        <label><span>Votre ville <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><input id="rdv-ville" name="Ville" autocomplete="address-level2" maxlength="60"></span></label>
+        <fieldset class="segments" style="--c2:2">
+          <legend>Est-ce votre première visite&nbsp;?</legend>
+          <label><input type="radio" id="rdv-vis-1" name="Première visite" value="Oui" checked><span>Oui</span></label>
+          <label><input type="radio" id="rdv-vis-2" name="Première visite" value="Non"><span>Non</span></label>
+        </fieldset>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f2">
+        <h3 id="f2"><svg class="ic" aria-hidden="true"><use href="#i-user-doctor"/></svg>Qui souhaitez-vous voir&nbsp;?</h3>
+        <fieldset class="large pasteurs">
+          <legend class="cache" id="rdv-past-titre">Avec quel pasteur&nbsp;?</legend>
+          <details>
+            <summary aria-labelledby="rdv-past-titre rdv-past-choix"><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span id="rdv-past-choix">Pas de préférence</span></summary>
+            <div class="liste">
+              <label><input type="radio" id="rdv-past-1" name="Pasteur" value="Pas de préférence" checked><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span>Pas de préférence</span></label>
+              <label><input type="radio" id="rdv-past-2" name="Pasteur" value="Apôtre Levi Kongolo"><img src="assets/img/vignette-levi.webp" width="176" height="176" alt=""><span>Apôtre Levi Kongolo</span></label>
+              <label><input type="radio" id="rdv-past-8" name="Pasteur" value="Prophétesse Marianne Kongolo"><img src="assets/img/vignette-marianne.webp" width="176" height="176" alt=""><span>Prophétesse Marianne Kongolo</span></label>
+              <label><input type="radio" id="rdv-past-3" name="Pasteur" value="Pasteur Grace Tshiashala"><img src="assets/img/vignette-grace.webp" width="176" height="176" alt=""><span>Pasteur Grace Tshiashala</span></label>
+              <label><input type="radio" id="rdv-past-4" name="Pasteur" value="Pasteur Kolu Kongolo (Lubumbashi)"><img src="assets/img/vignette-kolu.webp" width="176" height="176" alt=""><span>Pasteur Kolu Kongolo <small>Lubumbashi</small></span></label>
+              <label><input type="radio" id="rdv-past-5" name="Pasteur" value="Pasteur Joel Kateba (Brazzaville)"><img src="assets/img/vignette-joel.webp" width="176" height="176" alt=""><span>Pasteur Joel Kateba <small>Brazzaville</small></span></label>
+              <label><input type="radio" id="rdv-past-6" name="Pasteur" value="Pasteur Arlette Manegabe (Kinshasa)"><img src="assets/img/vignette-arlette.webp" width="176" height="176" alt=""><span>Pasteur Arlette Manegabe <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-7" name="Pasteur" value="Pasteur Abner Muamba Mubiayi (Kinshasa)"><img src="assets/img/vignette-abner.webp" width="176" height="176" alt=""><span>Pasteur Abner Muamba Mubiayi <small>Kinshasa</small></span></label>
+            </div>
+          </details>
+        </fieldset>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f3">
+        <h3 id="f3"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Quand pouvez-vous venir&nbsp;?</h3>
+        <fieldset class="large segments" style="--c2:2">
+          <legend>Type de rendez-vous</legend>
+          <label><input type="radio" id="rdv-type-1" name="Type" value="Cliniques de l’âme" checked><span>Cliniques de l’âme <small>Mardi ou jeudi</small></span></label>
+          <label><input type="radio" id="rdv-type-2" name="Type" value="Rendez-vous exceptionnel"><span>Exceptionnel <small>Un autre jour</small></span></label>
+          <p class="note" id="rdv-type-note" hidden><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>Le pasteur peut accorder un rendez-vous exceptionnel, selon sa convenance.</p>
+        </fieldset>
+        <!-- Le script remplit cette liste avec les prochains mardis et jeudis. Sans script, le calendrier ci-dessous reste affiché. -->
+        <fieldset class="large segments dates" id="rdv-dates" style="--c2:4" hidden>
+          <legend>Choisissez votre jour</legend>
+          <button type="button" class="second">Voir d’autres dates</button>
+        </fieldset>
+        <label>Jour souhaité<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><input id="rdv-jour" name="Jour souhaité" data-erreur="Choisissez un jour, à partir d’aujourd’hui." type="date" required></span></label>
+        <label>Heure souhaitée<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><input id="rdv-heure" name="Heure souhaitée" data-erreur="Choisissez une heure." type="time" aria-describedby="rdv-heure-note" data-aide="rdv-heure-note" required></span></label>
+        <p class="note large" id="rdv-heure-note"><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>Le pasteur vous confirmera le jour et l’heure.</p>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f4">
+        <h3 id="f4"><svg class="ic" aria-hidden="true"><use href="#i-notes-medical"/></svg>De quoi souhaitez-vous parler&nbsp;?</h3>
+        <fieldset class="large segments motifs" style="--c2:3">
+          <legend class="cache">Motif de la visite</legend>
+          <label><input type="radio" id="rdv-mot-1" name="Motif" value="À dire sur place" checked><span>Je le dirai sur place</span></label>
+          <label><input type="radio" id="rdv-mot-2" name="Motif" value="Écoute et conseil"><span>Écoute et conseil</span></label>
+          <label><input type="radio" id="rdv-mot-3" name="Motif" value="Prière"><span>Prière</span></label>
+          <label><input type="radio" id="rdv-mot-4" name="Motif" value="Couple et famille"><span>Couple et famille</span></label>
+          <label><input type="radio" id="rdv-mot-5" name="Motif" value="Deuil"><span>Deuil</span></label>
+          <label><input type="radio" id="rdv-mot-6" name="Motif" value="Autre sujet"><span>Autre sujet</span></label>
+        </fieldset>
+        <label class="large"><span>Un mot de plus <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comment-medical"/></svg><textarea id="rdv-sujet" name="text" data-nom="Précisions" maxlength="1000"></textarea></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>C’est un accompagnement spirituel. Il ne remplace pas un médecin.</p>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Préparer ma demande</button>
+    </form>
+  </section>
+
+  <section id="priere" data-onglet="priere">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><div><h2>Demander une prière</h2><p>Écrivez simplement, avec vos mots. Quelques lignes suffisent.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Demande de prière">
+      <div class="fiche">
+        <label class="large">Votre sujet de prière<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><textarea id="pri-sujet" name="text" data-erreur="Écrivez votre sujet de prière." data-nom="Sujet" maxlength="1500" required></textarea></span></label>
+        <label class="large"><span>Votre nom <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="pri-nom" name="Nom" autocomplete="name" maxlength="80"></span></label>
+        <fieldset class="large segments" style="--c2:2">
+          <legend>Souhaitez-vous qu’un pasteur vous rappelle&nbsp;?</legend>
+          <label><input type="radio" id="pri-rap-1" name="Être rappelé" value="Non" checked><span>Non</span></label>
+          <label><input type="radio" id="pri-rap-2" name="Être rappelé" value="Oui"><span>Oui</span></label>
+        </fieldset>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg>Préparer ma demande</button>
+    </form>
+  </section>
+
+  <section id="question" data-onglet="question">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres. Aucune question n’est trop simple.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Question">
+      <div class="fiche">
+        <label class="large">Votre question<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></span></label>
+        <label class="large"><span>Votre nom <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="que-nom" name="Nom" autocomplete="name" maxlength="80"></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-comment-dots"/></svg>Préparer ma question</button>
+    </form>
+  </section>
+
+  <div id="pret" tabindex="-1" hidden>
+    <h2>Votre message est prêt</h2>
+    <p data-consigne></p>
+    <pre></pre>
+    <div class="suite">
+      <a class="bouton" target="_blank" rel="noopener"></a>
+      <button type="button" class="second" data-copier>Copier le message</button>
     </div>
+    <button type="button" class="retour">Modifier le message</button>
   </div>
-</section>
 </main>
+</div>
 <footer class="pied">
-  <div class="conteneur">
-    <div class="grille">
-      <div>
-        <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#12213f" stroke="#e0a526" stroke-width="2"/><g stroke="#e0a526" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M32 6v6M32 52v6M6 32h6M52 32h6M13.6 13.6l4.2 4.2M46.2 46.2l4.2 4.2M13.6 50.4l4.2-4.2M46.2 17.8l4.2-4.2"/></g><path d="M29 16h6v10h10v6H35v16h-6V32H19v-6h10z" fill="#fbe9b7"/></svg><span>JLN Mission<small>Jésus Lumière des Nations</small></span></a>
-        <p style="margin-top:1rem">Annoncer la lumière de l'Évangile de Jésus-Christ à toutes les nations.</p>
-      </div>
-      <div>
-        <h3>La mission</h3>
-        <ul>
-          <li><a href="a-propos.html">Qui sommes-nous</a></li>
-          <li><a href="eglises.html">Nos églises</a></li>
-          <li><a href="structures.html">Nos structures</a></li>
-          <li><a href="predications.html">Prédications</a></li>
-          <li><a href="evenements.html">Agenda</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Nous joindre</h3>
-        <ul>
-          <li><a href="tel:+243999964995">+243 999 964 995</a></li>
-          <li><a href="https://wa.me/243999964995">WhatsApp</a></li>
-          <li><a href="contact.html">Écrire à la mission</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Suivez-nous</h3>
-        <ul>
-          <li><a href="https://www.facebook.com/pasteurlevi" rel="noopener">Facebook · Pasteur Lévi</a></li>
-          <li><a href="https://www.facebook.com/terresacree.jln" rel="noopener">Facebook · Terre Sacrée</a></li>
-          <li><a href="predications.html">YouTube · ADNJ TV</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="bas">© <span id="annee">2026</span> Mission Jésus Lumière des Nations. Tous droits réservés.</p>
+  <blockquote>«&nbsp;Cette lumière était la véritable lumière, qui, en venant dans le monde, éclaire tout homme.&nbsp;»<cite>Jean 1.9</cite></blockquote>
+  <div class="joindre">
+    <p>Une question, un besoin&nbsp;? Appelez-nous.</p>
+    <a class="numero" href="tel:+243999964995">+243&nbsp;999&nbsp;964&nbsp;995</a>
+    <a class="ecrire" href="https://wa.me/243999964995"><svg class="whatsapp" aria-hidden="true"><use href="#i-whatsapp"/></svg>Écrire sur WhatsApp</a>
+  </div>
+  <div class="plan">
+    <a class="signature" href="index.html"><svg viewBox="66 62 379.500 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg><span><b>JLN Mission</b>Jésus Lumière des Nations</span></a>
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li>
+        <li><a href="eglises.html">Nos églises</a></li>
+        <li><a href="oeuvres.html">Nos œuvres</a></li>
+        <li><a href="predications.html">Prédications</a></li>
+      </ul>
+      <ul>
+        <li><a href="evenements.html">Agenda</a></li>
+        <li><a href="soutenir.html">Soutenir</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://aa.jlnmission.org">Alliance Academy</a></li>
+      </ul>
+      <ul>
+        <li><a href="contact.html#rendez-vous">Prendre rendez-vous</a></li>
+        <li><a href="contact.html#priere">Demander une prière</a></li>
+        <li><a href="contact.html#question">Poser une question</a></li>
+      </ul>
+    </nav>
+    <ul class="suivre">
+      <li><span>Église Terre Sacrée</span><a href="https://www.facebook.com/terresacree.jln" aria-label="Église Terre Sacrée sur Facebook" title="Facebook"><svg class="facebook" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.youtube.com/@terresacreetv-canalmission" aria-label="Église Terre Sacrée sur YouTube" title="YouTube"><svg class="youtube" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+      <li><span>Levi Kongolo</span><a href="https://www.facebook.com/pasteurlevi" aria-label="Levi Kongolo sur Facebook" title="Facebook"><svg class="facebook" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.instagram.com/levi_kongolo/" aria-label="Levi Kongolo sur Instagram" title="Instagram"><svg class="instagram" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    </ul>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/site.js?v=b5938dee"></script>
+<script src="assets/js/contact.js?v=b7d9e20f"></script>
 </body>
 </html>

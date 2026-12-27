@@ -1,0 +1,37 @@
+// Ce que toutes les pages partagent : menu, versets du pied de page, adresse du site.
+export const ADRESSE = 'https://jlnmission.org';
+
+// `maintenance` : page qui reste ouverte quand le mode maintenance est activé (voir public/.htaccess).
+export const MENU = [
+  { fichier: 'index.html', nom: 'Accueil', icone: 'house', maintenance: true },
+  { fichier: 'qui-sommes-nous.html', nom: 'Qui sommes-nous', icone: 'people-group', maintenance: true },
+  { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church' },
+  { fichier: 'oeuvres.html', nom: 'Nos œuvres', icone: 'handshake-angle' },
+  { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play' },
+  { fichier: 'evenements.html', nom: 'Agenda', icone: 'calendar-days' },
+  { fichier: 'soutenir.html', nom: 'Soutenir', icone: 'hand-holding-heart' },
+  { fichier: 'contact.html', nom: 'Contact', icone: 'envelope', maintenance: true, bouton: true },
+];
+
+export const VERSETS = {
+  jean: ['Cette lumière était la véritable lumière, qui, en venant dans le monde, éclaire tout homme.', 'Jean 1.9'],
+  esaie: ['Lève-toi, sois éclairée, car ta lumière arrive', 'Ésaïe 60.1'],
+};
+
+// Fiche lue par Google, sur la page d'accueil.
+export const FICHE = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: 'Mission Jésus Lumière des Nations (JLN Mission)',
+  alternateName: 'JLN Mission',
+  url: ADRESSE,
+  logo: `${ADRESSE}/assets/img/favicon.svg`,
+  telephone: '+243 999 964 995',
+  sameAs: [
+    'https://www.facebook.com/pasteurlevi',
+    'https://www.facebook.com/terresacree.jln',
+    'https://www.youtube.com/@terresacreetv-canalmission',
+    'https://www.instagram.com/levi_kongolo/',
+  ],
+  areaServed: ['Kinshasa', 'Lubumbashi', 'Mbanza-Ngungu', 'Brazzaville'],
+};

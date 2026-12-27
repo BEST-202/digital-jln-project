@@ -2,78 +2,67 @@
 
 Digitalisation de la **Mission Jésus Lumière des Nations (JLN Mission)**.
 
-## Site officiel `jlnmission.org` (dossier `site/`)
+## Le site `jlnmission.org`
 
-Site statique en français, sans rien à charger d'ailleurs, pour rester rapide sur les connexions mobiles lentes.
+Site statique en français. Toutes les pages partagent le même menu, le même pied de page et le même style.
 
 | Page | Fichier |
 |---|---|
 | Accueil | `index.html` |
-| Qui sommes-nous (vision, pasteur, croyances) | `a-propos.html` |
-| Nos églises (Kinshasa, Mbanza-Ngungu, Brazzaville) | `eglises.html` |
-| Nos structures (Terre Sacrée, Losambo, Alliance Academy, Allô Grossesse, Clinique de l'âme, Éditions Kenawe, Alliance Méditation du jour) | `structures.html` |
-| Prédications (ADNJ TV, livres, audio) | `predications.html` |
+| Qui sommes-nous (histoire, vision, pasteurs, valeurs) | `qui-sommes-nous.html` |
+| Nos églises | `eglises.html` |
+| Nos œuvres | `oeuvres.html` |
+| Prédications | `predications.html` |
 | Agenda | `evenements.html` |
-| Soutenir (Mobile Money, diaspora) | `soutenir.html` |
-| Contact (téléphone, WhatsApp, prière) | `contact.html` |
+| Soutenir | `soutenir.html` |
+| Contact (rendez-vous, prière, question) | `contact.html` |
+| Site en maintenance | `maintenance.html` |
+| Page introuvable | `404.html` |
 
-Référencement inclus : titres et descriptions par page, balises Open Graph, données structurées `Church` (schema.org), `sitemap.xml`, `robots.txt`, page 404.
+Les anciennes adresses `a-propos.html`, `structures.html` et `nous-ecrire.html` redirigent vers les nouvelles pages (voir `.htaccess`).
 
-### Aperçu local
+## Organisation du dépôt
 
-Ouvrir `site/index.html` dans un navigateur, ou :
+- `site/` : le site prêt à mettre en ligne. **Ne pas le modifier à la main** : il est recréé à chaque compilation.
+- `src/pages/` : le contenu de chaque page. Les lignes en haut du fichier donnent le titre, la description et le style.
+- `src/gabarit/` : ce qui est commun à toutes les pages (en-tête, pied de page, icônes).
+- `src/site.js` : l'adresse du site, le menu et les versets du pied de page.
+- `src/styles/` : le style ([Tailwind CSS](https://tailwindcss.com) 4). Les couleurs, la police, l'en-tête et le pied de page sont dans `commun.css`.
+- `src/public/` : images, police, scripts, `.htaccess` et `robots.txt`, copiés tels quels.
 
-```bash
-cd site && python3 -m http.server 8000
-```
+## Modifier le site
 
-### Mise en ligne sur Hostinger
-
-1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
-2. Sauvegarder puis vider `public_html` (le site Hostinger Horizons actuel doit être désactivé ou remplacé).
-3. Téléverser **le contenu** du dossier `site/` dans `public_html` (y compris `.htaccess`).
-4. Dans Google Search Console, ajouter jlnmission.org et soumettre `https://jlnmission.org/sitemap.xml`.
-
-### Page de maintenance (`site/maintenance.html`)
-
-La page tient dans un seul fichier (police, logo et animation inclus). Elle renvoie vers `site/qui-sommes-nous.html` et `site/nous-ecrire.html`, qui restent consultables pendant la maintenance.
-
-`nous-ecrire.html` est la page Contact. Elle contient trois formulaires (rendez-vous, prière, question). Le visiteur envoie lui-même le message depuis WhatsApp ; le site ne stocke rien. Pour changer le numéro ou passer à l'e-mail, modifier `WHATSAPP` ou `EMAIL` au début du script de la page.
-
-#### Modifier le style (Tailwind CSS)
-
-Les trois pages utilisent [Tailwind CSS](https://tailwindcss.com) 4. Le CSS est compilé puis rangé dans la balise `<style>` de chaque page : il n'y a rien de plus à téléverser.
-
-- `styles/commun.css` : couleurs, police, en-tête et pied de page communs aux trois pages.
-- `styles/maintenance.css`, `styles/qui-sommes-nous.css`, `styles/nous-ecrire.css` : le style propre à chaque page.
-- Dans le HTML, les classes Tailwind sont disponibles, y compris avec les couleurs JLN (`bg-petrole`, `text-doux`, `px-marge`).
-
-Après chaque modification du style ou des classes, avec Node.js 20 ou plus récent :
+Avec Node.js 20 ou plus récent :
 
 ```bash
 npm install     # la première fois seulement
 npm run build
 ```
 
-Ne pas modifier le bloc `<style>` des trois pages à la main : il est remplacé à chaque compilation.
+La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`.
 
-#### Mettre la page en ligne
+Aperçu local : `cd site && python3 -m http.server 8000`, puis ouvrir http://localhost:8000.
 
-1. Téléverser `maintenance.html`, `qui-sommes-nous.html`, `nous-ecrire.html` et `.htaccess` dans `public_html`.
-2. Dans `.htaccess`, retirer le `#` devant les six lignes du bloc « Mode maintenance » : toutes les autres adresses du site affichent alors la page de maintenance, avec le code 503.
-3. Pour rouvrir le site, remettre les `#`.
+## Mettre en ligne sur Hostinger
 
-### Contenu à compléter avec la mission
+1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
+2. Sauvegarder le contenu de `public_html`, puis le vider.
+3. Téléverser **le contenu** du dossier `site/` dans `public_html`, y compris `.htaccess` (fichier caché).
+4. Dans Google Search Console, soumettre `https://jlnmission.org/sitemap.xml`.
 
-Les éléments manquants sont signalés sur les pages par un encadré jaune « à compléter ».
+### Mode maintenance
 
-- Adresses, responsables et horaires des cultes des trois églises
-- Responsables de chaque structure
-- Parcours du Pasteur Lévi Kongolo Kazadi et sa photo
-- Lien de la chaîne YouTube ADNJ TV, vidéo récente et playlists par thème
-- Titres des livres et brochures du pasteur
-- Numéros Mobile Money officiels (M-Pesa, Orange Money, Airtel Money, MTN) et noms des comptes
+Dans `.htaccess`, retirer le `#` devant les lignes du bloc « Mode maintenance ». Seules les pages Maintenance, Qui sommes-nous et Contact restent alors ouvertes ; les autres adresses affichent la page de maintenance avec le code 503. Remettre les `#` pour rouvrir le site.
+
+## Formulaires
+
+Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien et n'envoie rien à un autre service. Le numéro se change au début de `src/public/assets/js/contact.js`, et dans les liens des pages et du pied de page.
+
+## À compléter avec la mission
+
+- Adresses et horaires des cultes de chaque église
+- Responsable de Mbanza-Ngungu
+- Moyens officiels pour les dons (Mobile Money, noms des comptes)
 - Adresse e-mail officielle et adresse du siège
+- Liens de Kenawe, Losambo et Allô Grossesse
 - Dates et lieux des prochains événements
-- Confirmer le numéro +243 999 964 995 et les pages Facebook `pasteurlevi` et `terresacree.jln`
-- Valider le résumé « Ce que nous croyons »
