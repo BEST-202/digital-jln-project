@@ -4,3 +4,12 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Mode maintenance : retirer le « # » au début des lignes ci-dessous pour l'activer,
+# le remettre pour rouvrir le site. Le code 503 indique à Google que la fermeture est
+# temporaire. Aucun autre fichier du site n'est modifié.
+#ErrorDocument 503 /maintenance.html
+#RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+#RewriteRule ^ - [R=503,L]
+#Header always set Retry-After "3600" "expr=%{REQUEST_STATUS} == 503"
+#Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} == 503"

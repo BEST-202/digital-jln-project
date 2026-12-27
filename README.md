@@ -34,6 +34,14 @@ cd site && python3 -m http.server 8000
 3. Téléverser **le contenu** du dossier `site/` dans `public_html` (y compris `.htaccess`).
 4. Dans Google Search Console, ajouter jlnmission.org et soumettre `https://jlnmission.org/sitemap.xml`.
 
+### Page de maintenance (`site/maintenance.html`)
+
+La page tient dans un seul fichier (police, logo et animation inclus).
+
+1. Téléverser `maintenance.html` et `.htaccess` dans `public_html`.
+2. Dans `.htaccess`, retirer le `#` devant les cinq lignes du bloc « Mode maintenance » : toutes les adresses du site affichent alors la page, avec le code 503.
+3. Pour rouvrir le site, remettre les `#`.
+
 ### Contenu à compléter avec la mission
 
 Les éléments manquants sont signalés sur les pages par un encadré jaune « à compléter ».
