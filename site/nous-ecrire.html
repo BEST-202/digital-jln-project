@@ -157,7 +157,7 @@ button:active,.bouton:active{transform:scale(.98)}
 <main>
   <section id="rendez-vous">
     <h2>Prendre <span>rendez-vous</span> avec un pasteur</h2>
-    <p>Les pasteurs reçoivent dans le cadre de la Clinique de l’âme, chaque mardi et jeudi, uniquement sur rendez-vous. Le vôtre est fixé une fois que nous vous avons répondu.</p>
+    <p>Les pasteurs reçoivent dans le cadre de la Clinique de l’âme, chaque mardi et jeudi, uniquement sur rendez-vous. Indiquez le jour et l’heure qui vous conviennent.</p>
     <form action="https://wa.me/243999964995" data-titre="Demande de rendez-vous">
       <label>Votre nom<input id="rdv-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></label>
       <label>Votre téléphone<input id="rdv-tel" name="Téléphone" data-erreur="Écrivez votre numéro de téléphone." type="tel" autocomplete="tel" maxlength="30" required></label>
@@ -184,14 +184,10 @@ button:active,.bouton:active{transform:scale(.98)}
         <p class="note" id="rdv-type-note" hidden>Le pasteur peut accorder un rendez-vous exceptionnel, selon sa convenance.</p>
       </fieldset>
       <!-- Le script remplit cette liste avec les prochains mardis et jeudis. Sans script, le calendrier ci-dessous reste affiché. -->
-      <label class="large" hidden>Jour souhaité<select id="rdv-clinique" name="Jour souhaité" data-erreur="Choisissez un mardi ou un jeudi." required disabled><option value="">Choisissez une date</option></select></label>
-      <label class="large">Jour souhaité<input id="rdv-jour" name="Jour souhaité" data-erreur="Choisissez un jour, à partir d’aujourd’hui." type="date" required></label>
-      <fieldset class="large segments" style="--c:3">
-        <legend>Moment de la journée</legend>
-        <label><input type="radio" id="rdv-mom-1" name="Moment" value="Matin" checked><span>Matin</span></label>
-        <label><input type="radio" id="rdv-mom-2" name="Moment" value="Après-midi"><span>Après-midi</span></label>
-        <label><input type="radio" id="rdv-mom-3" name="Moment" value="Soir"><span>Soir</span></label>
-      </fieldset>
+      <label hidden>Jour souhaité<select id="rdv-clinique" name="Jour souhaité" data-erreur="Choisissez un mardi ou un jeudi." required disabled><option value="">Choisissez une date</option></select></label>
+      <label>Jour souhaité<input id="rdv-jour" name="Jour souhaité" data-erreur="Choisissez un jour, à partir d’aujourd’hui." type="date" required></label>
+      <label>Heure souhaitée<input id="rdv-heure" name="Heure souhaitée" data-erreur="Choisissez une heure." type="time" aria-describedby="rdv-heure-note" data-aide="rdv-heure-note" required></label>
+      <p class="note large" id="rdv-heure-note">Le pasteur vous confirmera le jour et l’heure.</p>
       <label class="large"><span>Sujet <small>(facultatif)</small></span><textarea id="rdv-sujet" name="text" data-nom="Sujet" maxlength="1000"></textarea></label>
       <p class="note large" data-note></p>
       <button class="large">Préparer ma demande</button>
@@ -348,6 +344,7 @@ button:active,.bouton:active{transform:scale(.98)}
         const [a, m, j] = valeur.split('-').map(Number);
         valeur = enClair(new Date(a, m - 1, j));
       }
+      if (champ.type === 'time') valeur = valeur.replace(':', ' h ');
       lignes.push(`${champ.dataset.nom || champ.name} : ${valeur}`);
     }
     return `${form.dataset.titre}\n\n${lignes.join('\n')}`;
@@ -361,7 +358,8 @@ button:active,.bouton:active{transform:scale(.98)}
     if (bon) {
       texte?.remove();
       champ.removeAttribute('aria-invalid');
-      champ.removeAttribute('aria-describedby');
+      if (champ.dataset.aide) champ.setAttribute('aria-describedby', champ.dataset.aide);
+      else champ.removeAttribute('aria-describedby');
     } else if (!texte) {
       texte = document.createElement('span');
       texte.id = champ.id + '-erreur';
@@ -369,7 +367,7 @@ button:active,.bouton:active{transform:scale(.98)}
       texte.textContent = champ.dataset.erreur;
       champ.after(texte);
       champ.setAttribute('aria-invalid', 'true');
-      champ.setAttribute('aria-describedby', texte.id);
+      champ.setAttribute('aria-describedby', [texte.id, champ.dataset.aide].filter(Boolean).join(' '));
     }
     return bon;
   }
