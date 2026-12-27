@@ -61,8 +61,6 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 ## À compléter avec la mission
 
 - Adresse de chaque église, et pasteur de Paris
-- Lien Zoom de « Monte à la Brèche », et fuseau horaire de ce programme
-- Programme du 1er du mois avec l’Apôtre Levi Kongolo : nom, heure et lieu
 - Responsable de Mbanza-Ngungu
 - Moyens officiels pour les dons (Mobile Money, noms des comptes)
 - Adresse e-mail officielle et adresse du siège
