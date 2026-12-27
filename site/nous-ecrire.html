@@ -22,13 +22,30 @@ h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
 h1{font-size:clamp(2.4rem,4.6vw,4.25rem)}
 h2{font-size:clamp(1.8rem,3vw,2.5rem)}
 
+/* Titre : les mots montent l'un après l'autre. */
+.mot{display:inline-block;overflow:hidden;padding:.06em .04em .14em 0;margin:-.06em -.04em -.14em 0;vertical-align:top}
+.mot>span{display:inline-block;animation:monte .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 120ms)}
+.entre{animation:entre .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 420ms)}
+@keyframes monte{from{transform:translateY(110%)}}
+@keyframes entre{from{opacity:0;transform:translateY(20px)}}
+/* Passage d'une page à l'autre : le logo se déplace vers sa nouvelle place. */
+@view-transition{navigation:auto}
+::view-transition-group(logo){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+
 .choix{display:flex;flex-direction:column;gap:clamp(2rem,6vh,4.5rem);padding:clamp(1.25rem,3vw,2.5rem) var(--marge) clamp(2rem,5vw,4rem);background:var(--safran)}
 .barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem}
-.barre svg{display:block;width:64px;height:auto}
+.barre svg{view-transition-name:logo;display:block;width:64px;height:auto}
 .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline 2px;text-underline-offset:.3em}
-.choix nav a{display:flex;align-items:center;min-height:64px;padding:.75rem 1.25rem;border:2px solid var(--encre);font-weight:700;font-size:1.25rem;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s}
-.choix li+li a{border-top:0}
-.choix nav a:hover,.choix nav a[aria-current]{background:var(--encre);color:var(--blanc)}
+
+/* Choix du formulaire : un bloc noir glisse derrière le choix en cours (--i est posé par le script). */
+nav ul{position:relative;display:grid;grid-auto-rows:1fr;border:2px solid var(--encre)}
+nav li{position:relative}
+nav li+li{box-shadow:0 -2px var(--encre)}
+nav a{display:flex;align-items:center;height:100%;min-height:64px;padding:.75rem 1.25rem;font-weight:700;font-size:1.25rem;line-height:1.2;text-decoration:none;transition:color .25s}
+.js nav ul::before{content:"";position:absolute;inset:0 0 auto;height:calc(100%/3);background:var(--encre);transform:translateY(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.3,.8,.2,1)}
+nav a[aria-current]{color:var(--blanc)}
+nav a:focus-visible{outline-offset:-6px}
+.court{display:none}
 
 main{align-self:start;padding:clamp(2rem,6vw,6.5rem) var(--marge) clamp(2.5rem,5vw,4rem)}
 main section{max-width:36rem}
@@ -38,24 +55,71 @@ h2 span{white-space:nowrap}
 section>p,#pret>p{margin-top:1rem}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
 label{display:grid;gap:.4rem;align-content:start;font-weight:600;font-size:1.0625rem}
+fieldset{display:grid;gap:.6rem;margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:.4rem;font-weight:600;font-size:1.0625rem}
+.cartes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartes legend,.segments legend{grid-column:1/-1}
+.cartes label,.segments label{position:relative;font-size:1rem;line-height:1.25;cursor:pointer}
+.cartes input,.segments input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.cartes label{gap:0;grid-template-rows:auto 1fr;border:2px solid var(--encre);transition:background-color .2s,color .2s,transform .15s}
+.cartes img,.cartes i{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.cartes i{display:grid;place-items:center;background:var(--safran)}
+.cartes i svg{width:46%;fill:var(--encre)}
+.cartes span{padding:.6rem .7rem .7rem}
+.segments{grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:0}
+.segments label{place-items:center;align-content:center;min-height:52px;padding:.5rem;border:2px solid var(--encre);text-align:center;transition:background-color .2s,color .2s}
+.segments label+label{border-left:0}
+.cartes label:has(:checked),.segments label:has(:checked){background:var(--encre);color:var(--blanc)}
+.cartes label:active{transform:scale(.97)}
+.cartes label:has(:focus-visible),.segments label:has(:focus-visible){outline:3px solid var(--encre);outline-offset:3px;z-index:1}
 label small{font-weight:400;font-size:1rem}
 .large{grid-column:1/-1}
 input,select,textarea{width:100%;min-height:52px;padding:.7rem .9rem;border:2px solid var(--encre);border-radius:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.4 Archivo,"Helvetica Neue",Arial,sans-serif}
-textarea{min-height:10rem;resize:vertical}
-button,.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.8rem 1.6rem;border:2px solid var(--encre);border-radius:0;background:var(--encre);color:var(--blanc);font:700 1.125rem/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
-button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
-.second:hover{background:var(--encre);color:var(--blanc)}
+textarea{min-height:8.5rem;resize:vertical;field-sizing:content}
+input,textarea{transition:box-shadow .2s}
+input:focus-visible,textarea:focus-visible{outline:0;box-shadow:inset 0 -6px var(--safran)}
+[aria-invalid=true]{border-color:#b3170c}
+.erreur{display:flex;gap:.4rem;color:#b3170c;font-weight:600;font-size:1rem;line-height:1.35;animation:entre .3s both}
+/* Changement de formulaire : le contenu arrive du côté choisi. */
+.js main section>*,.js #pret>*{animation:arrive .45s cubic-bezier(.2,.8,.2,1) both}
+.js main section>:nth-child(2),.js #pret>:nth-child(2){animation-delay:50ms}
+.js main section>:nth-child(3),.js #pret>:nth-child(4){animation-delay:100ms}
+@keyframes arrive{from{opacity:0;transform:translate(var(--dx,0),var(--dy,16px))}}
+button,.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.8rem 1.6rem;border:2px solid var(--encre);border-radius:0;background:linear-gradient(var(--encre),var(--encre)) no-repeat 0 100%/100% 100% var(--blanc);color:var(--blanc);font:700 1.125rem/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .2s,transform .15s}
+button:hover,.bouton:hover,.second{background-size:100% 0;color:var(--encre)}
+.second:hover{background-size:100% 100%;color:var(--blanc)}
+button:active,.bouton:active{transform:scale(.98)}
 .note{font-size:1rem;line-height:1.5}
 
 #pret{max-width:36rem}
 #pret:focus{outline:0}
-#pret pre{margin:1.5rem 0;padding:1.25rem;background:#f3f1ec;font:inherit;font-size:1.0625rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.js #pret pre{animation:bulle .55s .12s cubic-bezier(.2,1.1,.3,1) both;transform-origin:100% 100%}
+@keyframes bulle{from{opacity:0;transform:scale(.85) translateY(24px)}}
+#pret pre{margin:1.5rem 0;padding:1.25rem 1.4rem;border-radius:20px 20px 0 20px;background:var(--safran);font:inherit;font-size:1.0625rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .suite{display:flex;flex-wrap:wrap;gap:.75rem}
 #pret .retour{margin-top:1rem;min-height:44px;padding:0;border:0;background:none;color:var(--encre);font-weight:600;font-size:1.0625rem;text-decoration:underline 2px;text-underline-offset:.3em}
 
-@media (max-width:820px){body{display:block}.choix{gap:2rem}}
-@media (max-width:480px){form{grid-template-columns:minmax(0,1fr)}form button,.suite>*{width:100%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:820px){
+  body{display:block}
+  .choix{gap:1.5rem;padding-bottom:1.5rem}
+  h1{font-size:clamp(2.1rem,8.5vw,3.5rem)}
+  /* Onglets collés en haut de l'écran : on change de formulaire sans remonter. */
+  .choix{display:contents}
+  .barre,h1{background:var(--safran);padding-inline:var(--marge)}
+  .barre{padding-top:1.25rem;padding-bottom:1.25rem}
+  h1{padding-bottom:1.5rem}
+  nav{position:sticky;top:0;z-index:2;padding:0 var(--marge) 1.25rem;background:var(--safran)}
+  nav ul{grid-auto-flow:column;grid-auto-columns:1fr}
+  nav li+li{box-shadow:-2px 0 var(--encre)}
+  nav a{justify-content:center;min-height:52px;padding:.5rem .15rem;font-size:1rem;text-align:center}
+  .js nav ul::before{inset:0 auto 0 0;width:calc(100%/3);height:auto;transform:translateX(calc(var(--i,0)*100%))}
+  .long{display:none}.court{display:inline}
+  main{padding-top:2rem}
+  main section,#pret{scroll-margin-top:6.5rem}
+}
+@media (max-width:480px){.cartes span{padding:.5rem .45rem .6rem;font-size:.9375rem}form{grid-template-columns:minmax(0,1fr)}form button,.suite>*{width:100%}}
+@media (max-width:360px){.cartes{gap:.4rem}.cartes span{padding-inline:.35rem;font-size:.875rem;letter-spacing:-.01em}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 </style>
 </head>
 <body>
@@ -64,12 +128,12 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     <a href="/" aria-label="JLN Mission, accueil"><svg viewBox="66 62 379.500 320" fill="#131210" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></a>
     <a class="lien" href="/">Retour à l’accueil</a>
   </div>
-  <h1>Comment pouvons-nous vous aider&nbsp;?</h1>
+  <h1><span class="mot" style="--n:0"><span>Comment</span></span> <span class="mot" style="--n:1"><span>pouvons-nous</span></span> <span class="mot" style="--n:2"><span>vous</span></span> <span class="mot" style="--n:3"><span>aider&nbsp;?</span></span></h1>
   <nav aria-label="Formulaires">
     <ul>
-      <li><a href="#rendez-vous">Prendre rendez-vous</a></li>
-      <li><a href="#priere">Demander une prière</a></li>
-      <li><a href="#question">Poser une question</a></li>
+      <li><a href="#rendez-vous"><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></a></li>
+      <li><a href="#priere"><span class="long">Demander une prière</span><span class="court">Prière</span></a></li>
+      <li><a href="#question"><span class="long">Poser une question</span><span class="court">Question</span></a></li>
     </ul>
   </nav>
 </header>
@@ -78,11 +142,21 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     <h2>Prendre <span>rendez-vous</span> avec un pasteur</h2>
     <p>Dites-nous quand vous êtes disponible. Le rendez-vous est fixé une fois que nous vous avons répondu.</p>
     <form action="https://wa.me/243999964995" data-titre="Demande de rendez-vous">
-      <label>Votre nom<input id="rdv-nom" name="Nom" autocomplete="name" maxlength="80" required></label>
-      <label>Votre téléphone<input id="rdv-tel" name="Téléphone" type="tel" autocomplete="tel" maxlength="30" required></label>
-      <label class="large">Avec quel pasteur&nbsp;?<select id="rdv-pasteur" name="Pasteur"><option>Pas de préférence</option><option>Apôtre Levi Kongolo</option><option>Pasteur Grace Tshiashala</option></select></label>
-      <label>Jour souhaité<input id="rdv-jour" name="Jour souhaité" type="date" required></label>
-      <label>Moment<select id="rdv-moment" name="Moment"><option>Matin</option><option>Après-midi</option><option>Soir</option></select></label>
+      <label>Votre nom<input id="rdv-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></label>
+      <label>Votre téléphone<input id="rdv-tel" name="Téléphone" data-erreur="Écrivez votre numéro de téléphone." type="tel" autocomplete="tel" maxlength="30" required></label>
+      <fieldset class="large cartes">
+        <legend>Avec quel pasteur&nbsp;?</legend>
+        <label><input type="radio" id="rdv-past-1" name="Pasteur" value="Pas de préférence" checked><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span>Pas de préférence</span></label>
+        <label><input type="radio" id="rdv-past-2" name="Pasteur" value="Apôtre Levi Kongolo"><img src="data:image/webp;base64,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" width="176" height="176" alt=""><span>Apôtre Levi Kongolo</span></label>
+        <label><input type="radio" id="rdv-past-3" name="Pasteur" value="Pasteur Grace Tshiashala"><img src="data:image/webp;base64,UklGRhYLAABXRUJQVlA4IAoLAAAQOACdASqwALAAPmEskUYkIqGhK3a6kIAMCUAaicMrm9LP4HnF8u9s/xWNA/zfD9Mm4J80Pmpfhn7TG/Qeg1+oHXHWmC2j/qvMnZaEu74XZeIib0o3wylynOQ29Oqdb0k/ah1m9kOv4RZk7/UgTCrHd3KHNWY+P8v7sPk55YbmXP8vgdhgO6jPR96WVGkOsVfwO8XnS593Q1Vp0YZr3U6qTEjmo9nH+v0V0p47RvHhPEigqHcjtXyr4FwIQddx/vTTtJNiPe5+wuKw1ok1U8L9kjKZyUznyDPeDIojTnx7F/ZbxvJ4jARThq1a4zvJ1JjYC0BgAxL5LrAp9COvnSJE+2TiPdaoK+n+tOolgtK7H2iGYRNVzBCcQRHUmp/v1HR9BEOax3mNlRKFLTFdQvFqep2QxSkgO86cEkH0WkQ16zH2LjoiUQDycJTVxRHajYAeoSKNISJrKnyG+MXnaZVxE0PZ8+EDmXKKlsiEdPjezDVTsGN76mFIhQs2vyMlCmk+MPHfLZIRDyCoH5y4ygoYn+nEe+WN9bIqerRZSvPmSkePEubFT0xOmGDH7cuBCCQbPkLMLyyeAQu+kwGXnEjcioQHJV2g0pVwAP7wOEP/PMf6N/Yfcy6HMwG3dewbDzdZK4+seeKWK+o9lp4U0z1EJdaNbuoZ9tSae82WXP681MzjVIckUKRhrD5iJKaqqBtfk67y1w37vO9JmIYkQGU4gBIoLGYy4zispcxxXP7kdSvZxvUNh+pZDFbpMrzecsW372dsEJi0wQxVWr2PVc27oJrumDS2alUpRepf2iURjSua4qT2g88R/eOJ33Q2GiTVw0/L9Y81MJZ5ECfmSeZpM/GGVYSlb1jJ+xo6PA2g5xyCoZ7pRuNSy7y9N4PmZr7BOyl1YuLTb/gDkuCfwlvAQotwAcwTnE5cshTCDNZJ63htONhXQkIEfh9J2WjSnHWrOQ79JEp7xRW0jASON9KSMaVSsIicQ3LHHHhZD9VzL9d1DJXh5PjRtDuNqh9GNJjkIcU0qMzfmydkKPRrr+NjHHdnvD5Lb2HYoAN4iaW3Z+35sEwT4lqfyD4BE/vxFxS32l/KIzdadl8DAJrf+rFdZ+Hfl7ICUeh0bk2Y0b1hpkP9y/2VRMuBjbDZTEUsXOro9Ai/71JO+NaV4/K/0iQ3QoxKzPMT40r9UinaLlLd6ItS9gkHgSxfokbXVF5qtxWIa1IsziPbmVbfCjEiQlg7SKBT8h706DIu455LAzYYIE6VeCzldhoLpPULbEoBkdwHowIRNj6Js7Gyf/sKiU8fErKxUVaH5/cjlipDXaaddGq8Hed1qlQsrwX3RwWPWnZLpmJErEO81LCZaLJkiz6usGZ649Yze+2QWrKKIlNyXEBty+afRN11vHILwUFj+XQXxJMBN8OWardXvUmblhbMEYpW42nAOzDQZTKPdAzNv2JmjVpe/EL2BN+1mk8Jp4ifL/OaJDM2vowbnXOpsEC0Kt48PqsKENL857IaNPf8iShXzEuAUEZ4SfYNzdBo2ClHz1VCygrWvzIgGxOg2uhgZ+wb8CWSmhPp6fabxvt1hKhuJ4Z1Fb+/7XVZb637wzPIwiR5AYUlsb+tI4e4v0twXUfhdkMLvZtwLawuhofyu8KkO08Yur7Uj+1S8bxXH5nKCXbNYDUTvcWlUuueacJe59wz19Mg9Sezy81KaHlNXgIfqQCfuWxk0pCM8Co1tF+aw7ew4ZQyU5aLFNbnFVvRfF9BoqknSCFVVbjPnsfVUMziBCyK/zGMpGif8bTU2hd59O/O2OOITiEyIuNbAvqHgFrcfl/IYe3Xw/W9ZlRcp3H2Jy9xh8ON/QBsdFSMnoqdonRD0MgudcoUNp+p3hQeVCcvrJl5lAB2sjTkRkeNEKvQzHssU+nn1jC1kkQmIwIrputYuMAZyPhtyYAAMNrdWbCu66SstYxLlXYtvi4b+HbafJ671naMxCVwh/sMktgkjNrTSWCFOhuMNcMjX3JnRS7+UNka8ZP/zCGPvU4y2QWgKynN7UEy1fHycg5LvTrB3Jh3ItAeVzz52e4W9CmzsTxPhI/yipKEYVkdxwNIjidlrHVXRPCaPypFnsXpf7U1scjr6MxSX+rEP9ODLZKfpTKayZjdw7f2mCByl1l+cdnPDWB1VKrsYmN8P11zCGRwAA014eww7PsyxjSUHkgx7ef0+6XxJDZyPmquOhHvA/5u9Njm+kJpcbihrfZvkGLAcTrm724Hj+9e4ewsNxfJHesFBiQKkdIGi+k9kYc4t5c3GayBYFU1ImA0+4ygeEMfp1k9e0ahEpz1LZUjb/2Lf7xbakmH7vCpV3EiCbel55/TTUcDVEoCxqLEBI9IUa1d/PSElA2wmbr4P5SN9hwM/yb60//E2e7DRCFcGekhVtXp2eYn60KjOw2yC5I/JKXqqlrMqiS1R2/AveNrxN8WH/Z6AAlvhKRgulAXa9JMZ0c0ohFkEDJQZnAZM6Upztg/VgjD+BnmaAEj44x3pI4EC2pgtn2/kIg85KzgS0C6zop1ue4LCTt+A5wQxGy3HsDPHPIOBK4QlA9Q4vHbt+d2/8phPWYrCa2qT0KgA5lJM0izjSPsTceGgxn6FfzwMf0+CYbNuafjGHFQt9oW8KX4gSh8+a3AK6/4mG27utRAGF0MdE2iB97SJkiTAcsfye5MGx/UZ6P22dYZX76YGdZp6RyvAmP2WFVZqCtC961W7bFLYKWAsa6lrixGT02UhGOvLHrn36x0U+1juF9eRuGuUKIZAwzX1FK47CEux0fed5Ds+aSGd/Y97W/3MbhghfhiC+CKwr/t2yBDheBK2VeNcvLREHU8CPO+5RE5W+53j/Pn1cdsstWP83+bvBFnHlPh0bs+BDlEU7A6nV3ObGOYvd0F9vx6tr+lin0yWAOmfaLTu3ePFqiCHbMn4mxwNXID8PvG8qd0rKhdsSIqBs6N7dqWYksjB/0Ulpxj3T0JkVmVUOcRrIaHwkuT9LD8PogNIptssaWa1jbkKrVnu6Wx5DG8H3OwDRUDFnWhVo5dYbRtaQI8ifs+mfEGmtbJjV/9Ddfxc8ulfANL8h6/I0BX3B0huzLWR6d23ZaelnKJ8qZZfs/5MOfQeO3IDxPXJYli8Q50smgI7k0wXY/9zoCAVD9Gaew6Je+cnzX3D0sDKk4OfXRgTEX+T96q2Tmh87RHm1Op9ZXEvX3xeC4PXMrYF1/E8EjsjZxkqaXCjJqq3+5PdnedSqshR/tlEWhzuMfBmM/pqdPmS8uHqcSZRcDnx4Ie3mt0eVSZRYJPhJr2QUCJQHjYbhVDrIRtHbhKKVVASBpOnYIAHY2s2/x2xcTVU43XH0kb5vIs0BZkudApggY6Mb0kntIB2ObnsNQqMNrS5+ZFz5ogi6sZ134llyGjhewYSZhCCoYmr+/4za2fGzFagsNT2DlKEEd4PCFR6wSPshc9WjYrpdBJn7ezBHZBpmLk3SgjJhRqVY2RoLWfvW+v4Aa0uOjsBsmcVTKzjENF2LG849GgBGPAxqzsupKGbhd/p4lah9wxAzFfTWve0w4OxQIaCHugGYalOiBN3Ky4KWutuly3Jh6cYhJv2r+aNGELnAtrLNcf/uAZDqXWe8K5oWdPz29W5HpEj+rNyE4/JUvJJF9d1jI3A854Rw6MM0DVvUgay1lkI2saZ8aBwQQGzXN7zyEbg4Fx2vAejuc7AuVrc0CzAtuS56h+GI+yhCRdbFCm77M/HKQ3015tZPPOyTwogDYpAAA=" width="176" height="176" alt=""><span>Pasteur Grace Tshiashala</span></label>
+      </fieldset>
+      <label class="large">Jour souhaité<input id="rdv-jour" name="Jour souhaité" data-erreur="Choisissez un jour, à partir d’aujourd’hui." type="date" required></label>
+      <fieldset class="large segments" style="--c:3">
+        <legend>Moment de la journée</legend>
+        <label><input type="radio" id="rdv-mom-1" name="Moment" value="Matin" checked><span>Matin</span></label>
+        <label><input type="radio" id="rdv-mom-2" name="Moment" value="Après-midi"><span>Après-midi</span></label>
+        <label><input type="radio" id="rdv-mom-3" name="Moment" value="Soir"><span>Soir</span></label>
+      </fieldset>
       <label class="large"><span>Sujet <small>(facultatif)</small></span><textarea id="rdv-sujet" name="text" data-nom="Sujet" maxlength="1000"></textarea></label>
       <p class="note large" data-note></p>
       <button class="large">Préparer ma demande</button>
@@ -93,9 +167,13 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     <h2>Demander une prière</h2>
     <p>Partagez votre sujet de prière, avec vos mots.</p>
     <form action="https://wa.me/243999964995" data-titre="Demande de prière">
-      <label class="large">Votre sujet de prière<textarea id="pri-sujet" name="text" data-nom="Sujet" maxlength="1500" required></textarea></label>
+      <label class="large">Votre sujet de prière<textarea id="pri-sujet" name="text" data-erreur="Écrivez votre sujet de prière." data-nom="Sujet" maxlength="1500" required></textarea></label>
       <label class="large"><span>Votre nom <small>(facultatif)</small></span><input id="pri-nom" name="Nom" autocomplete="name" maxlength="80"></label>
-      <label class="large">Souhaitez-vous qu’un pasteur vous rappelle&nbsp;?<select id="pri-rappel" name="Être rappelé"><option>Non</option><option>Oui</option></select></label>
+      <fieldset class="large segments" style="--c:2">
+        <legend>Souhaitez-vous qu’un pasteur vous rappelle&nbsp;?</legend>
+        <label><input type="radio" id="pri-rap-1" name="Être rappelé" value="Non" checked><span>Non</span></label>
+        <label><input type="radio" id="pri-rap-2" name="Être rappelé" value="Oui"><span>Oui</span></label>
+      </fieldset>
       <p class="note large" data-note></p>
       <button class="large">Préparer ma demande</button>
     </form>
@@ -105,7 +183,7 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     <h2>Poser une question</h2>
     <p>Sur la foi, la Bible, nos églises ou nos œuvres.</p>
     <form action="https://wa.me/243999964995" data-titre="Question">
-      <label class="large">Votre question<textarea id="que-texte" name="text" data-nom="Question" maxlength="1500" required></textarea></label>
+      <label class="large">Votre question<textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></label>
       <label class="large"><span>Votre nom <small>(facultatif)</small></span><input id="que-nom" name="Nom" autocomplete="name" maxlength="80"></label>
       <p class="note large" data-note></p>
       <button class="large">Préparer ma question</button>
@@ -147,7 +225,14 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     : 'Ce site n’enregistre rien. Vous enverrez votre message par WhatsApp, et la mission verra votre numéro.';
 
   function afficher() {
+    const avant = sections.indexOf(actuelle);
     actuelle = sections.find(s => '#' + s.id === location.hash) || sections[0];
+    const i = sections.indexOf(actuelle);
+    document.querySelector('nav ul').style.setProperty('--i', i);
+    // Première arrivée : le contenu monte. Ensuite : il vient de la droite ou de la gauche.
+    const cote = avant < 0 || avant === i ? 0 : Math.sign(i - avant);
+    actuelle.style.setProperty('--dx', `${cote * 36}px`);
+    actuelle.style.setProperty('--dy', cote ? '0px' : '16px');
     pret.hidden = true;
     for (const s of sections) s.hidden = s !== actuelle;
     for (const a of liens) {
@@ -171,6 +256,7 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
   function rediger(form) {
     const lignes = [];
     for (const champ of form.elements) {
+      if (champ.type === 'radio' && !champ.checked) continue;
       let valeur = champ.name ? champ.value.trim() : '';
       if (!valeur) continue;
       if (champ.type === 'date') {
@@ -182,12 +268,37 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
     return `${form.dataset.titre}\n\n${lignes.join('\n')}`;
   }
 
+  // Erreurs écrites sous le champ, retirées dès que la saisie est bonne.
+  function verifier(champ) {
+    if (!champ.dataset.erreur) return true;
+    const bon = champ.validity.valid && champ.value.trim() !== '';
+    let texte = document.getElementById(champ.id + '-erreur');
+    if (bon) {
+      texte?.remove();
+      champ.removeAttribute('aria-invalid');
+      champ.removeAttribute('aria-describedby');
+    } else if (!texte) {
+      texte = document.createElement('span');
+      texte.id = champ.id + '-erreur';
+      texte.className = 'erreur';
+      texte.textContent = champ.dataset.erreur;
+      champ.after(texte);
+      champ.setAttribute('aria-invalid', 'true');
+      champ.setAttribute('aria-describedby', texte.id);
+    }
+    return bon;
+  }
+
+  for (const form of document.forms) form.noValidate = true;
+  for (const form of document.forms) form.addEventListener('input', e => {
+    if (e.target.getAttribute('aria-invalid')) verifier(e.target);
+  });
   for (const form of document.forms) form.addEventListener('submit', e => {
     e.preventDefault();
-    // Un champ obligatoire rempli d'espaces ne compte pas.
-    for (const champ of form.elements) if (champ.required && !champ.value.trim()) {
-      champ.value = '';
-      champ.reportValidity();
+    const faux = [...form.elements].filter(champ => !verifier(champ));
+    if (faux.length) {
+      faux[0].focus({ preventScroll: true });
+      faux[0].scrollIntoView({ block: 'center' });
       return;
     }
     const message = rediger(form);
@@ -214,7 +325,8 @@ button:hover,.bouton:hover,.second{background:var(--blanc);color:var(--encre)}
   });
   pret.querySelector('.retour').addEventListener('click', () => {
     afficher();
-    actuelle.querySelector('input,textarea').focus();
+    actuelle.querySelector('input,textarea').focus({ preventScroll: true });
+    actuelle.scrollIntoView();
   });
 
   afficher();
