@@ -60,6 +60,7 @@
 
   .valeurs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem clamp(2rem,8vw,9rem)}
   .socle{align-self:start;position:sticky;top:3rem}
+  .socle b{font-weight:600}
   .socle p{max-width:38ch;margin-top:1.5rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
   .valeurs li+li{margin-top:1.75rem}
   .valeurs li p{margin-top:.25rem}
@@ -75,9 +76,10 @@
   .oeuvres img{height:auto;aspect-ratio:1;object-fit:contain;padding:.4rem;border-radius:16px;background:var(--color-blanc)}
   .oeuvres .nuit{background:#000829}
   .oeuvres b{font-weight:600}
-  .eglises{display:grid;grid-template-columns:clamp(9rem,20vw,17rem) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem)}
-  .eglises img{width:100%;padding:1rem}
-  .eglises p{max-width:44ch;margin-top:1.25rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
+  .chapeau{max-width:44ch;margin-top:1.25rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
+  .eglises{display:grid;grid-template-columns:clamp(8rem,15vw,13rem) minmax(0,1fr);align-items:center;gap:1.25rem clamp(1.25rem,3vw,2.5rem);margin-top:clamp(2rem,3.5vw,3rem)}
+  .eglises img{width:100%;padding:.75rem}
+  .eglises p{max-width:34ch;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
   .groupes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.75rem clamp(2rem,6vw,7rem);margin-top:clamp(3rem,5vw,4.5rem)}
   .groupes ul{display:grid;gap:1.5rem;margin-top:1.5rem}
   .groupes li{display:grid;grid-template-columns:6rem minmax(0,1fr);align-items:center;gap:1.25rem}
@@ -111,8 +113,6 @@
     .equipe li:first-child h3{align-self:end}
     .pasteurs h3{margin-top:.9rem;font-size:1.125rem}
     .pasteurs p{font-size:1rem;line-height:1.45}
-    .eglises{grid-template-columns:minmax(0,1fr)}
-    .eglises img{width:10rem}
     .groupes li{grid-template-columns:5rem minmax(0,1fr);gap:1rem}
     .aussi{padding-left:6rem}
   }
