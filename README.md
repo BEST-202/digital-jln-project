@@ -39,7 +39,7 @@ cd site && python3 -m http.server 8000
 La page tient dans un seul fichier (police, logo et animation inclus).
 
 1. Téléverser `maintenance.html` et `.htaccess` dans `public_html`.
-2. Dans `.htaccess`, retirer le `#` devant les cinq lignes du bloc « Mode maintenance » : toutes les adresses du site affichent alors la page, avec le code 503.
+2. Dans `.htaccess`, retirer le `#` devant les six lignes du bloc « Mode maintenance » : toutes les adresses du site affichent alors la page, avec le code 503.
 3. Pour rouvrir le site, remettre les `#`.
 
 ### Contenu à compléter avec la mission
