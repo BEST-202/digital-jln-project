@@ -4,7 +4,7 @@ Digitalisation de la **Mission Jésus Lumière des Nations (JLN Mission)**.
 
 ## Site officiel `jlnmission.org` (dossier `site/`)
 
-Site statique en français : HTML et CSS simples, sans dépendance externe, pour rester rapide sur les connexions mobiles lentes.
+Site statique en français, sans rien à charger d'ailleurs, pour rester rapide sur les connexions mobiles lentes.
 
 | Page | Fichier |
 |---|---|
@@ -39,6 +39,25 @@ cd site && python3 -m http.server 8000
 La page tient dans un seul fichier (police, logo et animation inclus). Elle renvoie vers `site/qui-sommes-nous.html` et `site/nous-ecrire.html`, qui restent consultables pendant la maintenance.
 
 `nous-ecrire.html` est la page Contact. Elle contient trois formulaires (rendez-vous, prière, question). Le visiteur envoie lui-même le message depuis WhatsApp ; le site ne stocke rien. Pour changer le numéro ou passer à l'e-mail, modifier `WHATSAPP` ou `EMAIL` au début du script de la page.
+
+#### Modifier le style (Tailwind CSS)
+
+Les trois pages utilisent [Tailwind CSS](https://tailwindcss.com) 4. Le CSS est compilé puis rangé dans la balise `<style>` de chaque page : il n'y a rien de plus à téléverser.
+
+- `styles/commun.css` : couleurs, police et en-tête communs aux trois pages.
+- `styles/maintenance.css`, `styles/qui-sommes-nous.css`, `styles/nous-ecrire.css` : le style propre à chaque page.
+- Dans le HTML, les classes Tailwind sont disponibles, y compris avec les couleurs JLN (`bg-petrole`, `text-doux`, `px-marge`).
+
+Après chaque modification du style ou des classes, avec Node.js 20 ou plus récent :
+
+```bash
+npm install     # la première fois seulement
+npm run build
+```
+
+Ne pas modifier le bloc `<style>` des trois pages à la main : il est remplacé à chaque compilation.
+
+#### Mettre la page en ligne
 
 1. Téléverser `maintenance.html`, `qui-sommes-nous.html`, `nous-ecrire.html` et `.htaccess` dans `public_html`.
 2. Dans `.htaccess`, retirer le `#` devant les six lignes du bloc « Mode maintenance » : toutes les autres adresses du site affichent alors la page de maintenance, avec le code 503.

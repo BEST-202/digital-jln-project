@@ -1,0 +1,12 @@
+{
+  "name": "digital-jln-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node styles/build.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

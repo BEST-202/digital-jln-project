@@ -1,0 +1,163 @@
+@import "./commun.css";
+
+@layer base{
+  *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);background:var(--color-blanc);color:var(--color-encre);font:400 1.125rem/1.6 var(--font-sans);overflow-x:clip}
+  a{color:inherit}
+  h1,h2,p,ul{margin:0;padding:0}
+  ul{list-style:none}
+  :focus-visible{outline:3px solid var(--color-encre);outline-offset:3px}
+  h1,h2{font-family:var(--font-sans);font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+  h1{font-size:clamp(2.4rem,4.6vw,4.25rem)}
+  h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+}
+
+@layer components{
+  /* Une couleur par onglet : --c (forte), --d (douce), --f (fond de page). */
+  body,[data-onglet=rendez-vous]{--c:#1b6f72;--d:#d9eeec;--f:#eff7f6}
+  [data-onglet=priere]{--c:#694a86;--d:#ebe2f3;--f:#f7f3fa}
+  [data-onglet=question]{--c:#98521f;--d:#f9e6d3;--f:#fdf6ee}
+  .ic{flex:none;display:block;width:1.15em;height:1.15em;fill:currentColor}
+
+  .choix{display:flex;flex-direction:column;gap:clamp(1.75rem,5vh,3.5rem);padding:clamp(1.25rem,3vw,2.5rem) var(--spacing-marge) clamp(2rem,5vw,4rem);background:linear-gradient(#d5e3e8,#eaf0f0 55%,#f9eddc)}
+  .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline 1px;text-underline-offset:.35em;transition:text-decoration-thickness .2s}
+  .lien:hover{text-decoration-thickness:2px}
+  .titre p{margin-top:.75rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
+
+  /* Onglets : chacun garde sa couleur, celui en cours est plein. */
+  .onglets ul{display:grid;gap:.6rem}
+  .onglets a{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.6rem 1rem .6rem .6rem;border-radius:16px;background:var(--color-blanc);color:var(--color-encre);font-weight:600;font-size:1.1875rem;line-height:1.2;text-decoration:none;transition:background-color .3s,color .3s,transform .15s}
+  .onglets a>.ic{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:12px;background:var(--d);color:var(--c);transition:background-color .3s,color .3s}
+  .onglets a:hover{background:var(--d)}
+  .onglets a:active{transform:scale(.98)}
+  .onglets a[aria-current]{background:var(--c);color:var(--color-blanc)}
+  .onglets a[aria-current]>.ic{background:rgb(255 255 255/.18);color:var(--color-blanc)}
+  .court{display:none}
+  @media (min-width:821px){.onglets{position:sticky;top:2rem}}
+
+  main{align-self:start;min-height:100%;padding:clamp(1.5rem,4vw,3.5rem) var(--spacing-marge) clamp(2.5rem,5vw,4rem);background:var(--f);transition:background-color .4s}
+  main section,#pret{max-width:44rem;margin-inline:auto}
+  main section+section{margin-top:4rem}
+  .js main section+section{margin-top:0}
+
+  /* En-tête d'un formulaire : icône ou logo, titre, phrase. */
+  .entete{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem 1.25rem;align-items:center}
+  .entete>.ic{box-sizing:border-box;width:68px;height:68px;padding:18px;border-radius:18px;background:var(--c);color:var(--color-blanc)}
+  .entete p{margin-top:.35rem}
+  h2{color:var(--c)}
+  form{display:grid;gap:1rem;margin-top:1.5rem}
+  .fiche{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:0;padding:clamp(1.1rem,2.6vw,1.75rem);border:0;border-radius:18px;background:var(--color-blanc);box-shadow:0 1px 2px rgb(22 48 59/.08),0 10px 28px -18px rgb(22 48 59/.35)}
+
+  /* Rendez-vous : une fiche d'accueil d'hôpital. */
+  .clinique .entete{grid-template-columns:minmax(0,1fr) auto;padding:clamp(1.25rem,3vw,2rem);border-radius:18px;background-color:var(--c);color:var(--color-blanc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath fill='%23fff' fill-opacity='.07' d='M30 18h12v12h12v12H42v12H30V42H18V30h12z'/%3E%3C/svg%3E")}
+  .clinique h2{color:inherit;font-size:clamp(1.5rem,3vw,2.375rem);letter-spacing:.01em}
+  .embleme{box-sizing:border-box;width:clamp(5.5rem,13vw,8.5rem);height:auto;padding:.7rem;border-radius:50%;background:var(--color-blanc)}
+  .fiche>h3{grid-column:1/-1;display:flex;align-items:center;gap:.75rem;margin:0;padding-bottom:.9rem;border-bottom:1px solid var(--d);font-weight:600;font-size:1.1875rem;line-height:1.3;color:var(--c)}
+  .fiche>h3 .ic{box-sizing:border-box;width:2.4rem;height:2.4rem;padding:.6rem;border-radius:10px;background:var(--d)}
+
+  /* Une seule fiche continue, du bandeau au bouton. */
+  .clinique .entete{border-radius:18px 18px 0 0}
+  .clinique .accueil{padding:1.1rem clamp(1.25rem,3vw,2rem);background:var(--d);line-height:1.5}
+  .clinique form{gap:0;margin:0;padding-bottom:clamp(1.25rem,3vw,2rem);border-radius:0 0 18px 18px;background:var(--color-blanc);box-shadow:0 10px 28px -18px rgb(22 48 59/.35)}
+  .clinique .fiche{padding:clamp(1.5rem,3vw,2.25rem) clamp(1.25rem,3vw,2rem);border-radius:0;background:none;box-shadow:none}
+  .clinique .fiche+.fiche{padding-top:0}
+  .clinique .fiche>h3{padding:0;border:0;font-size:1.375rem}
+  .clinique .fiche>h3 .ic{width:1.15em;height:1.15em;padding:0;background:none}
+  .clinique form>button{margin-inline:clamp(1.25rem,3vw,2rem)}
+  legend.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .direct{max-width:44rem;margin:1.5rem auto 0}
+
+  label{display:grid;gap:.4rem;align-content:start;font-weight:600;font-size:1.0625rem}
+  fieldset{display:grid;gap:.6rem;margin:0;padding:0;border:0}
+  legend{padding:0;margin-bottom:.4rem;font-weight:600;font-size:1.0625rem}
+  label small,legend small{font-weight:400;font-size:1rem}
+  .champ{position:relative;display:block}
+  .champ .ic{position:absolute;left:1rem;top:1.05rem;color:var(--c);pointer-events:none}
+  .champ input,.champ textarea{padding-left:2.9rem}
+  .segments legend{grid-column:1/-1}
+  .pasteurs label,.segments label{position:relative;font-size:1rem;line-height:1.25;cursor:pointer}
+  .pasteurs input,.segments input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+
+  /* Menu déroulant des pasteurs : photo, nom et ville sur chaque ligne. */
+  .pasteurs details{position:relative}
+  .pasteurs summary,.pasteurs label{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.9rem;align-items:center;font-weight:600;font-size:1.0625rem;line-height:1.3}
+  .pasteurs summary{grid-template-columns:3.5rem minmax(0,1fr) auto;padding:.4rem 1.1rem .4rem .4rem;border:1px solid var(--color-bord);border-radius:14px;background:var(--color-blanc);list-style:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .pasteurs summary::-webkit-details-marker{display:none}
+  .pasteurs summary::after{content:"";box-sizing:content-box;width:.6rem;height:.6rem;margin-top:-.3rem;border:solid var(--c);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s,margin .25s}
+  .pasteurs [open] summary::after{margin-top:.3rem;transform:rotate(225deg)}
+  .pasteurs summary:hover,.pasteurs [open] summary{border-color:var(--c)}
+  .pasteurs summary:focus-visible{outline:0;border-color:var(--c);box-shadow:0 0 0 3px var(--d)}
+  .pasteurs img,.pasteurs i{display:block;width:3.5rem;height:3.5rem;object-fit:cover;border-radius:10px;background:linear-gradient(#cfdfe5,#f3efe6)}
+  .pasteurs i{display:grid;place-items:center}
+  .pasteurs i svg{width:46%;fill:var(--c)}
+  .pasteurs small{display:block;margin-top:.1rem;font-size:.9375rem}
+  .liste{position:absolute;inset:calc(100% + .4rem) 0 auto;z-index:2;display:grid;gap:.15rem;max-height:min(25rem,65vh);padding:.4rem;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--color-bord);border-radius:14px;background:var(--color-blanc);box-shadow:0 18px 40px -12px rgb(22 48 59/.35);animation:entre .25s cubic-bezier(.2,.8,.2,1) both}
+  .liste label{padding:.35rem;border-radius:12px;transition:background-color .2s,color .2s}
+  .liste label:hover{background:var(--d)}
+  .liste label:has(:checked){background:var(--c);color:var(--color-blanc)}
+  .liste label:has(:focus-visible){outline:3px solid var(--color-encre);outline-offset:-3px}
+  .liste label:has(:checked:focus-visible){outline-color:var(--color-or)}
+
+  /* Dates et choix en pastilles. */
+  .segments{grid-template-columns:repeat(var(--c2),minmax(0,1fr));gap:.6rem}
+  .segments small{display:block}
+  .segments .note,.segments .erreur,.segments>button{grid-column:1/-1}
+  .segments label{place-items:center;align-content:center;min-height:52px;padding:.5rem;border:1px solid var(--color-bord);border-radius:10px;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
+  .segments label:hover{border-color:var(--c);background:var(--d)}
+  .segments label:has(:checked){border-color:var(--c);background:var(--c);color:var(--color-blanc)}
+  .segments label:has(:focus-visible){outline:3px solid var(--color-encre);outline-offset:3px;z-index:1}
+  .dates b{display:block;font-size:1.1875rem;line-height:1.2}
+  .dates label{min-height:76px;font-weight:400;gap:.1rem}
+  .dates:has([aria-invalid=true]) label{border-color:#b3170c}
+
+  .large{grid-column:1/-1}
+  input,textarea{width:100%;min-height:52px;padding:.7rem .9rem;border:1px solid var(--color-bord);border-radius:10px;background:var(--color-blanc);color:var(--color-encre);font:400 1.0625rem/1.4 var(--font-sans);transition:border-color .2s,box-shadow .2s}
+  textarea{min-height:8.5rem;resize:vertical;field-sizing:content}
+  input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--c);box-shadow:0 0 0 3px var(--d)}
+  [aria-invalid=true]{border-color:#b3170c}
+  .erreur{display:flex;gap:.4rem;color:#b3170c;font-weight:600;font-size:1rem;line-height:1.35;animation:entre .3s both}
+  /* Changement de formulaire : le contenu arrive du côté choisi. */
+  .js main section>*,.js #pret>*{animation:arrive .45s cubic-bezier(.2,.8,.2,1) both}
+  .js main section>:nth-child(2),.js #pret>:nth-child(2){animation-delay:50ms}
+  .js main section>:nth-child(3),.js #pret>:nth-child(4){animation-delay:100ms}
+  button,.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:56px;padding:.75rem 1.4rem;border:1px solid var(--c);border-radius:12px;background:var(--c);color:var(--color-blanc);font:600 1.0625rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
+  button:hover,.bouton:hover{background:var(--color-encre);border-color:var(--color-encre)}
+  .second{background:var(--color-blanc);color:var(--c)}
+  .second:hover{background:var(--d);border-color:var(--c);color:var(--c)}
+  .segments>button{min-height:44px;border-color:transparent}
+  button:active,.bouton:active{transform:scale(.98)}
+  .note{display:flex;gap:.6rem;font-size:1rem;line-height:1.5}
+  .note .ic{margin-top:.2em;color:var(--c)}
+
+  #pret:focus{outline:0}
+  #pret>p{margin-top:.75rem}
+  .js #pret pre{margin:1.5rem 0;padding:1.25rem 1.4rem;border-radius:20px 20px 4px 20px;background:var(--d);font:inherit;font-size:1.0625rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .suite{display:flex;flex-wrap:wrap;gap:.75rem}
+  #pret .retour{margin-top:1rem;min-height:44px;padding:0;border:0;background:none;color:var(--c);font-weight:500;text-decoration:underline 1px;text-underline-offset:.3em}
+
+  @media (max-width:1100px){.dates{--c2:3!important}}
+  @media (max-width:820px){
+    body{display:block}
+    /* Onglets collés en haut de l'écran : on change de formulaire sans remonter. */
+    .choix{display:contents}
+    .titre,.onglets{background:#dde8ec;padding-inline:var(--spacing-marge)}
+    .titre{padding-block:1.25rem}
+    .titre p{margin-top:.35rem}
+    .onglets{position:sticky;top:0;z-index:3;padding-bottom:1rem}
+    .onglets ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+    .onglets a{flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
+    .onglets a>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
+    .long{display:none}.court{display:inline}
+    main section,#pret{scroll-margin-top:7rem}
+  }
+  @media (max-width:560px){
+    .motifs{--c2:2!important}
+    .fiche{grid-template-columns:minmax(0,1fr)}
+    form>button,.suite>*{width:100%}
+    .clinique form>button{width:auto}
+  }
+  @media (max-width:360px){.clinique .entete{grid-template-columns:minmax(0,1fr)}.embleme{grid-row:1}}
+}
+
+@keyframes arrive{from{opacity:0;transform:translate(var(--dx,0),var(--dy,16px))}}
