@@ -91,6 +91,7 @@ body,[data-onglet=rendez-vous]{--c:#1b6f72;--d:#d9eeec;--f:#eff7f6}
 .onglets a[aria-current]{background:var(--c);color:var(--blanc)}
 .onglets a[aria-current]>.ic{background:rgb(255 255 255/.18);color:var(--blanc)}
 .court{display:none}
+@media (min-width:821px){.onglets{position:sticky;top:2rem}}
 
 main{align-self:start;min-height:100%;padding:clamp(1.5rem,4vw,3.5rem) var(--marge) clamp(2.5rem,5vw,4rem);background:var(--f);transition:background-color .4s}
 main section,#pret{max-width:44rem;margin-inline:auto}
@@ -109,11 +110,20 @@ form{display:grid;gap:1rem;margin-top:1.5rem}
 .clinique .entete{grid-template-columns:minmax(0,1fr) auto;padding:clamp(1.25rem,3vw,2rem);border-radius:18px;background-color:var(--c);color:var(--blanc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath fill='%23fff' fill-opacity='.07' d='M30 18h12v12h12v12H42v12H30V42H18V30h12z'/%3E%3C/svg%3E")}
 .clinique h2{color:inherit;font-size:clamp(1.5rem,3vw,2.375rem);letter-spacing:.01em}
 .embleme{box-sizing:border-box;width:clamp(5.5rem,13vw,8.5rem);height:auto;padding:.7rem;border-radius:50%;background:var(--blanc)}
-.reperes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.75rem}
-.reperes li{display:flex;align-items:center;gap:.6rem;padding:.75rem .9rem;border-radius:14px;background:var(--d);font-weight:600;font-size:1rem;line-height:1.3}
-.reperes .ic{color:var(--c)}
 .fiche>h3{grid-column:1/-1;display:flex;align-items:center;gap:.75rem;margin:0;padding-bottom:.9rem;border-bottom:1px solid var(--d);font-weight:600;font-size:1.1875rem;line-height:1.3;color:var(--c)}
 .fiche>h3 .ic{box-sizing:border-box;width:2.4rem;height:2.4rem;padding:.6rem;border-radius:10px;background:var(--d)}
+
+/* Une seule fiche continue, du bandeau au bouton. */
+.clinique .entete{border-radius:18px 18px 0 0}
+.clinique .accueil{padding:1.1rem clamp(1.25rem,3vw,2rem);background:var(--d);line-height:1.5}
+.clinique form{gap:0;margin:0;padding-bottom:clamp(1.25rem,3vw,2rem);border-radius:0 0 18px 18px;background:var(--blanc);box-shadow:0 10px 28px -18px rgb(22 48 59/.35)}
+.clinique .fiche{padding:clamp(1.5rem,3vw,2.25rem) clamp(1.25rem,3vw,2rem);border-radius:0;background:none;box-shadow:none}
+.clinique .fiche+.fiche{padding-top:0}
+.clinique .fiche>h3{padding:0;border:0;font-size:1.375rem}
+.clinique .fiche>h3 .ic{width:1.15em;height:1.15em;padding:0;background:none}
+.clinique form>button{margin-inline:clamp(1.25rem,3vw,2rem)}
+legend.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.direct{max-width:44rem;margin:1.5rem auto 0}
 
 label{display:grid;gap:.4rem;align-content:start;font-weight:600;font-size:1.0625rem}
 fieldset{display:grid;gap:.6rem;margin:0;padding:0;border:0}
@@ -203,8 +213,7 @@ button:active,.bouton:active{transform:scale(.98)}
   .motifs{--c2:2!important}
   .fiche{grid-template-columns:minmax(0,1fr)}
   form>button,.suite>*{width:100%}
-  .reperes{grid-template-columns:minmax(0,1fr);gap:.4rem}
-  .reperes li{padding:.6rem .9rem}
+  .clinique form>button{width:auto}
 }
 @media (max-width:360px){.clinique .entete{grid-template-columns:minmax(0,1fr)}.embleme{grid-row:1}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
@@ -268,7 +277,7 @@ button:active,.bouton:active{transform:scale(.98)}
 <div class="choix">
   <div class="titre">
     <h1><span class="mot" style="--n:0"><span>Contact</span></span></h1>
-    <p class="entre" style="--n:0">Comment pouvons-nous vous aider&nbsp;?</p>
+    <p class="entre" style="--n:0">Un rendez-vous, une prière, une question&nbsp;: nous vous lisons.</p>
   </div>
   <nav class="onglets" aria-label="Formulaires">
     <ul>
@@ -287,14 +296,10 @@ button:active,.bouton:active{transform:scale(.98)}
 <g fill="none" stroke="#d79a4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M150 22C140 58 158 92 200 104C242 92 260 58 250 22"/><path d="M200 104C204 142 246 112 284 118C330 126 328 184 288 212"/></g>
 <g fill="#d79a4a"><rect x="139" y="8" width="24" height="30" rx="11" transform="rotate(14 151 23)"/><rect x="237" y="8" width="24" height="30" rx="11" transform="rotate(-14 249 23)"/><path fill-rule="evenodd" d="M268 206a31 31 0 1 0 0 62a31 31 0 1 0 0-62ZM268 221a16 16 0 1 1 0 32a16 16 0 1 1 0-32Z"/></g></svg>
     </div>
-    <ul class="reperes">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Chaque mardi et jeudi</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Uniquement sur rendez-vous</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg>Avec le pasteur de votre choix</li>
-    </ul>
+    <p class="accueil">Nos pasteurs vous reçoivent chaque mardi et chaque jeudi, uniquement sur rendez-vous. Vous choisissez avec qui vous voulez parler.</p>
     <form action="https://wa.me/243999964995" data-titre="Demande de rendez-vous, Cliniques de l’âme">
       <div class="fiche" role="group" aria-labelledby="f1">
-        <h3 id="f1"><svg class="ic" aria-hidden="true"><use href="#i-address-card"/></svg>Vos coordonnées</h3>
+        <h3 id="f1"><svg class="ic" aria-hidden="true"><use href="#i-address-card"/></svg>Qui êtes-vous&nbsp;?</h3>
         <label>Votre nom<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="rdv-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></span></label>
         <label>Votre téléphone<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><input id="rdv-tel" name="Téléphone" data-erreur="Écrivez votre numéro de téléphone." type="tel" autocomplete="tel" maxlength="30" required></span></label>
         <label><span>Votre ville <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><input id="rdv-ville" name="Ville" autocomplete="address-level2" maxlength="60"></span></label>
@@ -305,9 +310,9 @@ button:active,.bouton:active{transform:scale(.98)}
         </fieldset>
       </div>
       <div class="fiche" role="group" aria-labelledby="f2">
-        <h3 id="f2"><svg class="ic" aria-hidden="true"><use href="#i-user-doctor"/></svg>Votre pasteur</h3>
+        <h3 id="f2"><svg class="ic" aria-hidden="true"><use href="#i-user-doctor"/></svg>Qui souhaitez-vous voir&nbsp;?</h3>
         <fieldset class="large pasteurs">
-          <legend id="rdv-past-titre">Avec quel pasteur&nbsp;?</legend>
+          <legend class="cache" id="rdv-past-titre">Avec quel pasteur&nbsp;?</legend>
           <details>
             <summary aria-labelledby="rdv-past-titre rdv-past-choix"><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span id="rdv-past-choix">Pas de préférence</span></summary>
             <div class="liste">
@@ -324,7 +329,7 @@ button:active,.bouton:active{transform:scale(.98)}
         </fieldset>
       </div>
       <div class="fiche" role="group" aria-labelledby="f3">
-        <h3 id="f3"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Date et heure</h3>
+        <h3 id="f3"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Quand pouvez-vous venir&nbsp;?</h3>
         <fieldset class="large segments" style="--c2:2">
           <legend>Type de rendez-vous</legend>
           <label><input type="radio" id="rdv-type-1" name="Type" value="Cliniques de l’âme" checked><span>Cliniques de l’âme <small>Mardi ou jeudi</small></span></label>
@@ -341,10 +346,10 @@ button:active,.bouton:active{transform:scale(.98)}
         <p class="note large" id="rdv-heure-note"><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>Le pasteur vous confirmera le jour et l’heure.</p>
       </div>
       <div class="fiche" role="group" aria-labelledby="f4">
-        <h3 id="f4"><svg class="ic" aria-hidden="true"><use href="#i-notes-medical"/></svg>Motif de la visite</h3>
+        <h3 id="f4"><svg class="ic" aria-hidden="true"><use href="#i-notes-medical"/></svg>De quoi souhaitez-vous parler&nbsp;?</h3>
         <fieldset class="large segments motifs" style="--c2:3">
-          <legend>De quoi souhaitez-vous parler&nbsp;?</legend>
-          <label><input type="radio" id="rdv-mot-1" name="Motif" value="À dire sur place" checked><span>À dire sur place</span></label>
+          <legend class="cache">Motif de la visite</legend>
+          <label><input type="radio" id="rdv-mot-1" name="Motif" value="À dire sur place" checked><span>Je le dirai sur place</span></label>
           <label><input type="radio" id="rdv-mot-2" name="Motif" value="Écoute et conseil"><span>Écoute et conseil</span></label>
           <label><input type="radio" id="rdv-mot-3" name="Motif" value="Prière"><span>Prière</span></label>
           <label><input type="radio" id="rdv-mot-4" name="Motif" value="Couple et famille"><span>Couple et famille</span></label>
@@ -360,7 +365,7 @@ button:active,.bouton:active{transform:scale(.98)}
   </section>
 
   <section id="priere" data-onglet="priere">
-    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><div><h2>Demander une prière</h2><p>Partagez votre sujet de prière, avec vos mots.</p></div></div>
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><div><h2>Demander une prière</h2><p>Écrivez simplement, avec vos mots. Quelques lignes suffisent.</p></div></div>
     <form action="https://wa.me/243999964995" data-titre="Demande de prière">
       <div class="fiche">
         <label class="large">Votre sujet de prière<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><textarea id="pri-sujet" name="text" data-erreur="Écrivez votre sujet de prière." data-nom="Sujet" maxlength="1500" required></textarea></span></label>
@@ -377,7 +382,7 @@ button:active,.bouton:active{transform:scale(.98)}
   </section>
 
   <section id="question" data-onglet="question">
-    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres.</p></div></div>
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres. Aucune question n’est trop simple.</p></div></div>
     <form action="https://wa.me/243999964995" data-titre="Question">
       <div class="fiche">
         <label class="large">Votre question<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></span></label>
@@ -398,6 +403,7 @@ button:active,.bouton:active{transform:scale(.98)}
     </div>
     <button type="button" class="retour">Modifier le message</button>
   </div>
+  <p class="direct">Vous préférez parler de vive voix&nbsp;? <a class="lien" href="tel:+243999964995">Appelez le +243&nbsp;999&nbsp;964&nbsp;995</a></p>
 </main>
 <script>
 {
