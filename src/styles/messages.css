@@ -27,4 +27,9 @@
   .lecteur .refus{position:absolute;inset:0;display:grid;place-content:center;padding:1.5rem;text-align:center;font-weight:400}
   .lecteur>a{display:inline-flex;align-items:center;min-height:48px;margin-inline:1.25rem;color:#cfdfe5;text-underline-offset:.3em}
   .lecteur :focus-visible{outline:3px solid var(--color-or);outline-offset:2px}
+  .lecteur,.lecteur::backdrop{opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),display .3s allow-discrete,overlay .3s allow-discrete}
+  .lecteur{transform:translateY(16px) scale(.98)}
+  .lecteur[open],.lecteur[open]::backdrop{opacity:1;transform:none}
+  @starting-style{.lecteur[open],.lecteur[open]::backdrop{opacity:0}.lecteur[open]{transform:translateY(16px) scale(.98)}}
+  @media (hover:hover){.messages .ic{transition:transform .2s}.messages a:hover .ic{transform:scale(1.12)}}
 }

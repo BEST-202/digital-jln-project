@@ -11,7 +11,27 @@
   const textes = cartes.map(c => simple([...c.querySelectorAll('span, b, time')].map(e => e.textContent).join(' ')));
   let filtre = '', limite = PAS;
 
-  const afficher = () => {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const DOUX = 'cubic-bezier(.2,.8,.2,1)';
+
+  // Les vidéos gardées glissent vers leur nouvelle place ; les nouvelles apparaissent.
+  const ranger = changer => {
+    if (calme.matches || !partie.animate) return changer();
+    const lieu = new Map(cartes.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
+    changer();
+    let rang = 0;
+    const gestes = [];
+    for (const c of cartes) {
+      if (c.hidden) continue;
+      const r = c.getBoundingClientRect(), a = lieu.get(c);
+      if (r.top > innerHeight || r.bottom < 0) continue; // hors de l'écran : rien à animer
+      if (!a) gestes.push([c, [{ opacity: 0, transform: 'translateY(12px)' }, {}], { duration: 320, delay: Math.min(rang++, 8) * 30, easing: DOUX, fill: 'backwards' }]);
+      else if (a.left !== r.left || a.top !== r.top) gestes.push([c, [{ transform: `translate(${a.left - r.left}px,${a.top - r.top}px)` }, {}], { duration: 380, easing: DOUX }]);
+    }
+    for (const [c, etapes, reglages] of gestes) c.animate(etapes, reglages);
+  };
+
+  const trier = () => {
     const mots = simple(champ.value).split(/\s+/).filter(Boolean);
     let total = 0;
     cartes.forEach((carte, i) => {
@@ -22,6 +42,7 @@
     compte.textContent = total ? `${total} vidéo${total > 1 ? 's' : ''}` : 'Aucune vidéo ne correspond. Essayez un autre mot ou un autre programme.';
     plus.hidden = total <= limite;
   };
+  const afficher = () => ranger(trier);
   const choisir = f => { filtre = f; limite = PAS; afficher(); };
   // L'adresse garde le filtre : predications.html#matondo ouvre les vidéos de Matondo.
   const lireAdresse = () => {
@@ -44,6 +65,6 @@
   });
   addEventListener('hashchange', lireAdresse);
   partie.querySelector('.tri').hidden = false;
-  afficher();
+  trier();
   lireAdresse();
 }

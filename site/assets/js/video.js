@@ -4,7 +4,7 @@
   const lecteur = document.createElement('dialog');
   lecteur.className = 'lecteur';
   lecteur.setAttribute('aria-labelledby', 'titre-video');
-  lecteur.innerHTML = '<div class="barre"><p id="titre-video"></p><button type="button">Fermer</button></div><div class="ecran"></div><a target="_blank" rel="noopener">Ouvrir dans YouTube</a>';
+  lecteur.innerHTML = '<div class="barre"><p id="titre-video"></p><button type="button">Fermer</button></div><div class="ecran"></div><a target="_blank" rel="noopener">Ouvrir dans YouTube (nouvel onglet)</a>';
   document.body.append(lecteur);
   const ecran = lecteur.querySelector('.ecran');
 

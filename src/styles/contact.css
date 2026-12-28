@@ -38,7 +38,7 @@
   .court{display:none}
   @media (min-width:821px){.onglets{position:sticky;top:2rem}}
 
-  main{align-self:start;min-height:100%;padding:clamp(1.5rem,4vw,3.5rem) var(--spacing-marge) clamp(2.5rem,5vw,4rem);background:var(--f);transition:background-color .4s}
+  .formulaires{align-self:start;min-height:100%;padding:clamp(1.5rem,4vw,3.5rem) var(--spacing-marge) clamp(2.5rem,5vw,4rem);background:var(--f);transition:background-color .4s}
   main section,#pret{max-width:44rem;margin-inline:auto}
   main section+section{margin-top:4rem}
   .js main section+section{margin-top:0}
@@ -165,7 +165,7 @@
     h1{font-size:clamp(3.25rem,4.6vw,4rem);letter-spacing:-.02em}
     .corps{grid-template-columns:calc(var(--spacing-marge) + 25rem) minmax(0,1fr)}
     .choix{padding:3.5rem 3rem 4rem var(--spacing-marge)}
-    main{padding-left:3rem}
+    .formulaires{padding-left:3rem}
     main section,#pret{max-width:none}
   }
 }

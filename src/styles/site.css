@@ -24,11 +24,6 @@
   .brume{background:var(--color-brume)}
 
 
-  /* Au défilement : le script ajoute .cache aux blocs encore hors de l'écran, puis l'enlève. */
-  .r{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*70ms)}
-  .r.cache{opacity:0;transform:translateY(24px)}
-  .volet{transition:clip-path 1s cubic-bezier(.6,0,.1,1);transition-delay:calc(var(--n,0)*120ms);clip-path:inset(0)}
-  .volet.cache{clip-path:inset(100% 0 0)}
   .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.4rem;border:1px solid var(--color-petrole);border-radius:10px;font:600 1.0625rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
   .bouton{margin-top:2rem;background:var(--color-petrole);color:var(--color-blanc)}
   .bouton:hover{background:var(--color-encre)}
@@ -53,11 +48,10 @@
   .verset cite{display:block;margin-top:1rem;font:400 1.0625rem/1.4 var(--font-sans);letter-spacing:0;color:var(--color-doux)}
 
   /* La mission se dit d'un seul élan ; chaque phrase s'éclaire à la lecture. */
-  .petrole h2{font-size:1.25rem;font-weight:600;letter-spacing:0;color:var(--color-or)}
   .elan{max-width:30em;margin-top:1.5rem;font-weight:600;font-size:clamp(1.5rem,3vw,2.625rem);line-height:1.3;letter-spacing:-.02em}
   .elan p{text-wrap:balance;transition:color .6s}
   .elan p+p{margin-top:.6em}
-  .elan .eteint{color:#93afba}
+  .elan .eteint{color:#a9c0c9}
 
   .valeurs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem clamp(2rem,8vw,9rem)}
   .socle{align-self:start;position:sticky;top:3rem}
@@ -100,7 +94,7 @@
 
   /* Une église par bande : la ville d'un côté, ses pasteurs de l'autre. */
   .ville{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem clamp(2rem,6vw,7rem);scroll-margin-top:1rem;padding-block:clamp(2.75rem,5vw,5rem)}
-  .ville:nth-of-type(even){background:var(--color-sable)}
+  .ville:nth-of-type(odd){background:var(--color-sable)}
   .ville h2{font-size:clamp(2.25rem,4.6vw,3.75rem)}
   .ville p{margin-top:.9rem}
   .ville .lien{margin-top:.5rem}
@@ -152,7 +146,10 @@
   /* YouTube ajoute deux bandes noires à cette miniature : le cadre 16/9 les masque. */
   .videos img{width:100%;height:100%;object-fit:cover}
   .videos svg{position:absolute;left:.75rem;bottom:.75rem;width:2.5rem;height:2.5rem;padding:2px;border-radius:50%;background:var(--color-petrole);color:var(--color-blanc);transition:transform .2s}
-  .videos a:hover svg{transform:scale(1.12)}
+  .videos img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  @media (hover:hover){.videos a:hover img{transform:scale(1.04)}.videos a:hover svg{transform:scale(1.12)}}
+  .videos .vue{transition:transform .15s}
+  .videos a:active .vue{transform:scale(.98)}
   .videos .quoi{font-weight:600;color:var(--teinte,#1b6f72)}
   .videos b{margin-bottom:.2rem;font-weight:600;font-size:1.1875rem;line-height:1.3;text-wrap:pretty}
   .videos a:hover b{text-decoration:underline 1px;text-underline-offset:.25em}
@@ -163,7 +160,7 @@
   .tri label{font-weight:600}
   .tri input{width:100%;max-width:34rem;min-height:52px;padding:.6rem 1rem;border:1px solid var(--color-bord);border-radius:10px;background:var(--color-blanc);font:400 1.0625rem/1.4 var(--font-sans);color:inherit}
   .filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
-  .filtres button{min-height:44px;padding:.45rem 1rem;border:1px solid var(--color-filet);border-radius:10px;background:var(--color-blanc);font:500 1rem/1.2 var(--font-sans);color:inherit;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s}
+  .filtres button{min-height:44px;padding:.45rem 1rem;border:1px solid var(--color-bord);border-radius:10px;background:var(--color-blanc);font:500 1rem/1.2 var(--font-sans);color:inherit;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s}
   .filtres button:hover{background:var(--color-brume)}
   .filtres button[aria-pressed=true]{border-color:var(--color-petrole);background:var(--color-petrole);color:var(--color-blanc)}
   .compte{margin-top:.6rem;color:var(--color-doux)}
@@ -192,9 +189,9 @@
     .album .videos li{scroll-snap-align:start}
   }
   .album.petrole{--teinte:var(--color-or);--pale:#cfdfe5}
-  .album.petrole h2{font-size:clamp(2rem,3.8vw,3.25rem);font-weight:700;letter-spacing:-.025em;color:inherit}
 
-  .visionneuse{width:fit-content;max-width:min(100vw - 1.5rem,80rem);max-height:none;margin:auto;padding:.75rem;border:0;border-radius:16px;background:var(--color-encre);color:var(--color-blanc)}
+  /* La photo grandit depuis sa place dans la galerie, puis y revient. */
+  .visionneuse{touch-action:pan-y pinch-zoom;width:fit-content;max-width:min(100vw - 1.5rem,80rem);max-height:none;margin:auto;padding:.75rem;border:0;border-radius:16px;background:var(--color-encre);color:var(--color-blanc)}
   .visionneuse::backdrop{background:rgb(10 24 31/.85)}
   .visionneuse img{max-width:100%;max-height:calc(100vh - 13rem);width:auto;height:auto;margin:.75rem auto 0;border-radius:8px}
   .visionneuse p{margin:.75rem 0;text-align:center;line-height:1.4}
@@ -206,7 +203,7 @@
   .visionneuse :focus-visible{outline:3px solid var(--color-or);outline-offset:2px}
 
   .sources{display:grid;gap:.6rem;justify-items:start;margin-top:1.25rem}
-  .sources a{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem 1.1rem .5rem .9rem;border:1px solid var(--color-filet);border-radius:10px;font-weight:600;line-height:1.3;text-decoration:none}
+  .sources a{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem 1.1rem .5rem .9rem;border:1px solid var(--color-bord);border-radius:10px;font-weight:600;line-height:1.3;text-decoration:none}
   .sources a:hover{background:var(--color-brume)}
   .sources [aria-current=true]{border-color:var(--color-petrole);box-shadow:inset 0 0 0 1px var(--color-petrole)}
   .sources svg{flex:none;width:1.6rem;height:1.6rem}
@@ -225,7 +222,6 @@
   .programme sup{font-size:.7em;line-height:0}
   .sable .programme li{border-color:#ddcfb8}
   .forts .programme li{border-color:#3f6677}
-  .forts h2{font-size:clamp(2rem,3.8vw,3.25rem);font-weight:700;letter-spacing:-.025em}
   .forts .jour{color:var(--color-or)}
   .programme h3{font-size:1.375rem}
   .programme p{margin-top:.2rem}
@@ -276,7 +272,7 @@
     section{padding-block:5.5rem}
     p,.elan p{text-wrap:pretty}
     h1{font-size:clamp(3.25rem,4.6vw,4rem);letter-spacing:-.02em}
-    h2,.ville h2,.serie>h2,.appel-large h2,.antenne h2,.petrole h2,.forts h2,.album.petrole h2{font-size:2.5rem;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+    h2,.ville h2,.serie>h2,.appel-large h2,.antenne h2{font-size:2.5rem;font-weight:700;line-height:1.15;letter-spacing:-.015em}
     .intro p,.ouverture p,.socle p,.chapeau,.eglises p{font-size:1.25rem}
     .intro p,.ouverture p{max-width:50ch;text-wrap:balance}
 
@@ -297,6 +293,8 @@
     .famille .pasteurs:not(.equipe){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:2rem}
     .famille .equipe{column-gap:2rem}
 
+    /* Le titre « Donner » reste sur la même ligne que ses voisins. */
+    .don{margin-top:calc(-1*clamp(1.5rem,3vw,2.5rem))}
     .hebdo{grid-template-columns:var(--colonnes);gap:3rem var(--gouttiere)}
     .programme li{grid-template-columns:9rem minmax(0,1fr) auto;align-items:baseline}
     .programme li:first-child{padding-top:0;border-top:0}

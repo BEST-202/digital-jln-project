@@ -6,6 +6,7 @@
     haut.classList.toggle('ouvert', oui);
     bascule.setAttribute('aria-expanded', oui);
   };
+  haut.querySelectorAll('.pages a').forEach((a, i) => a.style.setProperty('--n', i));
   haut.classList.add('pret');
   bascule.addEventListener('click', () => ouvrir(!haut.classList.contains('ouvert')));
   haut.querySelector('.pages').addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
@@ -34,7 +35,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     el.classList.add('r', 'cache');
     montrer.observe(el);
   }
-  // On observe le cadre et non la photo : une image entièrement masquée n'est jamais «&nbsp;visible&nbsp;».
+  // On observe le cadre et non la photo : une image entièrement masquée n'est jamais « visible ».
   tous('.pasteurs li').forEach(li => {
     const photo = li.querySelector('img');
     if (!loin(li)) return;
@@ -43,5 +44,17 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     const io = guetter('-12%', () => photo.classList.remove('cache'));
     io.observe(li);
   });
-  for (const el of tous('.elan p')) if (loin(el)) { el.classList.add('eteint'); eclairer.observe(el); }
+  // Cartes, photos et logos : ceux qui arrivent ensemble se suivent de près.
+  const lots = new IntersectionObserver(vus => {
+    vus.filter(v => v.isIntersecting || v.boundingClientRect.top < 0).forEach((v, i) => {
+      v.target.style.setProperty('--n', Math.min(i, 6));
+      v.target.classList.remove('cache');
+      lots.unobserve(v.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  for (const el of tous('.album .videos li, .galerie li, .photos img, .cases > *, .moments li, .cultes li, .ecoute .messages li, .oeuvre')) if (loin(el)) {
+    el.classList.add('r', 'cache');
+    lots.observe(el);
+  }
+  for (const el of tous('.elan p, .mission li')) if (loin(el)) { el.classList.add('eteint'); eclairer.observe(el); }
 }

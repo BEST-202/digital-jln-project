@@ -28,6 +28,10 @@
 }
 
 @layer components{
+  /* Au clavier, le premier lien saute le menu. */
+  .passer{position:absolute;z-index:9;top:.6rem;left:.6rem;padding:.8rem 1.2rem;border-radius:10px;background:var(--color-petrole);color:var(--color-blanc);font-weight:600;transform:translateY(-200%)}
+  .passer:focus{transform:none}
+
   /* En-tête du site, le même sur les trois pages. */
   .haut{position:relative;z-index:5;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem var(--spacing-marge);background:var(--color-blanc);box-shadow:0 1px 0 #d9e3e7;view-transition-name:haut}
   .marque{display:flex;align-items:center;gap:.9rem;color:var(--color-encre);text-decoration:none}
@@ -50,7 +54,8 @@
   @media (min-width:1280px){
     .haut{gap:1rem}
     .pages a{padding-inline:.55rem;font-size:1rem}
-    .pages a[aria-current]::after{inset-inline:.55rem}
+    /* D'une page à l'autre, le trait glisse sous le nouveau lien. */
+    .pages a[aria-current]::after{inset-inline:.55rem;view-transition-name:repere}
     .pages .appel{margin-left:.4rem;padding-inline:1.1rem}
   }
   @media (max-width:1279px){
@@ -63,6 +68,7 @@
     .ouvert .bascule i:last-child{transform:translateY(-7px) rotate(-45deg)}
     .pret .pages{position:absolute;inset:100% 0 auto;display:grid;gap:.35rem;padding:.75rem var(--spacing-marge) 1.25rem;border-radius:0 0 20px 20px;background:var(--color-blanc);box-shadow:0 24px 40px -20px rgb(22 48 59/.4);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
     .pret.ouvert .pages{visibility:visible;opacity:1;transform:none}
+    .pret.ouvert .pages a{animation:descend .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*28ms)}
     .pret .pages a{gap:.9rem;min-height:54px;padding-inline:1rem;font-size:1.125rem}
     .pret .pages a:not(.appel) svg{display:block;color:var(--color-petrole)}
     .pret .pages a[aria-current]:not(.appel){background:var(--color-brume)}
@@ -82,6 +88,13 @@
   .mot{display:inline-block;overflow:hidden;padding:.06em .04em .2em 0;margin:-.06em -.04em -.2em 0;vertical-align:top}
   .mot>span{display:inline-block;animation:monte .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 120ms)}
   .entre{animation:entre .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms + 420ms)}
+
+  /* Au défilement : le script ajoute .cache aux blocs encore hors de l'écran, puis l'enlève.
+     Sans script, rien n'est caché. */
+  .r{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*70ms)}
+  .r.cache{opacity:0;transform:translateY(20px)}
+  .volet{transition:clip-path 1s cubic-bezier(.6,0,.1,1);transition-delay:calc(var(--n,0)*120ms);clip-path:inset(0)}
+  .volet.cache{clip-path:inset(100% 0 0)}
 
   /* Pied de page, le même sur les trois pages ; seul le verset change. */
   .pied{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(2.5rem,5vw,4.5rem) clamp(2rem,6vw,7rem);padding:clamp(3rem,6vw,5.5rem) var(--spacing-marge) clamp(1.75rem,3vw,2.5rem);background:var(--color-petrole);color:var(--color-blanc)}
@@ -129,8 +142,15 @@
 }
 
 @keyframes monte{from{transform:translateY(115%)}}
+@keyframes descend{from{opacity:0;transform:translateY(-8px)}}
 @keyframes entre{from{opacity:0;transform:translateY(16px)}}
 /* Passage d'une page à l'autre : fondu, l'en-tête ne bouge pas. */
 @view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+/* Photo ouverte en grand : seule la photo se déplace. */
+.photo-ouvre .haut,.photo-ouvre .pages a::after{view-transition-name:none!important}
+/* Les liens d'une même page y conduisent en douceur. */
+html:focus-within{scroll-behavior:smooth}
 
-@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html:focus-within{scroll-behavior:auto}@view-transition{navigation:none}}

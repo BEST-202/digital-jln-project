@@ -6,7 +6,7 @@
   const ctx = canvas.getContext('2d');
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const etroit = matchMedia('(max-width: 820px)');
-  const LOIN = 40, ARRIVEE = 1300; // longueur des ombres, en multiples de la distance à la lumière
+  const LOIN = 40, ARRIVEE = 1300, REPOS = 2600; // longueur des ombres, en multiples de la distance à la lumière
 
   // Tracé SVG -> liste de points (les courbes sont découpées en segments).
   const formes = [...logo.querySelectorAll('path')].map(path => {
@@ -93,13 +93,18 @@
     avant = t;
     debut ||= t;
     pousse = Math.min(1, Math.max(pousse, (t - debut) / ARRIVEE));
-    const cible = pointeur ?? Math.sin(t / 4200) * .75;
+    // Quelques secondes de mouvement, puis la lumière se pose, sauf si on la guide.
+    const cible = pointeur ?? Math.sin(Math.min(t - debut, REPOS) / 1400) * .75;
     decalage += (cible - decalage) * (1 - Math.exp(-dt / 650));
     dessiner();
+    if (t - debut > REPOS && Math.abs(cible - decalage) < .01) { cancelAnimationFrame(image); image = 0; }
   }
+
+  function reprendre() { avant = performance.now(); image = requestAnimationFrame(animer); }
 
   function demarrer() {
     cancelAnimationFrame(image);
+    image = 0;
     if (calme.matches) { decalage = -.75; pousse = 1; dessiner(); }
     else if (!document.hidden) image = requestAnimationFrame(animer);
   }
@@ -108,8 +113,9 @@
   scene.addEventListener('pointermove', e => {
     const s = scene.getBoundingClientRect();
     pointeur = etroit.matches ? (e.clientX - s.left) / L * 2 - 1 : (e.clientY - s.top) / H * 2 - 1;
+    if (!image && !calme.matches) reprendre();
   });
-  for (const fin of ['pointerleave', 'pointercancel']) scene.addEventListener(fin, () => { pointeur = null; });
+  for (const fin of ['pointerleave', 'pointercancel']) scene.addEventListener(fin, () => { pointeur = null; if (!image && !calme.matches) reprendre(); });
   document.addEventListener('visibilitychange', demarrer);
   calme.addEventListener('change', demarrer);
   const taille = new ResizeObserver(mesurer);
