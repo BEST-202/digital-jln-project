@@ -8,7 +8,8 @@ export const MENU = [
   { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church' },
   { fichier: 'oeuvres.html', nom: 'Nos œuvres', icone: 'handshake-angle' },
   { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play' },
-  { fichier: 'evenements.html', nom: 'Agenda', icone: 'calendar-days' },
+  { fichier: 'evenements.html', nom: 'Événements', icone: 'images' },
+  { fichier: 'agenda.html', nom: 'Agenda', icone: 'calendar-days' },
   { fichier: 'soutenir.html', nom: 'Soutenir', icone: 'hand-holding-heart' },
   { fichier: 'contact.html', nom: 'Contact', icone: 'envelope', maintenance: true, bouton: true },
 ];

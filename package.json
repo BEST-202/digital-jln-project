@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node src/build.js"
+    "build": "node src/build.js",
+    "miniatures": "node src/miniatures.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

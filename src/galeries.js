@@ -1,0 +1,101 @@
+// Transforme les fichiers de src/donnees/ en galeries. Dans une page, on écrit :
+//   {{filtres}}              les boutons de choix des prédications
+//   {{videos}}               toutes les vidéos ; {{videos nuits 3}} les trois premières de ce filtre
+//   {{liste ID ID}}          une liste courte, avec les vidéos choisies
+//   {{photos matondo}}       les photos de cette galerie
+//   {{publications}}         le choix des pages Facebook et Instagram
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const FILTRES = {
+  impact: 'Culte d’Impact',
+  proclamation: 'Proclamation',
+  decouvertes: 'Découvertes',
+  trone: 'Trône Blanc',
+  alliance: 'Alliance',
+  matondo: 'Matondo',
+  nuits: 'Nuits de prière',
+  seminaires: 'Séminaires',
+  retraites: 'Retraites',
+  vernissages: 'Vernissages',
+  autres: 'Autres',
+};
+
+const echapper = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const enFrancais = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Largeur et hauteur d'une photo JPEG, lues dans le fichier.
+function dimensions(chemin) {
+  const o = readFileSync(chemin);
+  for (let i = 2; i < o.length;) {
+    const marque = o[i + 1];
+    if (marque >= 0xc0 && marque <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marque)) return [o.readUInt16BE(i + 7), o.readUInt16BE(i + 5)];
+    i += 2 + o.readUInt16BE(i + 2);
+  }
+  throw new Error(`${chemin} : taille illisible, la photo doit être au format JPEG`);
+}
+
+export function galeries(src) {
+  const images = join(src, 'public', 'assets', 'img');
+  const lignes = (nom, colonnes) => readFileSync(join(src, 'donnees', nom), 'utf8').split('\n')
+    .filter(l => l.trim() && !l.startsWith('#'))
+    .map(l => {
+      const cases = l.split('|').map(c => c.trim());
+      if (cases.length !== colonnes) throw new Error(`${nom} : ${colonnes} cases attendues dans « ${l} »`);
+      return cases;
+    });
+
+  const vues = new Set();
+  const videos = lignes('videos.txt', 6).map(([id, filtres, evenement, theme, orateur, date]) => {
+    if (!/^[\w-]{11}$/.test(id) || vues.has(id)) throw new Error(`videos.txt : identifiant incorrect ou en double, ${id}`);
+    vues.add(id);
+    filtres = filtres.split(/\s+/);
+    for (const f of filtres) if (!FILTRES[f]) throw new Error(`videos.txt : filtre inconnu, ${f}`);
+    if (date && Number.isNaN(Date.parse(date))) throw new Error(`videos.txt : date incorrecte, ${date}`);
+    return { id, filtres, evenement, theme, orateur, date, titre: theme || evenement };
+  });
+  const photos = lignes('photos.txt', 3);
+
+  // La miniature est lue sur notre site si elle y est, sinon chez YouTube.
+  const vignette = id => {
+    const locale = `videos/${id}.jpg`;
+    const adresse = existsSync(join(images, locale)) ? `assets/img/${locale}` : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    return `<img src="${adresse}" width="480" height="360" loading="lazy" alt="">`;
+  };
+  const jour = d => enFrancais.format(new Date(d)).replace(/^1 /, '1er ');
+  const lien = v => `<a href="https://www.youtube.com/watch?v=${v.id}" data-titre="${echapper([v.titre, v.orateur].filter(Boolean).join(', '))}">`;
+
+  const carte = v => `      <li data-filtres="${v.filtres.join(' ')}">${lien(v)}<span class="vue">${vignette(v.id)}<svg aria-hidden="true"><use href="#i-circle-play"/></svg></span>${
+    v.theme && v.evenement ? `<span class="quoi">${echapper(v.evenement)}</span>` : ''}<b>${echapper(v.titre)}</b>${
+    v.orateur ? `<span>${echapper(v.orateur)}</span>` : ''}${
+    v.date ? `<time datetime="${v.date}">${jour(v.date)}</time>` : ''}</a></li>`;
+
+  const faire = {
+    filtres: () => Object.entries(FILTRES).filter(([f]) => videos.some(v => v.filtres.includes(f)))
+      .map(([f, nom]) => `<button type="button" id="${f}" data-filtre="${f}" aria-pressed="false">${nom}</button>`).join(''),
+    videos: (filtre, nombre) => {
+      const choix = filtre ? videos.filter(v => v.filtres.includes(filtre)).slice(0, nombre) : videos;
+      if (!choix.length) throw new Error(`Aucune vidéo pour « ${filtre} »`);
+      return `<ul class="videos">\n${choix.map(carte).join('\n')}\n    </ul>`;
+    },
+    liste: (...ids) => `<ul class="messages">\n${ids.map(id => {
+      const v = videos.find(w => w.id === id);
+      if (!v) throw new Error(`Vidéo absente de videos.txt : ${id}`);
+      return `      <li>${lien(v)}${vignette(id)}<span><b>${echapper(v.titre)}</b>${echapper([v.orateur, v.theme && v.evenement].filter(Boolean).join(', '))}</span><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg></a></li>`;
+    }).join('\n')}\n    </ul>`,
+    photos: galerie => `<ul class="galerie">\n${photos.filter(p => p[1] === galerie).map(([fichier, , legende]) => {
+      const [l, h] = dimensions(join(images, fichier));
+      return `      <li style="--r:${(l / h).toFixed(4)}"><a href="assets/img/${fichier}"><img src="assets/img/${fichier}" width="${l}" height="${h}" loading="lazy" alt="${echapper(legende)}"></a></li>`;
+    }).join('\n')}\n    </ul>`,
+    publications: () => lignes('publications.txt', 2).map(([nom, adresse]) => {
+      const reseau = adresse.match(/^https:\/\/www\.(facebook|instagram)\.com\//)?.[1];
+      if (!reseau) throw new Error(`publications.txt : lien Facebook ou Instagram attendu, ${adresse}`);
+      return `<li><a href="${echapper(adresse)}" data-reseau="${reseau}"><svg class="${reseau}" aria-hidden="true"><use href="#i-${reseau}"/></svg>${echapper(nom)}</a></li>`;
+    }).join('\n        '),
+  };
+
+  return html => html.replace(/\{\{(\w+)((?: [\w-]+)*)\}\}/g, (_, nom, options) => {
+    if (!faire[nom]) throw new Error(`Repère inconnu : {{${nom}}}`);
+    return faire[nom](...options.trim().split(' ').filter(Boolean));
+  });
+}

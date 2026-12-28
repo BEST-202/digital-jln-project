@@ -1,0 +1,6 @@
+# Une source par ligne : nom affiché | lien Facebook ou Instagram
+# Lien d'une page Facebook ou d'un compte Instagram : les dernières publications s'affichent toutes seules.
+# Lien d'une seule publication (bouton Partager, puis Copier le lien) : cette publication s'affiche.
+# La page ou le compte doit être visible sans être connecté.
+Levi Kongolo sur Facebook | https://www.facebook.com/pasteurlevi
+Levi Kongolo sur Instagram | https://www.instagram.com/levi_kongolo/

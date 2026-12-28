@@ -1,5 +1,6 @@
 // Construit le dossier site/ à partir de src/ : npm run build
 //   src/pages/    le contenu de chaque page, avec ses réglages en tête
+//   src/donnees/  les vidéos, les photos et les publications, une par ligne
 //   src/gabarit/  l'en-tête, le pied de page et les icônes, écrits une seule fois
 //   src/styles/   le style (Tailwind CSS)
 //   src/public/   les fichiers copiés tels quels : photos, police, scripts, .htaccess
@@ -10,6 +11,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { galeries } from './galeries.js';
 import { ADRESSE, FICHE, MENU, VERSETS } from './site.js';
 
 const src = dirname(fileURLToPath(import.meta.url));
@@ -21,6 +23,8 @@ const remplir = (texte, valeurs) => texte.replace(/\{\{(\w+)\}\}/g, (_, cle) => 
   return valeurs[cle];
 });
 
+const remplirGaleries = galeries(src);
+
 // ---- Pages : réglages en tête, puis contenu.
 const pages = readdirSync(join(src, 'pages')).filter(f => f.endsWith('.html')).map(fichier => {
   const texte = lire(src, 'pages', fichier);
@@ -30,7 +34,7 @@ const pages = readdirSync(join(src, 'pages')).filter(f => f.endsWith('.html')).m
     const i = l.indexOf(':');
     return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
   }));
-  return { fichier, ...reglages, contenu: texte.slice(tete[0].length).trimEnd() };
+  return { fichier, ...reglages, contenu: remplirGaleries(texte.slice(tete[0].length).trimEnd()) };
 });
 
 rmSync(site, { recursive: true, force: true });

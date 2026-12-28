@@ -1,0 +1,250 @@
+# Une vidéo par ligne : identifiant YouTube | filtre | événement | thème | prédicateur | date (AAAA-MM-JJ)
+# L'identifiant est la fin du lien : youtube.com/watch?v=IDENTIFIANT. Une information inconnue reste vide.
+# Filtres : impact, proclamation, decouvertes, trone, alliance, matondo, nuits, seminaires, retraites, vernissages, autres.
+# Une vidéo peut avoir plusieurs filtres, séparés par une espace. Les plus récentes sont en haut.
+eEBjaiEutSk | decouvertes | Culte des Découvertes |  | Pasteur Ponpont | 2026-12-27
+WKbIzHZUGOg | impact | Culte d’Impact |  | Prophète Samuel Oyam | 2026-12-23
+ISdUsRqXrWc | matondo | Convention Matondo 2026, jour 12 | Matondo pour ma guérison | Pasteur Joel Kabwe | 2026-12-20
+-mFo_sRhO0s | matondo | Convention Matondo 2026, jour 11 | Matondo pour ma guérison | Prophétesse Sissi Bogoli | 2026-12-18
+L5C1GvNr1yA | matondo | Convention Matondo 2026, jour 10 | Matondo pour ma guérison | Apôtre Marcello Tunasi | 2026-12-17
+VGZamxxyK2E | matondo | Convention Matondo 2026, jour 9 | Matondo pour ma guérison | Pasteur Grace Tshiashala | 2026-12-16
+s6N8kjytirc | matondo | Convention Matondo 2026, jour 8 | Matondo pour ma guérison | Pasteur David Kalonji | 2026-12-15
+wOy5BSgvkZw | matondo | Convention Matondo 2026, jour 7 | Matondo pour ma guérison | Pasteur Grace Tshiashala | 2026-12-14
+18Aebos5DfA | matondo | Convention Matondo 2026, jour 6 | Les exigences du trône | Révérend Kally Kassenda | 2026-12-13
+oPSP9xeFB5s | matondo | Convention Matondo 2026, jour 5 | Matondo pour ma guérison | Prophétesse Sissi Bogoli | 2026-12-11
+Hfr2RrccsIE | matondo | Convention Matondo 2026, jour 4 | Matondo pour ma guérison | Pasteur Grace Tshiashala | 2026-12-10
+J3Qqosb6otQ | matondo | Convention Matondo 2026, jour 3 | Matondo pour ma guérison | Pasteur Chris Tito | 2026-12-09
+KuVbDx7Hx6o | matondo | Convention Matondo 2026, jour 2 | Matondo pour ma guérison | Prophétesse Marianne Kongolo | 2026-12-08
+gC0jfOIOeFE | matondo | Convention Matondo 2026, jour 1 | Matondo pour ma guérison | Apôtre Levi Kongolo | 2026-12-07
+epXEpJqr5n0 | decouvertes | Culte des Découvertes | L’autorité de la saison | Apôtre Levi Kongolo | 2026-12-06
+YoZEE8FzHwo | impact | Culte d’Impact |  | Prophète Samuel Oyam | 2026-12-02
+5GGmhVido94 | decouvertes | Culte des Découvertes | L’autorité de règles | Apôtre Levi Kongolo | 2026-11-29
+PRSvX1l6OAM | impact | Culte d’Impact |  |  | 2026-11-25
+hSVf_NseALU | vernissages | Sortie officielle, Alliance Home Library | Votre vie de prière ne sera plus jamais hasardeuse | Apôtre Levi Kongolo | 2026-11-22
+CjMTp4Wjrzc | seminaires | Autorité 5 | Comprendre et manifester l’autorité | Apôtre Levi Kongolo | 2026-11-22
+LCEdm4kaTgA | autres | Culte des Femmes Sacrées | Femme, prépare ton année | Prophétesse Marianne Kongolo | 2026-11-20
+LDTXxNrpIlk | seminaires | Autorité 5 |  | Apôtre Levi Kongolo | 2026-11-18
+Z7clyKimqas | autres | Dimanche bénédiction |  | Apôtre Jean-Claude Safari | 2026-11-15
+VYSWT-lcCEs | nuits | Autorité 5, veillée de prière | Dieu donne des ordres | Apôtre Levi Kongolo | 2026-11-13
+i0wsqYUfdsc | impact | Culte d’Impact |  |  | 2026-11-11
+sX6TltP4mV4 | seminaires | Autorité 5 | Comprendre et manifester l’autorité | Apôtre Levi Kongolo | 2026-11-08
+fVUYbgMKnRE | autres | Monte à la Brèche |  |  | 2026-11-01
+jW6uFroewo8 | nuits | Nuit des réponses | Pour ma famille | Apôtre Levi Kongolo |
+7cIaUE_KpKs | seminaires | Semaine des familles, clôture | Pour ma famille | Apôtre Levi Kongolo |
+GpDmcDD-qzQ | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2026-10-28
+WX35_zx2_eM | decouvertes | Culte des Découvertes | C’est maintenant qu’il faut briser le vase | Apôtre Rodald Kolangas | 2026-10-25
+XDwqN0-GEpk | nuits | Nuit des trésors | La bénédiction de l’Éternel | Apôtre Rodald Kolangas | 2026-10-23
+_88ZOBhwYds | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2026-10-21
+flW-7tix_qQ | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2026-10-18
+tAPUMmgbYeQ | impact | Culte d’Impact | De qui es-tu l’influence ? |  | 2026-10-14
+e4F-hKobFTk | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2026-10-11
+Tyq9bTcxkfA | autres | Soirée des couples | Vaincre l’ennemi du mariage par la prière |  | 2026-10-10
+LAzSDbh4Aok | seminaires | Charisma Preacher | Découverte des nouveaux ministres |  | 2026-10-09
+vZIlCVkUHTY | seminaires | Charisma Preacher | Découverte des nouveaux ministres |  | 2026-10-08
+zntR0MZmSdc | seminaires | Charisma Preacher | Découverte des nouveaux ministres |  | 2026-10-07
+2Az2QjvjlN4 | decouvertes | Culte des Découvertes | Je rendrai ton nom | Prophète Ivon Grace Kileshe | 2026-10-04
+YEtHx225lC0 | impact | Culte d’Impact | Moment de prière |  | 2026-09-30
+DlJXI85cFJE | seminaires | Semaine des familles, clôture |  | Pasteur Guy Kobi | 2026-09-27
+1DQlR2VDkrw | seminaires | Semaine des familles, jour 2 |  | Pasteur Guy Kobi | 2026-09-25
+3liBZj1UfPM | seminaires | Semaine des familles |  | Pasteur Guy Kobi | 2026-09-24
+3IrbUBlksFY | impact | Culte d’Impact | Moment de prière |  | 2026-09-23
+scX_broXOVs | autres | Culte de Connexion | Lui et moi : qu’attend-il de nous ? | Pasteur Grace Tshiashala | 2026-09-20
+v7Lgm_TYOG8 | impact | Culte d’Impact | Fais-moi connaître ta volonté | Pasteur Grace Tshiashala | 2026-09-16
+vdkuVu66nMY | autres | Culte chanté, spécial adoration | Adorer selon sa volonté | Pasteur Abner | 2026-09-13
+Y0hNLfThbTQ | impact | Culte d’Impact | Arrêter le péché à sa source | Apôtre Levi Kongolo | 2026-09-09
+q-Y2mHwmxvU | decouvertes | Culte des Découvertes | La volonté insoupçonnée de Dieu | Pasteur Rhema Disanka | 2026-09-06
+g5KP0-em6pg | impact | Culte d’Impact | Les 7 degrés de notre influence chrétienne dans nos familles | Apôtre Levi Kongolo |
+UZBYucpWN9g | seminaires | Semaine des familles, clôture | Vie chrétienne, vie puissante | Pasteur Charles Kaby | 2026-08-30
+BWf-KmhyPO0 | seminaires | Semaine des familles, jour 3 | Vie chrétienne, vie puissante (suite) | Apôtre Levi Kongolo | 2026-08-28
+tXBmcujBwJk | seminaires | Semaine des familles, jour 2 | Vie chrétienne, vie puissante | Apôtre Levi Kongolo | 2026-08-27
+07JhYeMI2fE | seminaires | Semaine des familles, jour 1 |  | Apôtre Levi Kongolo | 2026-08-26
+WMLS3JO3dIs | impact | Culte d’Impact |  | Pasteure Fifi et ancien Marcel | 2026-08-19
+i__7riUhaWQ | impact | Culte d’Impact | Le sacrifice de Jésus, source de toute autorité | Pasteur Grace Tshiashala | 2026-08-12
+2vuWDz7pm6M | alliance | Alliance 2026, culte et consécration |  | Apôtre Levi Kongolo | 2026-08-09
+YVeztFBGhGk | alliance | Alliance 2026, veillée, jour 3 |  | Apôtre Levi Kongolo | 2026-08-07
+nv7TGeEnrDM | alliance | Alliance 2026, plénière, jour 2 | Le sacrifice de Jésus, source de toute autorité | Apôtre Levi Kongolo | 2026-08-06
+O7L0R_Bpuvo | alliance | Alliance 2026, plénière, jour 1 | Le sacrifice de Jésus, source de toute autorité | Apôtre Levi Kongolo | 2026-08-05
+Azqb7c0zFfw | alliance | Alliance 2026 |  | Apôtre Levi Kongolo | 2026-08-04
+sPeXRI8jzO4 | alliance | Sommet Alliance 2026, École des serviteurs |  | Apôtre Levi Kongolo | 2026-08-03
+xxF5jnVT-DU | decouvertes | Culte des Découvertes | Prépare-toi à la rencontre de Dieu | Apôtre Levi Kongolo | 2026-08-02
+E8sAgli5azE | alliance | 21 jours de prière connectée, Alliance 2026, jour 21 |  | Pasteur Maurice Banza | 2026-07-31
+wSyUmhUAGZI | impact | Culte d’Impact |  |  | 2026-07-29
+j5RmrT_3qyQ | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2026-07-26
+VRoRwu6lSyk | impact | Culte d’Impact | La pierre de l’Alliance | Pasteur Elie Mbuka | 2026-07-22
+XdG_awIRTbo | decouvertes | Culte des Découvertes | La prière qui suscite des réponses | Apôtre Levi Kongolo | 2026-07-19
+eeuQrtgo0lk | impact | Culte d’Impact | Prions pour devenir une réponse de Dieu | Apôtre Levi Kongolo | 2026-07-15
+dOIymhmjWO8 | decouvertes | Culte des Découvertes | Être la réponse de Dieu | Apôtre Levi Kongolo | 2026-07-12
+6UWMiasgW2I | impact | Culte d’Impact |  | Pasteur Maurice | 2026-07-08
+CI2Pq6elHKE | decouvertes | Culte des Découvertes | Être une réponse pour son prochain | Apôtre Levi Kongolo | 2026-07-05
+XHFxXKc27wY | autres | Monte à la Brèche | Mois de positionnement | Apôtre Levi Kongolo | 2026-07-01
+8zpxFW4HZ8o | impact | Culte d’Impact |  | Pasteur Maurice Bone | 2026-07-01
+DuM6qVit02k | impact | Culte spécial d’impartation | Je te donnerai le pays | Apôtre Levi Kongolo | 2026-06-29
+04DG3cN--fk | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2026-06-28
+v3HnzZ66j6c | impact | Culte d’Impact | La prière qui attend une réponse | Apôtre Levi Kongolo | 2026-06-24
+k7COV5G4VWU | decouvertes | Culte des Découvertes | Les 5 considérations de ma réponse | Pasteur Abner | 2026-06-21
+9mKfNgrLvKc | nuits | Nuit des réponses |  | Prophète Djo Grace Mwenze | 2026-06-19
+fF3U4P1aH8U | impact | Culte d’Impact, intercession et évangélisation |  | Pasteur Grace Tshiashala | 2026-06-17
+S9HO_rRp9pA | trone | Trône Blanc |  | Apôtre Levi Kongolo | 2026-06-14
+tnayID4h6Gg | impact | Culte d’Impact |  | Ministre Japhet Kitenge | 2026-06-10
+On5sWjVYR8o | impact | Culte d’Impact |  |  | 2026-06-03
+qjrtb9bY9QU | decouvertes | Culte des Découvertes | La Pentecôte de ma maison | Apôtre Levi Kongolo | 2026-05-31
+ZHRRYvzqBkQ | impact | Culte d’Impact | Prier par le Saint-Esprit | Apôtre Levi Kongolo | 2026-05-27
+f-3d3nQz3hc | decouvertes | Culte des Découvertes |  |  | 2026-05-24
+95_Plt346l8 | impact | Culte d’Impact |  | Pasteur Parfait Mbaz | 2026-05-20
+BdV-ssPVsXQ | decouvertes | Culte des Découvertes |  | Prophétesse Marianne Kongolo | 2026-05-17
+eAgFisie2yg | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2026-05-10
+GpVyWlE-VTY | proclamation | 3 heures de Proclamation |  | Apôtre Levi Kongolo | 2026-05-06
+h63pgi-5Ha0 | decouvertes | Culte des Découvertes | Satan, ne touche pas à mon poste | Apôtre Levi Kongolo | 2026-05-03
+WBr_X-UgpvI | nuits | Veillée des travailleurs | Satan, ne touche pas à mon poste | Apôtre Levi Kongolo | 2026-05-01
+Fmlsx_VfL64 | impact | Culte d’Impact |  | Pasteur Maurice Banza | 2026-04-29
+r-E-_wp7pvk | decouvertes | Culte des Découvertes | Le jugement et la grâce de Dieu dans nos vies | Apôtre Levi Kongolo | 2026-04-26
+pz1-tgJCgbs | impact | Culte d’Impact | Moment de prière | Pasteur Grace Tshiashala | 2026-04-22
+nw5N5Sjigeo | decouvertes | Culte des Découvertes | Dieu des matures | Apôtre Levi Kongolo | 2026-04-19
+CI9Xj8Hw1nI | impact | Culte d’Impact | La maturité vers l’héritage | Apôtre Levi Kongolo | 2026-04-15
+2M1ILozJ6cA | nuits | Veillée pascale | L’esprit de la résurrection | Apôtre Levi Kongolo | 2026-04-10
+OIzD5pH8ZU8 | seminaires | Puissance Pâque 2026, jour 2 | L’esprit de la résurrection | Docteur David Kateba | 2026-04-09
+8GR-ahZ8Rss | seminaires | Puissance Pâque 2026, jour 1 | L’esprit de la résurrection | Docteur David Kateba | 2026-04-08
+5XcY03bLHXM | decouvertes | Culte des Découvertes | La prière suffisante | Prophétesse Marianne Kongolo | 2026-04-05
+Go6e9R2-Kik | proclamation impact | Culte d’Impact, 3 heures de Proclamation |  | Pasteur Grace Tshiashala | 2026-04-01
+Lj02W1ZwdcM | decouvertes | Culte des Découvertes, Semaine de la femme | Les actes qui détruisent la puissance spirituelle de ta femme | Apôtre Levi Kongolo | 2026-03-29
+kNSgCBVeULc | autres | Jeunesse Sacrée | Discerner une jeune fille de qualité | Couple Kongolo | 2026-03-28
+KS9-3Rb7Gc8 | seminaires | Semaine de la femme, jour 3 | Et si ta femme était une source de bénédiction pour toi | Apôtre Levi Kongolo |
+HB0dKal8dd4 | autres |  | Comment discerner une femme source de bénédiction ? |  | 2026-03-26
+SCALt_-mgUE | decouvertes | Culte des Découvertes | Es-tu prêt à partager ta vie ? | Apôtre Levi Kongolo | 2026-03-22
+M_S6BlCfYbc | proclamation impact | Culte d’Impact, 3 heures de Proclamation |  |  | 2026-03-18
+9FX5MhgRKfc | decouvertes | Culte des Découvertes | Il est temps de revenir |  | 2026-03-15
+kaELJSMC8-I | proclamation | 3 heures de Proclamation | Pour la guérison et la bonne santé | Apôtre Levi Kongolo | 2026-03-11
+BXwVRL6Dvts | decouvertes | Culte des Découvertes | Connaître Christ | Pasteur Guy Kobi | 2026-03-08
+WrQA1t_hx1I | nuits | Veillée d’Atmosphère (Atmo) | Atmosphère de Jésus | Apôtre Levi Kongolo | 2026-03-06
+emDAqcF0au8 | impact | Culte d’Impact | Un temps d’intercession pour Atmo |  | 2026-03-04
+CWqHikFIQuU | decouvertes | Culte spécial des Découvertes, Terre Sacrée Matadi |  | Apôtre Levi Kongolo | 2026-03-01
+n5jLNVZMvE4 | nuits | Metamorphoo, nuit Peniel, jour 4 | Conduis-moi, Seigneur | Apôtre Levi Kongolo | 2026-02-27
+aiaXtip54oo | seminaires | Metamorphoo, jour 3 | Conduis-moi, Seigneur | Apôtre Levi Kongolo | 2026-02-26
+LPpPTZmsqag | seminaires | Metamorphoo, jour 2 | Conduis-moi, Seigneur | Apôtre Levi Kongolo | 2026-02-25
+BLG5Xe2yOI4 | seminaires | Metamorphoo, jour 1 | Conduis-moi, Seigneur | Apôtre Levi Kongolo | 2026-02-24
+_d56lfF0rAU | nuits | Atmo Live |  | Pasteur Abner |
+uQox3OYe53g | trone | Trône Blanc, clôture de la Retraite 30 |  | Apôtre Levi Kongolo | 2026-02-22
+vsuh1cIbLD0 | retraites | Retraite 30, jour 28 | Les cris des femmes | Prophétesse Marianne Kongolo | 2026-02-20
+PPVGZmmLFiw | retraites | Retraite 30, jour 26 | Le cri d’ensemble | Pasteur Abner | 2026-02-18
+Qe7gx70FdFw | retraites | Retraite 30, jour 25 | Le cri dans la présence de Dieu | Berger Gédéon Mus | 2026-02-17
+qHzIrvzNiI8 | retraites | Retraite 30, jour 24 | Le cri dans la relation | Pasteur Parfait Mbaz | 2026-02-16
+MZxSXJsTXec | retraites | Retraite 30, jour 23 | Crie pour ton miracle (suite) | Apôtre Levi Kongolo | 2026-02-15
+y2nlvZOeSjs | retraites | Retraite 30, jour 22 | Le cri qui exprime notre cri | Pasteur Maurice Banza | 2026-02-14
+KjtTWd5mInk | retraites | Retraite 30, jour 21 | Le cri du porteur de grâce | Ministre Japhet Kitenge | 2026-02-13
+wv3c9LLCJQI | retraites | Retraite 30, jour 20 | Les cris inutiles | Pasteur Elie Mbuka | 2026-02-12
+y2Gg0O28vNk | retraites | Retraite 30, jour 19 |  | Ministre Rosny Kayiba | 2026-02-11
+69T7Ee4t_mY | retraites | Retraite 30, jour 16 | Crie pour ton miracle aujourd’hui | Apôtre Levi Kongolo | 2026-02-08
+3fsNDLezmUo | retraites | Retraite 30, jour 14 | Le cri dans la présence manifestée de Jésus dans l’Église | Pasteur Israël Kazadi | 2026-02-06
+7iQ0NNi0dn0 | retraites | Retraite 30, jour 12 | Le cri dans le temple | Ministre Samuel Oyam | 2026-02-04
+xO-ITXfmRpw | retraites | Retraite 30, jour 5 | Les cris de nos prédécesseurs | Pasteur Tracien Boma | 2026-01-28
+x3nhIfdCW2I | retraites | Retraite 30, jour 3 | Le cri que Dieu entend | Pasteur Rhema Disanka | 2026-01-26
+WzWnu14C5fA | retraites | Retraite 30, jour 2 |  | Pasteur Grace Tshiashala | 2026-01-25
+aWTcTVqcemc | retraites | Retraite 30, jour 1 | Les 30 cris | Pasteur Grace Tshiashala | 2026-01-24
+rA5rmzDDxFc | impact | Culte d’Impact, Terre Sacrée Paris | Prière ciblée | Apôtre Levi Kongolo |
+mgiu_8tNEeQ | retraites | 14 jours de jeûne et prière, Paris, clôture |  | Apôtre Levi Kongolo |
+Qn7Dyekwnck | retraites | 14 jours de jeûne et prière, Paris, jour 11 |  | Apôtre Levi Kongolo |
+rC8PRwg5jbk | impact | Culte d’Impact |  | Pasteur Fidèle Mukwa | 2026-01-21
+vHzZXmw-cBY | decouvertes | Culte des Découvertes | Et si je faisais une prière de plus | Pasteur Grace Tshiashala | 2026-01-18
+44H4x1aP41A | impact | Culte d’Impact | Vivre sous un ciel ouvert | Ministre Japhet Kitenge | 2026-01-14
+ddqRl1pPEeA | decouvertes | Culte des Découvertes |  |  | 2026-01-11
+OcRJ7Lv136c | proclamation | 3 heures de Proclamation |  | Pasteur Grace Tshiashala | 2026-01-07
+Jmv77Hs3lQ8 | decouvertes | Culte des Découvertes | Comment pousser des cris | Pasteur Grace Tshiashala | 2026-01-04
+APTuHgHNle4 | nuits | Nuit de la traversée | Dieu a entendu mon cri et il a envoyé une bonne nouvelle | Pasteur Grace Tshiashala | 2025-12-31
+Sbf1nTJeHKc | autres | Culte d’édification |  | Pasteur Grace Tshiashala | 2025-12-28
+Fg5NqH2XKNc | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2025-12-24
+RV4HoI1co9w | decouvertes | Culte des Découvertes |  | Pasteur Grace Tshiashala | 2025-12-21
+CEcMwUFQPnE | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2025-12-17
+bnhZhJ54PI4 | matondo | Convention Matondo 2025, clôture | Tel qu’il est | Apôtre Levi Kongolo | 2025-12-14
+UE8g4fq-1hw | matondo | Convention Matondo 2025, jour 12 | Tel qu’il est | Pasteur David Kalonji | 2025-12-12
+TvQf6uiAd6k | matondo | Convention Matondo 2025, jour 11 | Tel qu’il est | Prophétesse Sissi Bogoli | 2025-12-11
+tL6_BEkuHMc | matondo | Convention Matondo 2025, jour 10 | Tel qu’il est | Pasteur Grace Tshiashala | 2025-12-10
+3EHkpPHeP2U | matondo | Convention Matondo 2025, jour 9 | Tel qu’il est | Pasteur Dédé Nlandu | 2025-12-09
+SH9eNPqClMA | matondo | Convention Matondo 2025, jour 8 | Tel qu’il est | Apôtre Levi Kongolo | 2025-12-08
+6nTFTfCo0TQ | matondo | Convention Matondo 2025, jour 7 | Tel qu’il est | Pasteur Parfait Mavungu | 2025-12-07
+s9s4tFkAhJo | matondo | Convention Matondo 2025, jour 5 | Tel qu’il est | Apôtre Levi Kongolo | 2025-12-05
+uUrfteA1pq8 | matondo | Convention Matondo 2025, jour 4 | Tel qu’il est | Pasteur David Kalonji | 2025-12-04
+h8-_dbPcRE4 | matondo | Convention Matondo 2025, jour 3 | Tel qu’il est | Pasteur David-Junior | 2025-12-03
+VmBwH4RXML8 | matondo | Convention Matondo 2025, jour 2 | Tel qu’il est | Pasteur Ghislain Biabatantou | 2025-12-02
+7AV91l1_qG0 | matondo | Convention Matondo 2025, jour 1 | Tel qu’il est | Apôtre Levi Kongolo | 2025-12-01
+fPD9ygDg1eQ | decouvertes | Culte des Découvertes |  |  | 2025-11-30
+TTmXRvA4foY | impact | Culte d’Impact | L’atmosphère d’actions de grâces | Frère Elie Mwamba | 2025-11-26
+F-nr0R_vUzo | decouvertes | Culte des Découvertes | Grâce à Dieu dans le désert | Papa Dieudonné Okongo | 2025-11-23
+P9pfyX2rIXU | impact | Culte d’Impact |  |  | 2025-11-19
+ncRZFIL4H3E | seminaires | Semaine de maturité, clôture |  | Apôtre Levi Kongolo | 2025-11-16
+k4vTIG2GIgQ | seminaires | Semaine de maturité | La maturité du cœur fraternel | Apôtre Levi Kongolo | 2025-11-12
+AeaGFUO6tiU | seminaires | Semaine de maturité, jour 2 | La maturité du cœur fraternel | Apôtre Levi Kongolo | 2025-11-10
+C_RGAPK2n8g | decouvertes | Culte des Découvertes | La maturité dans la communion fraternelle | Apôtre Levi Kongolo | 2025-11-09
+TmVYjdOPmeE | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2025-11-05
+P8vfWmPi2sw | decouvertes | Culte des Découvertes | Grandir en action de grâces | Pasteur Grace Tshiashala | 2025-11-02
+-JF2ddvJ-fw | autres |  | Influencer par la vie qui est en vous | Apôtre Levi Kongolo | 2025-11-02
+OwYIUkwNToE | impact | Culte d’Impact |  | Pasteur Grace Tshiashala | 2025-10-29
+6SZi-TKiSUw | autres | Spéciale intercession des familles |  | Pasteur Joseph Kiboko | 2025-10-26
+y5GOqJP25VI | proclamation | Spéciale 3 heures de Proclamation |  | Pasteur Grace Tshiashala | 2025-10-05
+1xC9NNBBao8 | vernissages | Vernissage du livre | Libérez ma famille de l’occultisme | Apôtre Levi Kongolo | 2025-09-20
+13LQwLFnCrw | trone decouvertes | Culte des Découvertes, Trône Blanc |  | Apôtre Levi Kongolo | 2025-09-07
+4LH1zZKcFVs | seminaires | Séminaire d’édification, jour 2 | Comment Dieu te voit | Apôtre Levi Kongolo | 2025-08-14
+G7pnLAY9Kug | proclamation impact | Culte d’Impact, 3 heures de Proclamation |  | Pasteur Grace Tshiashala | 2025-08-06
+vbjTou0sDvw | impact | Culte d’Impact |  |  | 2025-07-02
+2m536lMC_to | alliance | Alliance 2025, clôture | L’autorité spirituelle (suite) | Apôtre Habib Poaty | 2025-06-29
+zkqSzFp13CQ | alliance | Alliance 2025, 24 heures de prière pour la nation |  | Apôtre Levi Kongolo | 2025-06-29
+OcQtU-S2O70 | alliance | Alliance 2025, jour 5 | L’autorité spirituelle (suite) | Apôtre Habib Poaty | 2025-06-27
+kBv59lbHh4E | alliance | Alliance 2025, jour 4 | L’autorité spirituelle | Apôtre Habib Poaty | 2025-06-26
+JAc6_83x1Ng | alliance | Alliance 2025, École du ministère, jour 3 | L’autorité spirituelle dans le ministère | Apôtre Levi Kongolo | 2025-06-26
+V0ve6qjXpBU | alliance | Alliance 2025, jour 3 | L’autorité spirituelle | Apôtre Levi Kongolo | 2025-06-25
+lEAF3KqGROA | alliance | Alliance 2025, École du ministère, jour 2 | L’autorité spirituelle dans le ministère | Apôtre Levi Kongolo | 2025-06-25
+vY2Er57bzsA | alliance | Alliance 2025, jour 2 | L’autorité spirituelle | Apôtre Levi Kongolo | 2025-06-24
+NFjYTjaNZ5o | alliance | Alliance 2025, École du ministère, jour 1 | L’autorité spirituelle dans le ministère | Apôtre Levi Kongolo | 2025-06-24
+AsIAfq9Qxvs | alliance | Alliance 2025, le grand départ |  |  | 2025-06-23
+nM4v0BKxPNY | proclamation impact | Culte d’Impact, 3 heures de Proclamation | Parle à l’impossible | Apôtre Levi Kongolo | 2025-06-04
+1MuzaADkdJQ | decouvertes | Culte des Découvertes | Dieu vient de te parler : comment le reconnaître | Apôtre Levi Kongolo | 2025-06-01
+Ng9ogZCiq08 | decouvertes | Culte des Découvertes | Prier mais échouer : les erreurs cachées | Apôtre Levi Kongolo | 2025-05-04
+CztZjI2zclc | retraites | Retraite des travailleurs | Le travail, acte spirituel | Apôtre Levi Kongolo |
+FdoHG9JHkPs | nuits | Atmo Live |  | Apôtre Levi Kongolo | 2025-04-25
+f8EUk5ng9_c | autres |  | Cultiver et garder Éden | Apôtre Levi Kongolo | 2025-04-24
+tQ-WdjLZKBM | seminaires | Puissance Pâques, jour 5 | Connaître Christ et la puissance de sa résurrection | Docteur David Kateba |
+AyUvlg9pexs | seminaires | Puissance Pâques, jour 4 | Comment manifester la puissance de la résurrection qui habite en nous | Apôtre Levi Kongolo |
+rt63DNHnQ0o | nuits | Metamorphoo 2025, Veillée d’Atmosphère (Atmo) |  | Apôtre Levi Kongolo |
+-Y-YErYAZZY | nuits | Veillée d’Atmosphère (Atmo) | Le feu des dimensions | Apôtre Levi Kongolo |
+YhK2e02V4w4 | nuits | Veillée d’Atmosphère (Atmo) | Dieu des dimensions |  | 2024-03-22
+HKAKd2bCKIk | nuits | Atmo Live | Venez à moi |  |
+0asj4K9tj4k | proclamation | 3 heures de Proclamation | Jésus a dit, donc je déclare | Apôtre Levi Kongolo |
+pzvC27LHZ2M | proclamation | 3 heures de Proclamation |  | Apôtre Levi Kongolo |
+Bk-W5h8SsFQ | decouvertes | Culte des Découvertes | Les actes de foi oubliés | Apôtre Levi Kongolo |
+rgeYxViEyDM | decouvertes | Culte des Découvertes | Un Dieu réel pour des problèmes réels | Apôtre Levi Kongolo |
+TlsB14cjz7g | decouvertes | Culte des Découvertes | Qui est le pasteur de ta vie ? | Pasteur Grace Tshiashala |
+Eh6yjn4nO8Y | decouvertes | Culte des Découvertes | Les œuvres de présences | Pasteur Grace Tshiashala |
+WXma3bFLWpI | impact | Culte d’Impact | Ce que la grâce nous apprend | Berger Parfait Mbaz |
+yXSu0gReQu4 | autres | Femmes Sacrées, jour 1 | Le caractère d’une femme sainte | Pasteur Arlette Manegabe |
+_kUUSaowE94 | retraites | Retraite 21, clôture | La mort autour de Goshen | Pasteur Grace Tshiashala |
+zQjwmZQfRlc | retraites | Retraite 21, jour 20 | Il était une fois Goshen | Ministre Rosny Kayiba |
+0Y5jhESa9pY | retraites | Retraite 21, jour 15 | Il était une fois Goshen | Pasteur Tracien Boma |
+43xa9My-eGQ | matondo | Convention Matondo 2024, jour 2 | Matondo pour la nation congolaise | Pasteur Parfait Mavungu |
+mwuEFKGt-9c | impact | Culte d’Impact | Comment prier dans l’atmosphère | Apôtre Levi Kongolo |
+0TnJ87nkMUA | decouvertes | Culte des Découvertes | La métamorphose | Pasteur David Ndjadi |
+HaNipyED6LQ | decouvertes | Culte des Découvertes | Le cœur du Père | Pasteur Ibrahim |
+zKVn4Rlopxw | decouvertes | Culte des Découvertes | Que faire pour obéir au Saint-Esprit ? | Pasteur Fidèle Mukwa |
+CV6QxnTzKpc | matondo | Convention Matondo 2023, jour 10 | Adorer Dieu de tout son être | Docteur Athom’s Mbuma |
+wMYkiI3fK3A | alliance | Méga Alliance, jour 2 | La présence de la personne de Dieu | Apôtre Levi Kongolo |
+QPVYvTIx7DM | seminaires | Conférence des Femmes Sacrées, jour 2 | Le pouvoir spirituel de la langue |  |
+-8GQPTUB6lw | seminaires | Séminaire des 10 ans de Terre Sacrée | Le pouvoir du nom de Jésus-Christ | Pasteur Joel Kateba |
+Ep6FSfoaPQA | impact | Culte d’Impact | Parle sur ton jour et enfante ta destinée | Apôtre Levi Kongolo |
+ICKGQD0rT1U | impact | Culte d’Impact | Le déploiement de la foi | Apôtre Levi Kongolo |
+f9pKCw1qLl8 | impact | Culte d’Impact | La prière d’autorité (1) |  |
+g7gKZuOaERc | impact | Culte d’Impact | Où en es-tu avec ta vie de prière ? | Apôtre Levi Kongolo |
+H6bGNcV1yPs | impact | Culte d’Impact | La puissance des actions de grâces |  |
+5qLeMQe-GC4 | impact | Culte d’Impact | Combattre Satan par la prière du pardon | Apôtre Levi Kongolo |
+A18hTU1wMeY | impact | Culte d’Impact | Prière pour une intelligence naturelle | Apôtre Levi Kongolo |
+TcHOx-766NA | decouvertes | Culte des Découvertes | Dieu a besoin de ton intelligence | Apôtre Levi Kongolo |
+jsIBPy58I2o | decouvertes | Culte des Découvertes | Devenir riche avec Dieu | Apôtre Levi Kongolo |
+Pj6BlKJ1fSE | decouvertes | Culte des Découvertes | La différence entre les attaques et le plan de Dieu |  |
+bzwJvDtagl0 | matondo | Convention Matondo 2021, jour 1 | Prendre conscience de l’action de grâces | Apôtre Levi Kongolo |
+5isaJ2hk6AE | matondo | Convention Matondo 2021, clôture | Comme à l’œil | Docteur Athom’s Mbuma |
+jzekhmi8X_w | matondo | Convention Matondo 2021, jour 6 | La gratitude | Pasteur Michael Tettey Nyangwile |
+G-ymK7jLisA | alliance | Alliance, 5 matins de prière, jour 4 | Comment sortir des crises | Pasteur David Kalonji |
+7FqA7XPPj9g | alliance | Alliance, 5 matins de prière, jour 3 | Comment sortir des crises | Berger Parfait Mbaz |
+7pQE-0DEBTA | alliance | Alliance, 5 matins de prière, jour 5 | Prières pour sortir des crises | Pasteur Max Daniel |
+Rfizd-cI8wI | vernissages | Présentation du livre | Le Saint-Esprit, mon intime | Apôtre Levi Kongolo |
+slnfLQ7qh4E | autres |  | Mariage et famille | Apôtre Levi Kongolo |
+L9WwdVhUkjA | autres |  | Soupirs inexprimables | Apôtre Levi Kongolo |
+IyyRxvDa70w | autres | Église La Compassion de Bunia, clôture | Expérimenter sa présence dans la vie quotidienne | Apôtre Levi Kongolo |
+LcWDZady42k | impact | Culte d’Impact | Si tu connaissais qui tu es | Apôtre Levi Kongolo |

@@ -1,96 +1,78 @@
 <!--
-titre: Agenda · JLN Mission
-description: Les rendez-vous de la Mission Jésus Lumière des Nations : cultes de la semaine, prière du matin sur Zoom, Cliniques de l’âme, séminaires et nuits de prière.
+titre: Événements · JLN Mission
+description: Les cultes, le séminaire Alliance, la Convention Matondo, les nuits de prière et les vernissages de la Mission Jésus Lumière des Nations, en photos et en vidéos.
 style: site
-scripts: agenda video
-verset: jean
+scripts: video photos publications
+verset: esaie
 -->
 <section class="ouverture">
-  <h1><span class="mot" style="--n:0"><span>Agenda</span></span></h1>
-  <p class="entre" style="--n:0">Il y a chaque jour une occasion de prier ensemble.</p>
+  <h1><span class="mot" style="--n:0"><span>Événements</span></span></h1>
+  <p class="entre" style="--n:0">Revivez nos cultes, nos séminaires et nos conventions, en photos et en vidéos.</p>
+  <ul class="raccourcis entre" style="--n:1">
+    <li><a href="#cultes">Cultes</a></li>
+    <li><a href="#seminaires">Séminaires</a></li>
+    <li><a href="#conventions">Conventions</a></li>
+    <li><a href="#nuits">Nuits de prière</a></li>
+    <li><a href="#vernissages">Vernissages</a></li>
+    <li><a href="#publications">Facebook et Instagram</a></li>
+  </ul>
 </section>
 <main>
-  <section class="hebdo">
-    <div>
-      <h2>Les programmes de la semaine dans nos églises</h2>
-      <p>Ils ont lieu dans toutes les églises de la mission, à Kinshasa comme à Paris.</p>
-      <a class="lien" href="#villes">Choisir votre ville</a>
-    </div>
-    <ul class="programme">
-      <li><b class="jour">Lundi à vendredi</b><div><h3>Monte à la Brèche</h3><p>Culte et dévotion matinale sur Zoom, à l’heure de Kinshasa. <a href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20recevoir%20le%20lien%20Zoom%20de%20%C2%AB%20Monte%20%C3%A0%20la%20Br%C3%A8che%20%C2%BB.">Demander le lien sur WhatsApp</a></p></div><span class="heure">5&nbsp;h à 6&nbsp;h</span></li>
-      <li><b class="jour">Mardi</b><div><h3>Cliniques de l’âme</h3><p>Réception pastorale, sans rendez-vous. Après 15&nbsp;h, uniquement sur rendez-vous.</p></div><span class="heure">8&nbsp;h à 15&nbsp;h</span></li>
-      <li><b class="jour">Mercredi</b><div><h3>Culte d’Impact</h3><p>Culte d’intercession, d’enseignement et de prière.</p></div><span class="heure">17&nbsp;h à 19&nbsp;h</span></li>
-      <li><b class="jour">Jeudi</b><div><h3>Cliniques de l’âme</h3><p>Uniquement sur rendez-vous.</p></div><span class="heure">8&nbsp;h à 12&nbsp;h</span></li>
-      <li><b class="jour">Samedi</b><div><h3>Jeunesse Sacrée</h3><p>La rencontre des jeunes. <a href="eglises.html#services">Voir tous les services</a></p></div><span class="heure">17&nbsp;h à 19&nbsp;h</span></li>
-      <li><b class="jour">Dimanche</b><div><h3>Culte des Découvertes</h3></div><span class="heure">9&nbsp;h à 12&nbsp;h</span></li>
-    </ul>
+  <section class="album" id="cultes">
+    <h2>Cultes</h2>
+    <p>Le Culte d’Impact le mercredi, le Culte des Découvertes le dimanche, et les cultes spéciaux comme Trône Blanc.</p>
+    {{photos cultes}}
+    <h3>Trône Blanc en vidéo</h3>
+    {{videos trone 3}}
+    <p class="liens-bas"><a class="lien" href="predications.html#impact">Voir les Cultes d’Impact</a><a class="lien" href="predications.html#decouvertes">Voir les Cultes des Découvertes</a></p>
   </section>
-  <section class="sable hebdo">
-    <h2>Chaque mois dans nos églises</h2>
-    <!-- Le script écrit la prochaine date à droite de chaque ligne. -->
-    <ul class="programme">
-      <li><b class="jour">Le 1<sup>er</sup> du mois</b><div><h3>Monte à la Brèche avec l’Apôtre Levi Kongolo</h3><p>Sur Zoom, de 5&nbsp;h à 6&nbsp;h, heure de Kinshasa. <a href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20recevoir%20le%20lien%20Zoom%20de%20%C2%AB%20Monte%20%C3%A0%20la%20Br%C3%A8che%20%C2%BB.">Demander le lien</a></p></div><span class="heure" data-prochain="premier" hidden></span></li>
-      <li><b class="jour">1<sup>er</sup> mercredi</b><div><h3>Culte d’Impact spécial</h3><p>Déclaration et prière.</p></div><span class="heure" data-prochain="mercredi" hidden></span></li>
-    </ul>
-  </section>
-  <section class="brume semaine">
-    <div>
-      <h2>Cliniques de l’âme</h2>
-      <p>Un pasteur vous reçoit et vous écoute. Le mardi, venez sans rendez-vous de 8&nbsp;h à 15&nbsp;h. Pour le mardi après 15&nbsp;h ou le jeudi, prenez rendez-vous.</p>
-      <a class="bouton" href="contact.html#rendez-vous">Prendre rendez-vous</a>
-    </div>
-    <!-- Le script écrit ici les prochains mardis et jeudis. -->
-    <ol class="jours" aria-label="Prochaines dates" hidden></ol>
-  </section>
-  <section class="petrole hebdo forts">
-    <div>
-      <h2>Les temps forts de la mission</h2>
-      <p>Les dates sont annoncées sur Facebook. Vous pouvez aussi nous les demander.</p>
-      <p class="liens-bas"><a class="lien" href="https://www.facebook.com/terresacree.jln">Voir la page Facebook</a><a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20les%20dates%20des%20prochains%20temps%20forts%20de%20JLN%20Mission.">Demander les dates</a></p>
-    </div>
-    <ul class="programme">
-      <li><b class="jour">Août</b><div><h3>Séminaire Alliance</h3><p>Une semaine de séminaires spéciaux.</p></div></li>
-      <li><b class="jour">Décembre</b><div><h3>Convention Matondo</h3><p>Deux semaines de convention.</p></div></li>
-      <li><b class="jour">Vernissages</b><div><h3>Éditions Kenawe</h3><p>La présentation des ouvrages que nous publions.</p></div></li>
-      <li><b class="jour">Losambo</b><div><h3>Prière pour la RDC</h3><p>Des chrétiens de différentes églises prient ensemble pour la nation.</p></div></li>
-      <li><b class="jour">Nuits de prière</b><div><h3>Nuit des réponses, Nuit des trésors, Nuit d’Atmosphère</h3><p>La Nuit d’Atmosphère s’appelle aussi «&nbsp;Atmo&nbsp;».</p></div></li>
-      <li><b class="jour">Cultes spéciaux</b><div><h3>Trône Blanc</h3></div></li>
-    </ul>
-  </section>
-  <section class="sable matondo" id="matondo">
-    <img src="assets/img/matondo-paris-levi.jpg" width="1080" height="1350" loading="lazy" alt="L’Apôtre Levi Kongolo au micro pendant Matondo 2026, à l’Église Terre Sacrée de Paris">
-    <div>
-      <h2>Matondo 2026 en images</h2>
-      <p>La convention était annoncée à Kinshasa du 7 au 20 décembre 2026. Des pasteurs, des diacres, des bergers et des anciens y ont été consacrés. L’Église Terre Sacrée de Paris a aussi vécu Matondo.</p>
-      <a class="lien" data-titre="Convention Matondo 2026, premier jour" href="https://www.youtube.com/watch?v=gC0jfOIOeFE">Regarder le premier jour</a>
-      <img src="assets/img/matondo-2026-affiche.jpg" width="960" height="384" loading="lazy" alt="Affiche de la Convention Matondo 2026, sur le thème « Matondo pour ma guérison », du 7 au 20 décembre 2026 à Kinshasa">
-      <div class="duo">
-        <img src="assets/img/matondo-consecration-groupe.jpg" width="590" height="393" loading="lazy" alt="Photo de groupe des personnes consacrées, en toge, leur certificat à la main">
-        <img src="assets/img/matondo-consecration.jpg" width="590" height="393" loading="lazy" alt="Les personnes consacrées, en toge noire et dorée, alignées dans la cour">
-      </div>
-    </div>
-  </section>
-  <section class="brume alliance" id="alliance">
-    <div>
-      <h2>Alliance 2026</h2>
+  <section class="album brume" id="seminaires">
+    <h2>Séminaires</h2>
+    <div class="moment" id="alliance">
+      <h3>Alliance 2026</h3>
       <p>Au mois d’août, une semaine de séminaires spéciaux nous rassemble.</p>
-    </div>
-    <div class="duo">
-      <img src="assets/img/alliance-2026-cloture.jpg" width="1440" height="960" loading="lazy" alt="Deux hommes se remettent un présent sur la scène, à la clôture du Sommet Alliance 2026">
-      <img src="assets/img/alliance-2026-orateur.jpg" width="1080" height="720" loading="lazy" alt="Un orateur au micro devant l’écran du Sommet Alliance 2026">
+      {{photos alliance}}
+      {{videos alliance 3}}
+      <p class="liens-bas"><a class="lien" href="predications.html#alliance">Voir toutes les vidéos d’Alliance</a><a class="lien" href="predications.html#seminaires">Voir les autres séminaires</a></p>
     </div>
   </section>
-  <section class="semaine" id="villes">
-    <div>
-      <h2>Où nous rejoindre</h2>
-      <p>Choisissez votre ville. Nous vous donnons l’adresse sur WhatsApp.</p>
+  <section class="album" id="conventions">
+    <h2>Conventions</h2>
+    <div class="moment" id="matondo">
+      <h3>Matondo 2026 à Kinshasa</h3>
+      <p>La convention était annoncée du 7 au 20 décembre 2026. Des pasteurs, des diacres, des bergers et des anciens y ont été consacrés.</p>
+      {{photos matondo}}
     </div>
-    <ul class="raccourcis teinte">
-      <li><a href="eglises.html#kinshasa">Kinshasa</a></li>
-      <li><a href="eglises.html#lubumbashi">Lubumbashi</a></li>
-      <li><a href="eglises.html#brazzaville">Brazzaville</a></li>
-      <li><a href="eglises.html#mbanza-ngungu">Mbanza-Ngungu</a></li>
-      <li><a href="eglises.html#paris">Paris</a></li>
-    </ul>
+    <div class="moment">
+      <h3>Matondo 2026 à Paris</h3>
+      <p>L’Église Terre Sacrée de Paris a aussi vécu Matondo.</p>
+      {{photos paris}}
+    </div>
+    <h3>Matondo en vidéo</h3>
+    {{videos matondo 3}}
+    <p class="liens-bas"><a class="lien" href="predications.html#matondo">Voir toutes les vidéos de Matondo</a></p>
+  </section>
+  <section class="album petrole" id="nuits">
+    <h2>Nuits de prière</h2>
+    <p>Nuit des réponses, Nuit des trésors, Nuit d’Atmosphère et veillées spéciales.</p>
+    {{videos nuits 3}}
+    <p class="liens-bas"><a class="lien" href="predications.html#nuits">Voir toutes les nuits de prière</a></p>
+  </section>
+  <section class="album sable" id="vernissages">
+    <h2>Vernissages</h2>
+    <p>Les Éditions Kenawe présentent les ouvrages de la mission.</p>
+    {{videos vernissages 3}}
+    <p class="liens-bas"><a class="lien" href="oeuvres.html#kenawe">Découvrir les Éditions Kenawe</a></p>
+  </section>
+  <section class="hebdo" id="publications">
+    <div>
+      <h2>Dernières publications</h2>
+      <p>Les photos et les annonces publiées sur Facebook et Instagram.</p>
+      <ul class="sources">
+        {{publications}}
+      </ul>
+    </div>
+    <!-- Le script affiche ici la page choisie, après l'accord du visiteur. -->
+    <div class="fil" hidden></div>
   </section>
 </main>

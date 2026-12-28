@@ -25,6 +25,9 @@
     ecran.replaceChildren(cadre);
     lecteur.showModal();
   });
+  // Miniature introuvable : le fond et le signe de lecture restent.
+  const retirer = img => { if (img.closest('.videos, .messages')) img.style.visibility = 'hidden'; };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') retirer(e.target); }, true);
   lecteur.querySelector('button').addEventListener('click', () => lecteur.close());
   lecteur.addEventListener('click', e => { if (e.target === lecteur) lecteur.close(); });
   // Retirer le cadre arrête le son.

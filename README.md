@@ -13,7 +13,8 @@ Site statique en français. Toutes les pages partagent le même menu, le même p
 | Nos églises | `eglises.html` |
 | Nos œuvres | `oeuvres.html` |
 | Prédications | `predications.html` |
-| Agenda | `evenements.html` |
+| Événements (photos, vidéos, publications) | `evenements.html` |
+| Agenda (horaires et dates) | `agenda.html` |
 | Soutenir | `soutenir.html` |
 | Contact (rendez-vous, prière, question) | `contact.html` |
 | Site en maintenance | `maintenance.html` |
@@ -25,6 +26,7 @@ Les anciennes adresses `a-propos.html`, `structures.html` et `nous-ecrire.html` 
 
 - `site/` : le site prêt à mettre en ligne. **Ne pas le modifier à la main** : il est recréé à chaque compilation.
 - `src/pages/` : le contenu de chaque page. Les lignes en haut du fichier donnent le titre, la description et le style.
+- `src/donnees/` : les vidéos, les photos et les publications, une par ligne. `src/galeries.js` en fait des galeries.
 - `src/gabarit/` : ce qui est commun à toutes les pages (en-tête, pied de page, icônes).
 - `src/site.js` : l'adresse du site, le menu et les versets du pied de page.
 - `src/styles/` : le style ([Tailwind CSS](https://tailwindcss.com) 4). Les couleurs, la police, l'en-tête et le pied de page sont dans `commun.css`.
@@ -43,9 +45,15 @@ La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter un
 
 Aperçu local : `cd site && python3 -m http.server 8000`, puis ouvrir http://localhost:8000.
 
-Quand un horaire change, le corriger à quatre endroits : `src/pages/evenements.html`, `src/pages/index.html`, `src/public/assets/js/prochain.js` (prochain programme de l'accueil) et, pour les Cliniques de l'âme, `src/public/assets/js/contact.js`.
+Quand un horaire change, le corriger à quatre endroits : `src/pages/agenda.html`, `src/pages/index.html`, `src/public/assets/js/prochain.js` (prochain programme de l'accueil) et, pour les Cliniques de l'âme, `src/public/assets/js/contact.js`.
 
-Les vidéos mises en avant sont dans `src/pages/index.html` et `src/pages/predications.html` : une ligne par vidéo, avec le lien YouTube, le titre et l'orateur.
+### Ajouter une vidéo, une photo ou une publication
+
+- **Vidéo** : une ligne en haut de `src/donnees/videos.txt`, avec l'identifiant YouTube, le filtre, l'événement, le thème, le prédicateur et la date. Une information inconnue reste vide. `npm run miniatures` copie ensuite la miniature dans le site. Sans cette copie, la miniature est lue chez YouTube.
+- **Photo** : déposer le fichier JPEG dans `src/public/assets/img/`, puis ajouter une ligne dans `src/donnees/photos.txt`. La photo n'est jamais recadrée.
+- **Facebook et Instagram** : une ligne dans `src/donnees/publications.txt`. Une page ou un compte affiche seul ses dernières publications. Le lien d'une publication affiche cette publication. Le visiteur donne son accord avant le chargement.
+
+La page Facebook « Terre Sacrée /JLN » ne montre pas ses publications aux visiteurs non connectés : le module de Facebook renvoie vers la connexion. Elle n'est donc pas dans la liste. À vérifier dans les réglages de la page (restriction de pays ou d'âge).
 
 Un lien vers `https://www.youtube.com/watch?v=…` ouvre la vidéo dans la page dès que `video` figure dans la ligne `scripts:` de cette page. Les vidéos ne se lancent pas en ouvrant le fichier directement : il faut un serveur (Hostinger, ou `npx serve site`).
 
@@ -73,5 +81,6 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 - Liens de Kenawe, Losambo et Allô Grossesse
 - Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
 - Témoignages, avec l'accord des personnes
-- L'accord des personnes visibles sur `culte-assemblee.jpg` (Nos églises) et sur les photos de la consécration (Agenda), avant la mise en ligne
+- L'accord des personnes visibles sur `culte-assemblee.jpg` (Nos églises) et sur les photos de la consécration (Événements), avant la mise en ligne
+- Informations manquantes des vidéos (cases vides de `src/donnees/videos.txt`)
 - Photos et dates des vernissages des Éditions Kenawe et des activités de Losambo
