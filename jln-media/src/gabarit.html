@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JLN Média">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{titre}}">
+<meta property="og:description" content="{{description}}">
+<meta name="theme-color" content="#08071a">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/polices/sofia-condensee.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{{base}}assets/css/site.css">
+</head>
+<body>
+{{icones}}
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="{{base}}index.html" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
+  <button class="bascule" type="button" aria-expanded="false" aria-controls="pages"><span class="sr">Menu</span><i></i></button>
+  <nav id="pages" aria-label="Pages du site">
+    <a href="{{base}}videos.html"{{ici-videos}}>Vidéos</a>
+    <a href="{{base}}photos.html"{{ici-photos}}>Photos</a>
+    <a href="{{base}}centre.html"{{ici-centre}}>Le centre</a>
+    <a class="bouton" href="https://www.youtube.com/@TERRESACREETV-CANALMISSION?sub_confirmation=1"><svg aria-hidden="true"><use href="#i-youtube"/></svg>S’abonner</a>
+  </nav>
+</header>
+<main id="contenu">
+{{page}}
+</main>
+<footer class="pied">
+  <a class="marque" href="{{base}}index.html" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
+  <p>Centre de production de la Mission Jésus Lumière des Nations</p>
+  <ul class="reseaux">
+    <li><a href="https://www.youtube.com/@TERRESACREETV-CANALMISSION"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="sr">YouTube</span></a></li>
+    <li><a href="https://www.facebook.com/pasteurlevi"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="sr">Facebook</span></a></li>
+    <li><a href="https://www.tiktok.com/@levikongolo.officiel"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span class="sr">TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/levi_kongolo/"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="sr">Instagram</span></a></li>
+  </ul>
+  <ul class="liens">
+    <li><a href="{{base}}videos.html">Vidéos</a></li>
+    <li><a href="{{base}}photos.html">Photos</a></li>
+    <li><a href="{{base}}centre.html">Le centre</a></li>
+    <li><a href="{{base}}centre.html#contact">Contact</a></li>
+    <li><a href="https://www.jlnmission.org/">JLN Mission</a></li>
+  </ul>
+</footer>
+<script src="{{base}}assets/js/site.js"></script>
+</body>
+</html>

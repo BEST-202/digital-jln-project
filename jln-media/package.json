@@ -1,0 +1,12 @@
+{
+  "name": "jln-media",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js && tailwindcss -i src/styles/site.css -o site/assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
