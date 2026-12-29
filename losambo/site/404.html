@@ -12,28 +12,31 @@
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
-<header class="page haut">
+<header class="haut">
   <a href="/"><img src="/assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
-  <nav class="menu" aria-label="Pages du site">
-    <a href="/">Accueil</a>
-    <a href="/mission">Qui sommes-nous</a>
-    <a href="/activites">Rencontres</a>
-    <a href="/prier">Prier</a>
-    <a href="/contact">Contact</a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="/">Accueil</a>
+    <a style="--i:1" href="/mission">Qui sommes-nous</a>
+    <a style="--i:2" href="/activites">Rencontres</a>
+    <a style="--i:3" href="/prier">Prier</a>
+    <a style="--i:4" class="etiquette" href="/contact">Contact</a>
+    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
   </nav>
 </header>
-<main id="contenu" class="page">
-<section>
+<main id="contenu">
+<section class="tete" style="padding-bottom:8rem">
   <h1>Cette page n’existe pas</h1>
-  <p style="margin-top:.8em">Retournez à <a href="/">l’accueil de Losambo</a>.</p>
+  <p><a class="lien" href="/">Retour à l’accueil</a></p>
 </section>
 </main>
 <footer class="pied">
-  <div class="page">
-    <p>Losambo, structure de prière en faveur de la nation. Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a>.</p>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, Q/ Joli Parc, Ngaliema, Kinshasa<br><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p><a href="https://wa.me/243823067344">WhatsApp</a><br><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></p>
+  <div>
+    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
+    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
   </div>
 </footer>
+<script src="/assets/js/animations.js"></script>
 </body>
 </html>

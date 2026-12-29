@@ -17,73 +17,76 @@
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
-<header class="page haut">
+<header class="haut">
   <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
-  <nav class="menu" aria-label="Pages du site">
-    <a href="./">Accueil</a>
-    <a href="mission">Qui sommes-nous</a>
-    <a href="activites" aria-current="page">Rencontres</a>
-    <a href="prier">Prier</a>
-    <a href="contact">Contact</a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="./">Accueil</a>
+    <a style="--i:1" href="mission">Qui sommes-nous</a>
+    <a style="--i:2" href="activites" aria-current="page">Rencontres</a>
+    <a style="--i:3" href="prier">Prier</a>
+    <a style="--i:4" class="etiquette" href="contact">Contact</a>
+    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
   </nav>
 </header>
-<main id="contenu" class="page">
-<section>
-  <h1>Nos rencontres</h1>
-  <p style="margin-top:.8em">Pour connaître la prochaine date, appelez le <a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a> ou suivez <a href="https://www.facebook.com/profile.php?id=100087900603824">notre page Facebook</a>.</p>
-</section>
-<section>
+<main id="contenu">
+<section class="tete"><h1>Nos rencontres</h1></section>
+<section class="moment" id="fevrier" style="padding-top:0">
   <p class="date"><b>Samedi 25</b> février 2023, 12h à 15h</p>
   <h2>Losambo pona RDC</h2>
-  <div class="photos" style="max-width:46rem"><img src="assets/img/affiche-jy-serai.webp" alt="Affiche : J’y serai, et vous ? Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="768" height="960" loading="lazy"><img src="assets/img/affiche-25-fevrier.webp" alt="Affiche : Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="750" height="937" loading="lazy"></div>
+  <div style="max-width:44rem"><div class="photos">
+    <a class="h" href="assets/img/affiche-jy-serai.webp"><img src="assets/img/affiche-jy-serai.webp" alt="Affiche : J’y serai, et vous ? Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="768" height="960" loading="lazy"></a>
+    <a class="h" href="assets/img/affiche-25-fevrier.webp"><img src="assets/img/affiche-25-fevrier.webp" alt="Affiche : Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="750" height="937" loading="lazy"></a>
+  </div></div>
 </section>
-<section>
+<section class="moment" id="janvier">
   <p class="date"><b>Vendredi 27</b> janvier 2023, 17h à 19h</p>
   <h2>Prière pour la nation</h2>
-  <p>«&nbsp;La République Démocratique du Congo appartient à l’Éternel notre Dieu. Nous déclarons que seul Jésus-Christ règne dans cette nation.&nbsp;»</p>
   <div class="photos">
-    <img src="assets/img/nation-8.webp" alt="Un intercesseur chante au micro et lève le drapeau de la RDC" width="960" height="640" loading="lazy">
-    <img class="h" src="assets/img/nation-7.webp" alt="Une femme de l’équipe prie les yeux fermés" width="768" height="960" loading="lazy">
-    <img class="h" src="assets/img/nation-3.webp" alt="Un jeune homme de l’équipe prie, le poing serré" width="768" height="960" loading="lazy">
-    <img src="assets/img/nation-6.webp" alt="Un intercesseur au pupitre couvert du drapeau" width="960" height="640" loading="lazy">
-    <img class="h" src="assets/img/nation-4.webp" alt="Une chanteuse devant deux micros" width="768" height="960" loading="lazy">
-    <img class="h" src="assets/img/nation-5.webp" alt="Un intercesseur au micro tient le drapeau de la RDC" width="768" height="960" loading="lazy">
-    <img src="assets/img/nation-2.webp" alt="Une femme de l’équipe prie sur la scène" width="960" height="640" loading="lazy">
-    <img src="assets/img/nation-1.webp" alt="Un intercesseur prie au micro à côté du drapeau" width="960" height="640" loading="lazy">
+    <a href="assets/img/nation-8.webp"><img src="assets/img/nation-8.webp" alt="Un intercesseur chante au micro et lève le drapeau de la RDC" width="960" height="640" loading="lazy"></a>
+    <a class="h" href="assets/img/nation-7.webp"><img src="assets/img/nation-7.webp" alt="Une femme de l’équipe prie les yeux fermés" width="768" height="960" loading="lazy"></a>
+    <a class="h" href="assets/img/nation-3.webp"><img src="assets/img/nation-3.webp" alt="Un jeune homme de l’équipe prie, le poing serré" width="768" height="960" loading="lazy"></a>
+    <a href="assets/img/nation-6.webp"><img src="assets/img/nation-6.webp" alt="Un intercesseur au pupitre couvert du drapeau" width="960" height="640" loading="lazy"></a>
+    <a class="h" href="assets/img/nation-4.webp"><img src="assets/img/nation-4.webp" alt="Une chanteuse devant deux micros" width="768" height="960" loading="lazy"></a>
+    <a class="h" href="assets/img/nation-5.webp"><img src="assets/img/nation-5.webp" alt="Un intercesseur au micro tient le drapeau de la RDC" width="768" height="960" loading="lazy"></a>
+    <a href="assets/img/nation-2.webp"><img src="assets/img/nation-2.webp" alt="Une femme de l’équipe prie sur la scène" width="960" height="640" loading="lazy"></a>
+    <a href="assets/img/nation-1.webp"><img src="assets/img/nation-1.webp" alt="Un intercesseur prie au micro à côté du drapeau" width="960" height="640" loading="lazy"></a>
   </div>
-  <figure style="margin-top:1.5rem;max-width:26rem"><img src="assets/img/affiche-27-janvier.webp" alt="Affiche : Prière pour notre nation la RDC, vendredi 27 janvier 2023, de 17h à 19h" width="886" height="886" loading="lazy"><figcaption>L’affiche de la rencontre</figcaption></figure>
 </section>
-<section>
+<section class="bloc nuit"><p class="verset allumer">Nous proclamons Jésus-Christ, Roi de notre nation, <em>la République Démocratique du Congo</em>.</p></section>
+<section class="moment" id="ronde">
   <p class="date"><b>Dimanche 18</b> décembre 2022</p>
-  <h2>Ronde de prière dans les rues de Kinshasa</h2>
-  <p>Une équipe a circulé en bus dans les rues et les quartiers de la ville pour présenter à Dieu la population congolaise et les institutions du pays.</p>
+  <h2>Ronde de prière dans Kinshasa</h2>
+  <p>En bus, de rue en rue, pour présenter à Dieu la population et les institutions du pays.</p>
   <div class="photos">
-    <img src="assets/img/ronde-1.webp" alt="Des intercesseurs assis dans le bus, avec le drapeau de la RDC" width="960" height="640" loading="lazy">
-    <img class="h" src="assets/img/ronde-4.webp" alt="Une femme prie dans le bus, la main levée" width="768" height="960" loading="lazy">
-    <img class="h" src="assets/img/ronde-3.webp" alt="Un intercesseur debout dans le bus, un livre ouvert à la main" width="768" height="960" loading="lazy">
-    <img src="assets/img/ronde-2.webp" alt="Un intercesseur prie, le visage dans les mains" width="960" height="640" loading="lazy">
-    <img class="h" src="assets/img/ronde-5.webp" alt="Un intercesseur prie assis dans le bus" width="768" height="960" loading="lazy">
-    <img class="h" src="assets/img/ronde-6.webp" alt="Un jeune homme prie, le poing contre la bouche" width="768" height="960" loading="lazy">
-    <img src="assets/img/ronde-7.webp" alt="Un intercesseur lit debout dans le bus" width="960" height="640" loading="lazy">
+    <a href="assets/img/ronde-1.webp"><img src="assets/img/ronde-1.webp" alt="Des intercesseurs assis dans le bus, avec le drapeau de la RDC" width="960" height="640" loading="lazy"></a>
+    <a class="h" href="assets/img/ronde-4.webp"><img src="assets/img/ronde-4.webp" alt="Une femme prie dans le bus, la main levée" width="768" height="960" loading="lazy"></a>
+    <a class="h" href="assets/img/ronde-3.webp"><img src="assets/img/ronde-3.webp" alt="Un intercesseur debout dans le bus, un livre ouvert à la main" width="768" height="960" loading="lazy"></a>
+    <a href="assets/img/ronde-2.webp"><img src="assets/img/ronde-2.webp" alt="Un intercesseur prie, le visage dans les mains" width="960" height="640" loading="lazy"></a>
+    <a class="h" href="assets/img/ronde-5.webp"><img src="assets/img/ronde-5.webp" alt="Un intercesseur prie assis dans le bus" width="768" height="960" loading="lazy"></a>
+    <a class="h" href="assets/img/ronde-6.webp"><img src="assets/img/ronde-6.webp" alt="Un jeune homme prie, le poing contre la bouche" width="768" height="960" loading="lazy"></a>
+    <a href="assets/img/ronde-7.webp"><img src="assets/img/ronde-7.webp" alt="Un intercesseur lit debout dans le bus" width="960" height="640" loading="lazy"></a>
   </div>
 </section>
-<section>
+<section class="moment" style="padding-bottom:6rem">
   <h2>L’équipe</h2>
   <div class="photos">
-    <img src="assets/img/assemblee-1.webp" alt="Des membres de Losambo, mains levées, dans une grande assemblée" width="960" height="640" loading="lazy">
-    <img src="assets/img/assemblee-2.webp" alt="Des membres de Losambo debout pendant la louange, avec un petit drapeau" width="960" height="640" loading="lazy">
-    <img src="assets/img/assemblee-3.webp" alt="Une rangée de membres de Losambo assis, casquettes blanches" width="960" height="640" loading="lazy">
-    <img src="assets/img/equipe-2.webp" alt="L’équipe de Losambo devant sa bannière, drapeaux à la main" width="960" height="640" loading="lazy">
-    <img src="assets/img/equipe-3.webp" alt="Trois femmes de l’équipe tiennent des drapeaux de la RDC" width="960" height="640" loading="lazy">
+    <a href="assets/img/assemblee-1.webp"><img src="assets/img/assemblee-1.webp" alt="Des membres de Losambo, mains levées, dans une grande assemblée" width="960" height="640" loading="lazy"></a>
+    <a href="assets/img/assemblee-2.webp"><img src="assets/img/assemblee-2.webp" alt="Des membres de Losambo debout pendant la louange, avec un petit drapeau" width="960" height="640" loading="lazy"></a>
+    <a href="assets/img/assemblee-3.webp"><img src="assets/img/assemblee-3.webp" alt="Une rangée de membres de Losambo assis, casquettes blanches" width="960" height="640" loading="lazy"></a>
+    <a href="assets/img/equipe-2.webp"><img src="assets/img/equipe-2.webp" alt="L’équipe de Losambo devant sa bannière, drapeaux à la main" width="960" height="640" loading="lazy"></a>
+    <a href="assets/img/equipe-3.webp"><img src="assets/img/equipe-3.webp" alt="Trois femmes de l’équipe tiennent des drapeaux de la RDC" width="960" height="640" loading="lazy"></a>
   </div>
+  <p style="margin-top:2rem"><a class="lien" href="https://www.facebook.com/profile.php?id=100087900603824">Suivre Losambo sur Facebook</a></p>
 </section>
 </main>
 <footer class="pied">
-  <div class="page">
-    <p>Losambo, structure de prière en faveur de la nation. Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a>.</p>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, Q/ Joli Parc, Ngaliema, Kinshasa<br><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p><a href="https://wa.me/243823067344">WhatsApp</a><br><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></p>
+  <div>
+    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
+    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
   </div>
 </footer>
+<script src="assets/js/animations.js"></script>
 </body>
 </html>

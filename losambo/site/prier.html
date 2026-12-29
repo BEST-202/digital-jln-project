@@ -17,74 +17,56 @@
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
-<header class="page haut">
+<header class="haut">
   <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
-  <nav class="menu" aria-label="Pages du site">
-    <a href="./">Accueil</a>
-    <a href="mission">Qui sommes-nous</a>
-    <a href="activites">Rencontres</a>
-    <a href="prier" aria-current="page">Prier</a>
-    <a href="contact">Contact</a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="./">Accueil</a>
+    <a style="--i:1" href="mission">Qui sommes-nous</a>
+    <a style="--i:2" href="activites">Rencontres</a>
+    <a style="--i:3" href="prier" aria-current="page">Prier</a>
+    <a style="--i:4" class="etiquette" href="contact">Contact</a>
+    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
   </nav>
 </header>
-<main id="contenu" class="page">
-<section class="cote">
+<main id="contenu">
+<section class="tete">
   <h1>Prier pour la nation</h1>
-  <p>Pour mieux intercéder en faveur de la République Démocratique du Congo, il faut se référer à la volonté de Dieu pour cette nation.</p>
+  <p>Un devoir et une grande responsabilité pour tout Congolais.</p>
 </section>
-<section>
-  <h2 style="margin-bottom:1rem">La Bible pour la RDC</h2>
-  <div class="versets">
-    <div><b>2 Chroniques 7.14</b><p>Si la <strong>République Démocratique du Congo</strong> sur qui est invoqué mon nom s’humilie, prie, et cherche ma face, et si elle se détourne de ses mauvaises voies, je l’exaucerai des cieux, je lui pardonnerai son péché, et je guérirai son pays.</p></div>
-    <div><b>Exode 33.19</b><p>Je ferai passer devant <strong>la RDC</strong> toute ma bonté, et je proclamerai devant elle le nom de l’Éternel.</p></div>
-    <div><b>1 Rois 8.50</b><p>Pardonne à ton peuple, <strong>la RDC</strong>, ses péchés et toutes ses transgressions contre toi.</p></div>
-    <div><b>1 Jean 5.14</b><p>Nous avons auprès de lui cette assurance, que si nous demandons quelque chose selon sa volonté, il nous écoute.</p></div>
+<section class="bloc nuit">
+  <h2>La Bible pour la RDC</h2>
+  <div class="versets" tabindex="0" role="region" aria-label="Versets">
+    <blockquote><cite>2 Chroniques 7.14</cite>Si la République Démocratique du Congo sur qui est invoqué mon nom s’humilie, prie, et cherche ma face, et si elle se détourne de ses mauvaises voies, je l’exaucerai des cieux, je lui pardonnerai son péché, et je guérirai son pays.</blockquote>
+    <blockquote><cite>Exode 33.19</cite>Je ferai passer devant la RDC toute ma bonté, et je proclamerai devant elle le nom de l’Éternel.</blockquote>
+    <blockquote><cite>1 Rois 8.50</cite>Pardonne à ton peuple, la RDC, ses péchés et toutes ses transgressions contre toi.</blockquote>
+    <blockquote><cite>1 Jean 5.14</cite>Nous avons auprès de lui cette assurance, que si nous demandons quelque chose selon sa volonté, il nous écoute.</blockquote>
   </div>
 </section>
-<section>
+<section class="bloc">
   <h2>Trois livres pour mieux intercéder</h2>
   <div class="livres">
-    <div><img src="assets/img/livre-40-themes.webp" alt="Deux exemplaires du livre 40 thèmes de prière pour une nation" width="960" height="640" loading="lazy"><h3>40 thèmes de prière pour une nation</h3><p>Pasteur Levi Kongolo, Kenawe Édition. Plus de 800 requêtes de prière servant de guide à l’intercession des nations.</p></div>
-    <div><img src="assets/img/livre-ministere.webp" alt="Deux exemplaires du livre Le ministère de la prière dans le développement d’une nation" width="960" height="640" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3><p>Levi Kongolo Kazadi.</p></div>
-    <div><img src="assets/img/livre-recueil.webp" alt="Le Recueil de prières pour la nation" width="960" height="640" loading="lazy"><h3>Recueil de prières pour la nation</h3><p>Élaboré par la structure de prière Losambo, mars 2021.</p></div>
+    <div><img src="assets/img/couverture-40-themes.webp" alt="Couverture du livre 40 thèmes de prière pour une nation" width="440" height="630" loading="lazy"><h3>40 thèmes de prière pour une nation</h3></div>
+    <div><img src="assets/img/couverture-ministere.webp" alt="Couverture du livre Le ministère de la prière dans le développement d’une nation" width="440" height="630" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3></div>
+    <div><img src="assets/img/couverture-recueil.webp" alt="Couverture du Recueil de prières pour la nation" width="440" height="630" loading="lazy"><h3>Recueil de prières pour la nation</h3></div>
   </div>
-  <p style="margin-top:1.5rem">Pour vous en procurer, contactez-nous au <a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a>.</p>
+  <a class="lien" href="contact">Demander un livre</a>
 </section>
-<section class="cote">
-  <h2>Nos messages</h2>
-  <div>
-    <article class="message">
-      <h3>Ne travaillons pas juste pour nos propres intérêts personnels, mais travaillons également pour les intérêts de la nation.</h3>
-      <p>Tant que nos intérêts personnels seront toujours privilégiés et tant que les intérêts de la nation seront bafoués, cette nation ne va pas se développer.</p>
-      <p>Dirigeons-nous nos familles, nos entreprises, nos sociétés, nos églises locales pour les intérêts de Dieu pour cette nation, ou est-ce juste pour nos propres intérêts personnels&nbsp;?</p>
-      <p>Notre Dieu a une volonté pour cette nation. Alors découvrons cette volonté afin d’agir selon elle.</p>
-      <p class="text-gris">18 septembre 2023</p>
-    </article>
-    <article class="message">
-      <h3>La famille est l’une des grandes institutions dans ce monde.</h3>
-      <p>Pour garantir l’avenir d’une nation, il faudrait mieux investir dans chaque famille de cette nation, tout en garantissant une bonne éducation, une bonne instruction et le vrai évangile.</p>
-      <p>Intercéder en faveur de la nation signifie également intercéder en faveur de chaque famille de cette nation, car la famille est le tout premier milieu éducatif.</p>
-      <p class="text-gris">15 juin 2023</p>
-    </article>
-    <article class="message">
-      <h3>Le vrai réveil spirituel, c’est&nbsp;:</h3>
-      <ul class="puces" style="margin-top:.5rem"><li>la prise de conscience,</li><li>l’éveil de conscience,</li><li>le changement de mentalité,</li><li>la transformation de notre esprit,</li><li>le renouvellement de l’intelligence.</li></ul>
-      <p>Notre nation a besoin du vrai réveil spirituel dans tous les secteurs et dans tous les domaines, afin de garantir son émergence et son développement.</p>
-      <p class="text-gris">25 mai 2023</p>
-    </article>
-    <article class="message">
-      <p>Notre pays&nbsp;: RDC. Notre province&nbsp;: RDC. Notre tribu&nbsp;: RDC. Notre ethnie&nbsp;: RDC. Notre village&nbsp;: RDC.</p>
-      <p class="text-gris">31 décembre 2022</p>
-    </article>
-  </div>
+<section class="bloc" style="padding-top:0">
+  <h2 style="margin-bottom:2rem">Nos messages</h2>
+  <details><summary>Travaillons également pour les intérêts de la nation</summary><p>Tant que nos intérêts personnels seront toujours privilégiés et tant que les intérêts de la nation seront bafoués, cette nation ne va pas se développer.</p><p>Notre Dieu a une volonté pour cette nation. Alors découvrons cette volonté afin d’agir selon elle.</p><p class="quand">18 septembre 2023</p></details>
+  <details><summary>Intercéder pour chaque famille de cette nation</summary><p>Pour garantir l’avenir d’une nation, il faudrait mieux investir dans chaque famille de cette nation, tout en garantissant une bonne éducation, une bonne instruction et le vrai évangile. La famille est le tout premier milieu éducatif.</p><p class="quand">15 juin 2023</p></details>
+  <details><summary>Le vrai réveil spirituel</summary><p>La prise de conscience, le changement de mentalité, la transformation de notre esprit, le renouvellement de l’intelligence. Notre nation en a besoin dans tous les secteurs et dans tous les domaines.</p><p class="quand">25 mai 2023</p></details>
+  <details><summary>Notre tribu&nbsp;: RDC</summary><p>Notre pays&nbsp;: RDC. Notre province&nbsp;: RDC. Notre tribu&nbsp;: RDC. Notre ethnie&nbsp;: RDC. Notre village&nbsp;: RDC.</p><p class="quand">31 décembre 2022</p></details>
 </section>
 </main>
 <footer class="pied">
-  <div class="page">
-    <p>Losambo, structure de prière en faveur de la nation. Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a>.</p>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, Q/ Joli Parc, Ngaliema, Kinshasa<br><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p><a href="https://wa.me/243823067344">WhatsApp</a><br><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></p>
+  <div>
+    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
+    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
   </div>
 </footer>
+<script src="assets/js/animations.js"></script>
 </body>
 </html>

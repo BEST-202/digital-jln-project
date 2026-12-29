@@ -1,6 +1,6 @@
 # Site Losambo
 
-Site statique en français de la structure de prière Losambo, distinct de `jlnmission.org`. Seul le dossier `site/` est mis en ligne. Il n'y a pas de JavaScript.
+Site statique en français de la structure de prière Losambo, distinct de `jlnmission.org`. Seul le dossier `site/` est mis en ligne. Un seul script, `assets/js/animations.js`, porte les animations et la galerie ; sans lui, les pages restent complètes.
 
 | Page | Fichier |
 |---|---|
@@ -15,7 +15,15 @@ L'en-tête et le pied de page sont répétés dans chaque fichier : un changemen
 
 ## Parti pris
 
-Le site montre les documents de Losambo tels qu'ils sont : affiches, photos entières, publications et document de vision. L'étiquette jaune des dates vient de l'affiche du 27 janvier 2023. Ne pas ajouter de slogan ni d'activité que Losambo n'a pas annoncés.
+Le site montre les documents de Losambo tels qu'ils sont : affiches, photos entières, publications et document de vision. L'étiquette jaune des dates vient de l'affiche du 27 janvier 2023. Peu de texte à l'écran : le détail s'ouvre à la demande. Ne pas ajouter de slogan ni d'activité que Losambo n'a pas annoncés.
+
+## Animations
+
+- Ouverture : quatre photos se succèdent toutes les six secondes, avec un bouton pour arrêter.
+- Verset et objectifs (`allumer`) : les mots s'éclairent quand on descend.
+- Bande de photos : elle avance avec le défilement de la page.
+- Titres et photos se dévoilent à l'arrivée ; une photo touchée s'agrandit.
+- Si l'appareil demande moins d'animations, tout reste immobile.
 
 ## Mettre en ligne
 
@@ -29,7 +37,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 ## Sources
 
-- Page Facebook Losambo (100087900603824) et profil Losambo Rdc (100087680560896) : présentation, coordonnées, messages, versets, affiches, photos et logo. Publications publiques de novembre 2022 à septembre 2023. Émojis retirés, quelques fautes corrigées.
+- Page Facebook Losambo (100087900603824) et profil Losambo Rdc (100087680560896) : présentation, coordonnées, messages, versets, affiches, photos et logo. Publications publiques de novembre 2022 à septembre 2023. Émojis retirés, textes abrégés, quelques fautes corrigées.
 - Document « La vision de la communauté JLN », partie 5.3 : nature, objectifs, postes de prière et projets.
 
 ## À savoir

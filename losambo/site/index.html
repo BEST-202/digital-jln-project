@@ -17,67 +17,66 @@
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
-<header class="page haut">
+<header class="haut">
   <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
-  <nav class="menu" aria-label="Pages du site">
-    <a href="./" aria-current="page">Accueil</a>
-    <a href="mission">Qui sommes-nous</a>
-    <a href="activites">Rencontres</a>
-    <a href="prier">Prier</a>
-    <a href="contact">Contact</a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="./" aria-current="page">Accueil</a>
+    <a style="--i:1" href="mission">Qui sommes-nous</a>
+    <a style="--i:2" href="activites">Rencontres</a>
+    <a style="--i:3" href="prier">Prier</a>
+    <a style="--i:4" class="etiquette" href="contact">Contact</a>
+    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
   </nav>
 </header>
-<main id="contenu" class="page">
-<section>
-  <img class="w-full" src="assets/img/equipe.webp" alt="L’équipe de Losambo, en polos blancs et casquettes, tient un grand drapeau de la RDC" width="960" height="640">
-</section>
-<section class="cote">
-  <h1>Losambo en quelques mots</h1>
+<main id="contenu">
+<section class="ouverture">
+  <div class="vues">
+    <img style="object-position:50% 60%" class="vue" fetchpriority="high" src="assets/img/equipe.webp" alt="L’équipe de Losambo tient un grand drapeau de la RDC" width="960" height="640">
+    <img style="object-position:42% 40%" src="assets/img/nation-8.webp" alt="Un intercesseur chante au micro et lève le drapeau de la RDC" width="960" height="640" loading="lazy">
+    <img style="object-position:32% 50%" src="assets/img/ronde-1.webp" alt="Des intercesseurs dans le bus de la ronde de prière" width="960" height="640" loading="lazy">
+    <img style="object-position:55% 50%" src="assets/img/assemblee-1.webp" alt="Des membres de Losambo, mains levées, dans une assemblée" width="960" height="640" loading="lazy">
+  </div>
   <div>
-    <p>Losambo est une structure de prière qui intercède en faveur de notre nation, la République Démocratique du Congo, selon Ésaïe 62.1&nbsp;:</p>
-    <blockquote style="margin-top:.8em">«&nbsp;Pour l’amour de Sion <strong>(la RDC)</strong> je ne me tairai point, pour l’amour de Jérusalem <strong>(de nos villes)</strong> je ne prendrai point de repos, jusqu’à ce que son salut paraisse, comme l’aurore, et sa délivrance, comme un flambeau qui s’allume.&nbsp;»</blockquote>
-    <p>Elle est composée de chrétiens issus de différentes églises et confessions. <a href="mission">Lire la suite</a></p>
+    <h1><span class="suite"><span>Prière pour</span></span> <span class="suite"><span style="--d:.22s">notre nation,</span></span> <span><span style="--d:.34s">la RDC</span></span></h1>
+    <i class="drapeau"></i>
+    <div class="fin"><a class="lien" href="activites">Voir nos rencontres</a><button class="pause" type="button" hidden>Arrêter le défilé</button></div>
   </div>
 </section>
-<section class="cote large">
-  <div>
-    <h2 style="margin-bottom:1rem">Nos rencontres</h2>
-    <p class="date"><b>Samedi 25</b> février 2023, 12h à 15h</p>
-    <h3>Losambo pona RDC</h3>
-    <p>«&nbsp;Intercéder en faveur de la nation est un devoir et une grande responsabilité pour tout Congolais.&nbsp;»</p>
-    <p class="date" style="margin-top:2rem"><b>Vendredi 27</b> janvier 2023, 17h à 19h</p>
-    <h3>Prière pour la nation</h3>
-    <p>«&nbsp;Nous proclamons Jésus-Christ, Roi de notre nation, la République Démocratique du Congo.&nbsp;»</p>
-    <p class="date" style="margin-top:2rem"><b>Dimanche 18</b> décembre 2022</p>
-    <h3>Ronde de prière dans les rues de Kinshasa</h3>
-    <p style="margin:0"><a class="lien" href="activites">Voir les photos</a></p>
-  </div>
-  <img src="assets/img/affiche-25-fevrier.webp" alt="Affiche : Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="750" height="937" loading="lazy">
+<section class="bloc nuit">
+  <blockquote class="verset allumer">Pour l’amour de Sion <em>(la RDC)</em> je ne me tairai point, pour l’amour de Jérusalem <em>(de nos villes)</em> je ne prendrai point de repos.</blockquote>
+  <div class="fin" style="margin-top:2rem"><p>Ésaïe 62.1</p><a class="lien" href="mission">Qui sommes-nous</a></div>
 </section>
-<section>
+<section class="bloc">
+  <h2>Nos rencontres</h2>
+  <div class="rencontres">
+    <a href="activites#fevrier"><div class="cadre"><img src="assets/img/affiche-25-fevrier.webp" alt="Affiche de Losambo pona RDC" width="750" height="937" loading="lazy"></div><p class="date"><b>Samedi 25</b> février 2023</p><h3>Losambo pona RDC</h3></a>
+    <a href="activites#janvier"><div class="cadre"><img src="assets/img/nation-7.webp" alt="Une femme de l’équipe prie les yeux fermés" width="768" height="960" loading="lazy"></div><p class="date"><b>Vendredi 27</b> janvier 2023</p><h3>Prière pour la nation</h3></a>
+    <a href="activites#ronde"><div class="cadre"><img src="assets/img/ronde-4.webp" alt="Une femme prie dans le bus, la main levée" width="768" height="960" loading="lazy"></div><p class="date"><b>Dimanche 18</b> décembre 2022</p><h3>Ronde de prière dans Kinshasa</h3></a>
+  </div>
+</section>
+<div class="bande" aria-hidden="true"><div><img src="assets/img/assemblee-2.webp" alt="" width="960" height="640"><img src="assets/img/ronde-5.webp" alt="" width="768" height="960"><img src="assets/img/equipe-2.webp" alt="" width="960" height="640"><img src="assets/img/nation-5.webp" alt="" width="768" height="960"><img src="assets/img/assemblee-3.webp" alt="" width="960" height="640"><img src="assets/img/nation-3.webp" alt="" width="768" height="960"><img src="assets/img/equipe-3.webp" alt="" width="960" height="640"><img src="assets/img/ronde-3.webp" alt="" width="768" height="960"></div></div>
+<section class="bloc" style="padding-top:0">
   <h2>Trois livres pour mieux intercéder</h2>
   <div class="livres">
-    <div><img src="assets/img/livre-40-themes.webp" alt="Deux exemplaires du livre 40 thèmes de prière pour une nation" width="960" height="640" loading="lazy"><h3>40 thèmes de prière pour une nation</h3><p>Pasteur Levi Kongolo, Kenawe Édition. Plus de 800 requêtes de prière servant de guide à l’intercession des nations.</p></div>
-    <div><img src="assets/img/livre-ministere.webp" alt="Deux exemplaires du livre Le ministère de la prière dans le développement d’une nation" width="960" height="640" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3><p>Levi Kongolo Kazadi.</p></div>
-    <div><img src="assets/img/livre-recueil.webp" alt="Le Recueil de prières pour la nation" width="960" height="640" loading="lazy"><h3>Recueil de prières pour la nation</h3><p>Élaboré par la structure de prière Losambo, mars 2021.</p></div>
+    <div><img src="assets/img/couverture-40-themes.webp" alt="Couverture du livre 40 thèmes de prière pour une nation" width="440" height="630" loading="lazy"><h3>40 thèmes de prière pour une nation</h3></div>
+    <div><img src="assets/img/couverture-ministere.webp" alt="Couverture du livre Le ministère de la prière dans le développement d’une nation" width="440" height="630" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3></div>
+    <div><img src="assets/img/couverture-recueil.webp" alt="Couverture du Recueil de prières pour la nation" width="440" height="630" loading="lazy"><h3>Recueil de prières pour la nation</h3></div>
   </div>
-  <p style="margin-top:1.5rem">Pour vous en procurer, contactez-nous au <a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a>.</p>
+  <a class="lien" href="contact">Demander un livre</a>
 </section>
-<section class="cote">
-  <div><h2>Où nous trouver</h2></div>
-  <div>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, quartier Joli Parc. Référence&nbsp;: arrêt Saint-Luc, Macampagne, Ngaliema, Kinshasa.</p>
-    <p>Dans la grande salle, au rez-de-chaussée.</p>
-    <p><a class="tel" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-  </div>
+<section class="bloc nuit adresse">
+  <div><h2>Venez prier avec nous</h2><p style="margin-top:1.25rem">9 avenue Colonel Mpia, quartier Joli Parc<br>Arrêt Saint-Luc, Ngaliema, Kinshasa</p></div>
+  <div><a class="tel" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
 </section>
 </main>
 <footer class="pied">
-  <div class="page">
-    <p>Losambo, structure de prière en faveur de la nation. Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a>.</p>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, Q/ Joli Parc, Ngaliema, Kinshasa<br><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p><a href="https://wa.me/243823067344">WhatsApp</a><br><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></p>
+  <div>
+    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
+    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
   </div>
 </footer>
+<script src="assets/js/animations.js"></script>
 </body>
 </html>

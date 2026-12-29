@@ -17,38 +17,39 @@
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
-<header class="page haut">
+<header class="haut">
   <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
-  <nav class="menu" aria-label="Pages du site">
-    <a href="./">Accueil</a>
-    <a href="mission">Qui sommes-nous</a>
-    <a href="activites">Rencontres</a>
-    <a href="prier">Prier</a>
-    <a href="contact" aria-current="page">Contact</a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="./">Accueil</a>
+    <a style="--i:1" href="mission">Qui sommes-nous</a>
+    <a style="--i:2" href="activites">Rencontres</a>
+    <a style="--i:3" href="prier">Prier</a>
+    <a style="--i:4" class="etiquette" href="contact" aria-current="page">Contact</a>
+    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
   </nav>
 </header>
-<main id="contenu" class="page">
-<section class="cote">
-  <div><h1>Contact</h1><p>Pour prier avec nous, demander un livre ou connaître la prochaine rencontre.</p></div>
-  <div>
-    <h2>Téléphone</h2>
-    <p style="margin-top:0"><a class="tel" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p style="margin:0"><a class="lien" href="https://wa.me/243823067344">Écrire sur WhatsApp</a></p>
-    <h2 style="margin-top:2.25rem">Adresse</h2>
-    <p>Lolo la Crevette<br>9 avenue Colonel Mpia, quartier Joli Parc<br>Référence&nbsp;: arrêt Saint-Luc, Macampagne<br>Ngaliema, Kinshasa</p>
-    <p>Dans la grande salle, au rez-de-chaussée.</p>
-    <h2 style="margin-top:2.25rem">Facebook</h2>
-    <p style="margin:0"><a class="lien" href="https://www.facebook.com/profile.php?id=100087900603824">Page Losambo</a><br><a class="lien" href="https://www.facebook.com/profile.php?id=100087680560896">Profil Losambo Rdc</a></p>
+<main id="contenu">
+<section class="tete">
+  <h1>Contact</h1>
+  <p style="margin-top:2.5rem;font-size:inherit"><a class="tel" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
+  <p style="margin-top:.5rem"><a class="lien" href="https://wa.me/243823067344">Écrire sur WhatsApp</a></p>
+</section>
+<section class="tete" style="padding-top:0;padding-bottom:6rem">
+  <div class="adresse" style="align-items:start">
+    <div><h2 class="petit">Adresse</h2><p>Lolo la Crevette, grande salle du rez-de-chaussée<br>9 avenue Colonel Mpia, quartier Joli Parc<br>Arrêt Saint-Luc, Ngaliema, Kinshasa</p></div>
+    <div><h2 class="petit">Facebook</h2><p><a class="lien" href="https://www.facebook.com/profile.php?id=100087900603824">Page Losambo</a><br><a class="lien" href="https://www.facebook.com/profile.php?id=100087680560896">Profil Losambo Rdc</a></p></div>
   </div>
 </section>
-<section><img src="assets/img/equipe-3.webp" alt="Trois femmes de l’équipe de Losambo tiennent des drapeaux de la RDC" width="960" height="640" loading="lazy"></section>
+<img class="pleine" src="assets/img/equipe-3.webp" alt="Trois femmes de l’équipe de Losambo tiennent des drapeaux de la RDC" width="960" height="640" loading="lazy">
 </main>
 <footer class="pied">
-  <div class="page">
-    <p>Losambo, structure de prière en faveur de la nation. Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a>.</p>
-    <p>Lolo la Crevette, 9 avenue Colonel Mpia, Q/ Joli Parc, Ngaliema, Kinshasa<br><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></p>
-    <p><a href="https://wa.me/243823067344">WhatsApp</a><br><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></p>
+  <div>
+    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
+    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
   </div>
 </footer>
+<script src="assets/js/animations.js"></script>
 </body>
 </html>
