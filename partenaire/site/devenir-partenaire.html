@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b0f1e">
+<title>Devenir partenaire, JLN Partenaire</title>
+<meta name="description" content="Dites à JLN Mission comment vous souhaitez participer : prière, finances, matériel, temps ou expérience.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JLN Partenaire">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Devenir partenaire, JLN Partenaire">
+<meta property="og:description" content="Dites à JLN Mission comment vous souhaitez participer : prière, finances, matériel, temps ou expérience.">
+<link rel="icon" href="assets/img/icone.svg">
+<link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="./" aria-label="JLN Partenaire, accueil"><svg viewBox="66 62 379.5 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg><span>Partenaire</span></a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a class="seul" href="./">Accueil</a>
+    <a href="mission">La mission</a>
+    <a href="donner">Donner</a>
+    <a class="bouton" href="devenir-partenaire" aria-current="page">Devenir partenaire</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="debut sombre"><h1>Devenir partenaire</h1><p>Faites-nous connaître la manière dont vous souhaitez participer à la mission.</p></section>
+<div class="demande">
+  <form novalidate>
+    <fieldset>
+      <legend>Que souhaitez-vous apporter&nbsp;?</legend>
+      <div class="facons">
+        <label><img src="assets/img/priere.webp" alt="" width="1600" height="1039" style="object-position:38% 50%"><b>Ma prière</b><input type="checkbox" name="facon" id="facon-priere" value="Partenaires de prière" aria-describedby="facon-erreur"></label>
+        <label><img src="assets/img/finances.webp" alt="" width="1100" height="862" style="object-position:50% 50%"><b>Un don financier</b><input type="checkbox" name="facon" id="facon-finances" value="Partenaires financiers" aria-describedby="facon-erreur"></label>
+        <label><img src="assets/img/materiel.webp" alt="" width="1170" height="733" style="object-position:52% 50%"><b>Un bien ou un équipement</b><input type="checkbox" name="facon" id="facon-materiel" value="Partenaires matériels" aria-describedby="facon-erreur"></label>
+        <label><img src="assets/img/temps.webp" alt="" width="1280" height="598" style="object-position:56% 30%"><b>Mon temps et mes compétences</b><input type="checkbox" name="facon" id="facon-temps" value="Partenaires humains" aria-describedby="facon-erreur"></label>
+        <label><img src="assets/img/experience.webp" alt="" width="960" height="640" style="object-position:42% 30%"><b>Mes conseils et mon expérience</b><input type="checkbox" name="facon" id="facon-experience" value="Partenaires d’expérience" aria-describedby="facon-erreur"></label>
+      </div>
+      <p class="erreur" id="facon-erreur" role="alert" hidden>Choisissez au moins une façon de participer.</p>
+    </fieldset>
+    <label class="champ" for="nom"><span>Votre nom</span><input id="nom" autocomplete="name" maxlength="80" required aria-describedby="nom-erreur"></label>
+    <p class="erreur" id="nom-erreur" role="alert" hidden>Écrivez votre nom.</p>
+    <label class="champ" for="ville"><span>Votre ville <small>(facultatif)</small></span><input id="ville" autocomplete="address-level2" maxlength="60"></label>
+    <label class="champ" for="mot"><span>Un mot de plus <small>(facultatif)</small></span><em id="mot-aide">Quelques mots suffisent.</em><textarea id="mot" maxlength="800" aria-describedby="mot-aide"></textarea></label>
+  </form>
+  <aside class="apercu" aria-label="Votre message">
+    <h2 style="font-size:1.6rem">Votre message</h2>
+    <div class="bulle">Bonjour, je souhaite devenir partenaire de JLN Mission.</div>
+    <a class="bouton" id="envoyer" href="https://wa.me/243999964995">Envoyer sur WhatsApp</a>
+    <button type="button" class="copier" id="copier">Copier le message</button>
+    <p class="note">WhatsApp s’ouvre avec ce message déjà écrit. Ce site ne garde rien.</p>
+  </aside>
+</div>
+</main>
+<footer class="pied">
+  <div class="colonnes">
+    <div>
+      <a class="marque" href="./" aria-label="JLN Partenaire, accueil"><svg viewBox="66 62 379.5 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg><span>Partenaire</span></a>
+      <p>Centre de partenariat de la Mission Jésus Lumière des Nations.</p>
+    </div>
+    <nav aria-label="Pied de page">
+      <a href="mission">La mission</a>
+      <a href="donner">Donner</a>
+      <a href="devenir-partenaire">Devenir partenaire</a>
+      <a href="https://www.jlnmission.org/">jlnmission.org</a>
+    </nav>
+    <div class="joindre">
+      <h2>Nous joindre</h2>
+      <a class="uni" href="tel:+243999964995">+243 999 964 995</a>
+      <a href="https://wa.me/243999964995">Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/formulaire.js"></script>
+</body>
+</html>

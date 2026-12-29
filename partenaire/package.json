@@ -1,0 +1,11 @@
+{
+  "name": "partenaire",
+  "private": true,
+  "scripts": {
+    "styles": "tailwindcss -i styles/site.css -o site/assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
