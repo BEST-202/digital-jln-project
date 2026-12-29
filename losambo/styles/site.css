@@ -63,7 +63,11 @@
   h2 + p, h3 + p { margin-top: 1rem; }
 
   /* En-tête : posé sur la photo, il devient blanc quand on descend */
-  .haut { @apply fixed inset-x-0 top-0 z-40 flex items-center justify-between text-white; padding: 1rem var(--marge); view-transition-name: haut; transition: background-color .35s, color .35s, padding .35s var(--ease-doux), box-shadow .35s; }
+  .haut { @apply fixed inset-x-0 top-0 z-40 flex flex-wrap items-center justify-between text-white; padding: 1rem var(--marge); view-transition-name: haut; transition: background-color .35s, color .35s, padding .35s var(--ease-doux), box-shadow .35s; }
+  /* Rappel du site mère, replié dès qu'on descend */
+  .mere { @apply flex items-center; flex: 0 0 100%; height: 2.25rem; margin: -.65rem 0 .35rem; font-size: .9375rem; text-decoration: none; overflow: hidden; transition: height .35s var(--ease-doux), margin .35s var(--ease-doux), opacity .25s, visibility .35s; }
+  .mere:hover { text-decoration: underline; }
+  .haut.bas .mere { height: 0; margin: 0; opacity: 0; visibility: hidden; }
   .marque { position: relative; display: block; flex: none; }
   .marque img { width: auto; height: 3.4rem; transition: opacity .35s, height .35s var(--ease-doux); }
   .marque img + img { position: absolute; inset: 0; opacity: 0; }
@@ -265,6 +269,15 @@
   .colonnes nav a:hover { text-decoration: underline; }
   @media (width >= 30rem) { .colonnes { grid-template-columns: 1fr 1fr; } .colonnes > :first-child { grid-column: 1 / -1; } }
   @media (width >= 62rem) { .colonnes { grid-template-columns: 2fr 1fr 1fr; } .colonnes > :first-child { grid-column: auto; } }
+  .famille { @apply grid; gap: 2rem 4rem; margin: 0 var(--marge); padding: 2.25rem 0 clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgb(255 255 255 / .2); }
+  .jln { @apply inline-flex items-center; gap: 1rem; text-decoration: none; max-width: 17rem; line-height: 1.35; }
+  .jln:hover { text-decoration: underline; }
+  .jln svg { width: 3.2rem; flex: none; }
+  .famille h2 { font-size: 1.35rem; letter-spacing: 0; margin-bottom: .5rem; flex: 0 0 100%; }
+  .famille nav { @apply flex flex-wrap; gap: 0 1.75rem; }
+  .famille nav a { @apply inline-flex items-center; min-height: 2.75rem; text-decoration: none; }
+  .famille nav a:hover { text-decoration: underline; }
+  @media (width >= 62rem) { .famille { grid-template-columns: 1fr 2fr; align-items: center; } }
   .drapeau { display: block; height: .5rem; background: linear-gradient(90deg, #0a84e0 0 40%, #ce1021 0 72%, var(--color-jaune) 0); }
 
   /* Dévoilements, posés par animations.js : sans lui, tout est visible */

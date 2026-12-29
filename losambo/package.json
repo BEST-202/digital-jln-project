@@ -2,6 +2,7 @@
   "name": "losambo",
   "private": true,
   "scripts": {
+    "centres": "node centres.mjs",
     "styles": "tailwindcss -i styles/site.css -o site/assets/css/site.css --minify"
   },
   "devDependencies": {

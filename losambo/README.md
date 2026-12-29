@@ -35,6 +35,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 - **Ajouter une rencontre** : copier une `<section>` dans `activites.html`, et la ligne correspondante dans `index.html`. Les photos se rangent seules ; mettre `class="h"` sur une photo en hauteur.
 - **Numéro** : il est écrit sur chaque page (`+243823067344` et la forme avec espaces).
+- **Adresses des centres et du site mère** : dans `centres.mjs`, à un seul endroit, puis `npm run centres` les écrit dans les six pages.
 - **Styles** : Tailwind CSS 4, dans `styles/site.css`, puis `npm install` et `npm run styles`.
 
 ## Sources
