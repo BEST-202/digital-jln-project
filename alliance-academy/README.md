@@ -41,7 +41,7 @@ La répartition des manuels entre les quatre formations suit leurs titres ; elle
 
 ## À compléter avec l'équipe
 
-- Adresse officielle de la plateforme : le site renvoie à `aa.jlnmission.org`, où se trouvent les cours.
+- Rôle du nouveau site : l'adresse d'Alliance Academy reste `aa.jlnmission.org` (confirmé le 29 décembre 2026). Reste à décider s'il remplace le site qui s'y trouve.
 - Sur cette plateforme, seuls « Enseignements bibliques » et « La prière d'intercession » ont des leçons. Les autres matières sont listées sans inscription ni prix.
 - Portrait du Pasteur Pepitho Longolamayi.
 - `contact@allianceacademy.org`, affiché sur `ecolealliance.academy`, n'est pas repris : son domaine n'est pas celui de l'école.
