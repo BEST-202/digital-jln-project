@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Losambo</title>
+<meta name="description" content="Rejoignez les intercesseurs de Losambo, demandez un livre ou les prochaines dates, par WhatsApp ou par téléphone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losambo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Contact · Losambo">
+<meta property="og:description" content="Rejoignez les intercesseurs de Losambo, demandez un livre ou les prochaines dates, par WhatsApp ou par téléphone.">
+<meta name="theme-color" content="#0e134b">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/polices/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a href="./"><img src="assets/img/losambo.webp" alt="Losambo" width="783" height="251"></a>
+  <nav aria-label="Pages du site">
+    <a href="./">Accueil</a>
+    <a href="mission">Mission</a>
+    <a href="activites">Activités</a>
+    <a href="prier">Prier</a>
+    <a class="bouton petit" href="contact" aria-current="page">Contact</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="tete nuit">
+  <h1>Prenez votre place parmi les intercesseurs</h1>
+  <p class="chapeau">Écrivez-nous quelques mots. Vous relirez votre message avant de l’envoyer sur WhatsApp.</p>
+</section>
+<svg class="bande" style="--haut:var(--color-nuit);--bas:#fff" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 0H100V8L0 62z"/><path fill="#ffd91f" d="M100 0V38L0 100V56z"/><path fill="#d9202e" d="M100 7V31L0 91V63z"/></svg>
+<section class="contact">
+  <div>
+    <form>
+      <fieldset>
+        <legend>Votre demande</legend>
+        <div class="choix">
+          <label><input type="radio" id="sujet-rejoindre" name="Demande" value="Je veux rejoindre les intercesseurs" checked>Rejoindre les intercesseurs</label>
+          <label><input type="radio" id="sujet-dates" name="Demande" value="Je voudrais connaître les prochaines dates">Connaître les prochaines dates</label>
+          <label><input type="radio" id="sujet-livre" name="Demande" value="Je voudrais un livre">Demander un livre</label>
+          <label><input type="radio" id="sujet-priere" name="Demande" value="Je propose un sujet de prière">Proposer un sujet de prière</label>
+        </div>
+      </fieldset>
+      <label>Votre message
+        <textarea id="message" name="Message" required aria-describedby="message-erreur"></textarea><span class="erreur" id="message-erreur" hidden>Écrivez quelques mots pour que nous puissions vous répondre.</span></label>
+      <label>Votre nom <span class="aide">(facultatif)</span>
+        <input type="text" id="nom" name="Nom" autocomplete="name"></label>
+      <label>Votre ville ou province <span class="aide">(facultatif)</span>
+        <input type="text" id="ville" name="Ville ou province" autocomplete="address-level2"></label>
+      <div><button class="bouton nuit" type="submit">Relire mon message</button></div>
+    </form>
+    <div class="pret" tabindex="-1" hidden>
+      <h2>Votre message est prêt</h2>
+      <p>Il n’est pas encore envoyé. Ouvrez WhatsApp, puis appuyez sur Envoyer.</p>
+      <pre></pre>
+      <div class="actions"><a class="bouton nuit ic-whatsapp" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="bouton contour ic-copie" type="button" data-copier>Copier le message</button><button class="bouton contour ic-retour" type="button" data-retour>Modifier</button></div>
+    </div>
+  </div>
+  <aside class="infos">
+    <div><h3>Par téléphone</h3><a class="numero" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
+    <div><h3>Où nous trouver</h3><p>Lolo la Crevette, 9 avenue Colonel Mpia, quartier Joli Parc, Ma Campagne, Ngaliema, Kinshasa.</p><p>Arrêt Saint-Luc.</p></div>
+    <div><h3>Sur Facebook</h3><p><a href="https://www.facebook.com/profile.php?id=100087900603824">Page Losambo</a><br><a href="https://www.facebook.com/profile.php?id=100087680560896">Profil Losambo Rdc</a></p></div>
+    <div><h3>Votre vie privée</h3><p>Ce site n’enregistre rien. Votre message part de votre WhatsApp, et Losambo verra votre numéro.</p></div>
+  </aside>
+</section>
+</main>
+<svg class="bande" style="--haut:#fff;--bas:var(--color-nuit)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 0H100V8L0 62z"/><path fill="#ffd91f" d="M100 0V38L0 100V56z"/><path fill="#d9202e" d="M100 7V31L0 91V63z"/></svg>
+<footer class="pied">
+  <div>
+    <a href="./"><img src="assets/img/losambo.webp" alt="Losambo" width="783" height="251"></a>
+    <p>Structure de prière en faveur de la nation. Une œuvre de la Mission Jésus Lumière des Nations.</p>
+    <a class="numero" href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a>
+  </div>
+  <ul><li><a href="./">Accueil</a></li><li><a href="mission">Mission</a></li><li><a href="activites">Activités</a></li><li><a href="prier">Prier</a></li><li><a href="contact">Contact</a></li></ul>
+  <ul>
+    <li><a href="https://wa.me/243823067344">WhatsApp</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></li>
+    <li><a href="https://www.jlnmission.org/">JLN Mission</a></li>
+  </ul>
+</footer>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>
