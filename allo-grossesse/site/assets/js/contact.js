@@ -1,6 +1,6 @@
 {
   // ---- Destination des messages : c'est ici qu'on la change. ----
-  const WHATSAPP = '243999964995'; // numéro international, sans + ni espaces
+  const WHATSAPP = '243810500503'; // numéro international, sans + ni espaces
   // Changer aussi le numéro affiché dans contact.html et dans le pied de chaque page.
   // ----------------------------------------------------------------
   const form = document.querySelector('form');

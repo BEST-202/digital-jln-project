@@ -23,7 +23,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 ## Sources du contenu
 
-- Document « La vision de la communauté JLN » et page Allô Grossesse de missionjln.org
+- Document « La vision de la communauté JLN » et page Allô Grossesse de missionjln.org (dont les couvertures des livres)
 - Chaînes YouTube Pasteur Levi Kongolo, B-One TV Congo et Maajabu TV (titres, dates, miniatures)
 - Notice de l'auteur sur Amazon
 - Signes d'alerte : Institut national de santé publique du Québec et CDC
@@ -33,7 +33,6 @@ La page Facebook officielle demande une connexion : son contenu n'a pas été re
 ## À compléter avec la mission
 
 - Adresse du site (domaine ou sous-domaine), puis `canonical`, `og:url`, image de partage et plan du site
-- Numéro propre à Allô Grossesse : les émissions affichent le +243 810 500 503, à confirmer
-- Textes et photos de la page Facebook, couvertures des livres
+- Textes et photos de la page Facebook
 - Jour, heure et chaîne de l'émission, si elle continue
 - Accord des couples qui témoignent
