@@ -90,10 +90,15 @@ section{padding:var(--bande) var(--marge)}
 .passer:focus{transform:none}
 
 /* En-tête : posé sur l'ouverture, il devient blanc dès qu'on descend. */
-.haut{position:fixed;z-index:8;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:1rem var(--marge);color:var(--color-blanc);transition:background-color .3s,color .3s,padding .3s,box-shadow .3s}
+.haut{position:fixed;z-index:8;inset:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.35rem 2rem;padding:.35rem var(--marge) 1rem;color:var(--color-blanc);transition:background-color .3s,color .3s,padding .3s,box-shadow .3s}
 .haut.pose{background:var(--color-blanc);color:var(--color-foret);padding-block:.55rem;box-shadow:0 1px #002d101f}
 .marque{display:flex;align-items:center;gap:.8rem;font:400 1.5rem/1.1 var(--font-titre);text-decoration:none}
 .haut .marque{position:relative;z-index:2}
+/* Le site mère, au-dessus du nom ; la ligne s'efface quand on descend. */
+.mere{display:flex;align-items:center;gap:.5rem;min-height:2rem;font-size:1rem;line-height:1.2;text-decoration:none;position:relative;z-index:2;margin-right:calc(100% - 15rem)}
+.mere:hover{text-decoration:underline}
+.jln{flex:none;width:1.35rem;height:auto;fill:currentColor}
+.haut.pose .mere{display:none}
 .marque img{width:52px;height:52px;flex:none}
 .haut nav{display:flex;align-items:center;gap:.25rem}
 .haut nav a:not(.bouton){display:flex;align-items:center;min-height:44px;padding:.4rem 1rem;font-weight:500;font-size:1.0625rem;text-decoration:none;text-underline-offset:.5em;text-decoration-thickness:2px}
@@ -254,7 +259,6 @@ input:focus,textarea:focus{outline:3px solid var(--color-vif);outline-offset:0;b
 .pied .numero{margin:0;text-decoration:none}
 .mention{margin-top:clamp(2.5rem,5vw,4rem);max-width:none;color:#d5e6d3}
 .bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid #ffffff2e}
-.bas .marque small{display:block;margin-top:.35rem;font:400 1rem/1.35 var(--font-sans);color:#d5e6d3}
 .bas ul{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 .bas li a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 .bas a:hover{text-decoration:underline}
@@ -262,6 +266,14 @@ input:focus,textarea:focus{outline:3px solid var(--color-vif);outline-offset:0;b
 .reseaux a{width:44px;justify-content:center;border-radius:50%;background:#ffffff1a;transition:background-color .2s}
 .reseaux a:hover{background:#ffffff33}
 .reseaux svg{width:1.25rem;height:1.25rem;fill:currentColor}
+
+.famille{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 4rem;margin-top:1.5rem;padding-top:1.75rem;border-top:1px solid #ffffff2e}
+.famille .jln{width:52px}
+.famille .marque small{display:block;margin-top:.35rem;font:400 1rem/1.35 var(--font-sans);color:#d5e6d3}
+.centres h2{font:400 1.25rem/1.2 var(--font-titre);letter-spacing:0}
+.centres ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.centres a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.famille a:hover{text-decoration:underline}
 
 /* Apparition au défilement, ajoutée par site.js */
 .r{transition:opacity .8s var(--doux),translate .8s var(--doux);transition-delay:calc(var(--n,0)*90ms)}

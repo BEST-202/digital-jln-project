@@ -19,6 +19,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 ## Modifier
 
 - **Numéro WhatsApp** : en haut de `assets/js/contact.js`, dans `contact.html` et dans le pied de chaque page.
+- **Adresses des autres centres** : dans `assets/js/centres.js`, seulement là. Ces sites doivent être en ligne avant celui-ci, sinon supprimer leur ligne.
 - **Vidéo** : copier une ligne `<li>` dans `emissions.html`, changer l'identifiant YouTube, et déposer la miniature dans `assets/img/videos/`.
 
 ## Sources du contenu
