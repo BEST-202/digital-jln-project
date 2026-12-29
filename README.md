@@ -51,7 +51,7 @@ npm install     # la première fois seulement
 npm run build
 ```
 
-La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`.
+La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`. Le champ `groupe` range la page sous « La mission » ou « Cultes et messages ».
 
 Aperçu local : `npx serve site`. Un serveur simple comme `python3 -m http.server` ne connaît pas les adresses sans « .html ».
 

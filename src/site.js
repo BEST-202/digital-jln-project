@@ -2,14 +2,15 @@
 export const ADRESSE = 'https://www.jlnmission.org';
 
 // `maintenance` : page qui reste ouverte quand le mode maintenance est activé (voir public/.htaccess).
+// `groupe` : les pages d'un même groupe se rangent sous un seul nom du menu ; elles doivent se suivre ici.
 export const MENU = [
-  { fichier: 'index.html', nom: 'Accueil', icone: 'house', maintenance: true },
-  { fichier: 'qui-sommes-nous.html', nom: 'Qui sommes-nous', icone: 'people-group', maintenance: true },
-  { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church' },
-  { fichier: 'oeuvres.html', nom: 'Nos œuvres', icone: 'handshake-angle' },
-  { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play' },
-  { fichier: 'evenements.html', nom: 'Événements', icone: 'images' },
-  { fichier: 'agenda.html', nom: 'Agenda', icone: 'calendar-days' },
+  { fichier: 'index.html', nom: 'Accueil', icone: 'house', maintenance: true, accueil: true },
+  { fichier: 'qui-sommes-nous.html', nom: 'Qui sommes-nous', icone: 'people-group', maintenance: true, groupe: 'La mission' },
+  { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church', groupe: 'La mission' },
+  { fichier: 'oeuvres.html', nom: 'Nos œuvres', icone: 'handshake-angle', groupe: 'La mission' },
+  { fichier: 'agenda.html', nom: 'Agenda', icone: 'calendar-days', groupe: 'Cultes et messages' },
+  { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play', groupe: 'Cultes et messages' },
+  { fichier: 'evenements.html', nom: 'Événements', icone: 'images', groupe: 'Cultes et messages' },
   { fichier: 'soutenir.html', nom: 'Soutenir', icone: 'hand-holding-heart' },
   { fichier: 'contact.html', nom: 'Contact', icone: 'envelope', maintenance: true, bouton: true },
 ];

@@ -40,8 +40,9 @@
   .vitrine .haut:not(.pose,.ouvert) .appel{background:#fff;color:#16303b}
   .vitrine .haut:is(.pose,.ouvert){padding-block:.6rem;background:#fff;box-shadow:0 1px 0 #d9e3e7}
   .marque b{font:400 1.5rem/1.1 var(--grave);letter-spacing:0}
-  .vitrine .marque svg,.vitrine .marque b,.vitrine .marque small,.vitrine .pages a{transition:color .35s,fill .35s,background-color .25s}
+  .vitrine .marque svg,.vitrine .marque b,.vitrine .marque small,.vitrine .pages :is(a,button){transition:color .35s,fill .35s,background-color .25s}
   .pages .appel{border-radius:99px}
+  .pages>:is(a,button),.groupe>button{border-radius:99px}
 
   .place{padding:clamp(4rem,10vw,9rem) var(--spacing-marge);background:var(--color-brume);text-align:center}
   .place h2{max-width:16ch;margin-inline:auto;font-size:clamp(2.5rem,6.4vw,6rem);line-height:1.03}

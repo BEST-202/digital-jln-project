@@ -79,11 +79,28 @@ for (const page of pages) {
   const courant = m => (m.fichier === ici ? ' aria-current="page"' : '');
   const [verset, reference] = VERSETS[page.verset];
 
+  const lien = m => `<a${m.bouton ? ' class="appel"' : m.accueil ? ' class="accueil"' : ''} href="${m.fichier}"${courant(m)}><svg aria-hidden="true"><use href="#i-${m.icone}"/></svg>${m.nom}</a>`;
+  // Un groupe d'une seule page (mode maintenance) reste un lien simple.
+  const groupes = [];
+  for (const m of menu) {
+    const dernier = groupes.at(-1);
+    if (m.groupe && dernier?.[0].groupe === m.groupe) dernier.push(m);
+    else groupes.push([m]);
+  }
   const entete = remplir(gabarit('entete.html'), {
-    menu: menu.map(m => `    <a${m.bouton ? ' class="appel"' : ''} href="${m.fichier}"${courant(m)}><svg aria-hidden="true"><use href="#i-${m.icone}"/></svg>${m.nom}</a>`).join('\n'),
+    menu: groupes.map((g, i) => (g.length === 1 ? `    ${lien(g[0])}` : `    <div class="groupe${g.some(courant) ? ' ici' : ''}">
+      <button type="button" aria-expanded="false" aria-controls="groupe-${i}">${g[0].groupe}<i aria-hidden="true"></i></button>
+      <div class="volets" id="groupe-${i}">
+${g.map(m => `        ${lien(m)}`).join('\n')}
+      </div>
+    </div>`)).join('\n'),
   });
-  const liens = [...menu.map(m => `<a href="${m.fichier}">${m.nom}</a>`), '<a href="https://aa.jlnmission.org">Alliance Academy</a>'];
-  const colonnes = liens.length > 5 ? [liens.slice(0, 5), liens.slice(5)] : [liens];
+  // Pied de page : une colonne par groupe. L'accueil et le contact y ont déjà leurs liens.
+  const plan = m => `<a href="${m.fichier}">${m.nom}</a>`;
+  const ECOLE = '<a href="https://aa.jlnmission.org">Alliance Academy</a>';
+  const mission = menu.filter(m => m.groupe === 'La mission').map(plan);
+  const reste = menu.filter(m => !m.accueil && !m.bouton && m.groupe !== 'La mission').map(plan);
+  const colonnes = [[...mission, ECOLE], reste].filter(c => c.length);
   const pied = remplir(gabarit('pied.html'), {
     verset: `<blockquote>«&nbsp;${verset}&nbsp;»<cite>${reference}</cite></blockquote>`,
     plan: colonnes.map(c => `      <ul>\n${c.map(l => `        <li>${l}</li>\n`).join('')}      </ul>`).join('\n'),

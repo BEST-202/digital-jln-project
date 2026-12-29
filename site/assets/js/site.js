@@ -5,20 +5,47 @@
   const ouvrir = oui => {
     haut.classList.toggle('ouvert', oui);
     bascule.setAttribute('aria-expanded', oui);
+    // Sur téléphone, le groupe de la page ouverte est déjà déplié.
+    groupes.forEach(g => deplier(g, oui && g.classList.contains('ici')));
   };
+  const groupes = [...haut.querySelectorAll('.groupe')];
+  const large = matchMedia('(min-width:1024px)');
+  const deplier = (groupe, oui) => {
+    groupe.classList.toggle('deplie', oui);
+    groupe.firstElementChild.setAttribute('aria-expanded', oui);
+  };
+  for (const g of groupes) {
+    // À la souris, le groupe s'ouvre au survol ; au doigt et au clavier, à l'appui.
+    let survol = 0;
+    const souris = e => e.pointerType === 'mouse' && large.matches;
+    g.addEventListener('pointerenter', e => { if (souris(e)) { survol = Date.now(); groupes.forEach(a => deplier(a, a === g)); } });
+    g.addEventListener('pointerleave', e => { if (souris(e)) deplier(g, false); });
+    g.firstElementChild.addEventListener('click', () => {
+      if (Date.now() - survol < 600) return; // le survol vient juste de l'ouvrir
+      const oui = !g.classList.contains('deplie');
+      groupes.forEach(a => deplier(a, a === g && oui));
+    });
+    g.addEventListener('focusout', e => { if (large.matches && e.relatedTarget && !g.contains(e.relatedTarget)) deplier(g, false); });
+  }
   // L'en-tête est posé sur la photo, puis devient blanc dès qu'on descend.
   if (document.body.classList.contains('vitrine')) {
     const poser = () => haut.classList.toggle('pose', scrollY > 40);
     addEventListener('scroll', poser, { passive: true });
     poser();
   }
-  haut.querySelectorAll('.pages a').forEach((a, i) => a.style.setProperty('--n', i));
+  haut.querySelectorAll('.pages>*').forEach((a, i) => a.style.setProperty('--n', i));
   haut.classList.add('pret');
   bascule.addEventListener('click', () => ouvrir(!haut.classList.contains('ouvert')));
   haut.querySelector('.pages').addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
   document.addEventListener('pointerdown', e => { if (!haut.contains(e.target)) ouvrir(false); });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !haut.classList.contains('ouvert')) return;
+    if (e.key !== 'Escape') return;
+    const deplie = large.matches && groupes.find(g => g.classList.contains('deplie'));
+    if (deplie) {
+      if (deplie.contains(document.activeElement)) deplie.firstElementChild.focus();
+      return deplier(deplie, false);
+    }
+    if (!haut.classList.contains('ouvert')) return;
     ouvrir(false);
     bascule.focus();
   });
