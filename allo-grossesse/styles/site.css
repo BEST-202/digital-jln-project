@@ -281,6 +281,8 @@ input:focus,textarea:focus{outline:3px solid var(--color-vif);outline-offset:0;b
   .js .haut nav a:not(.bouton){padding:.4rem 0;font:400 clamp(2rem,9vw,2.75rem)/1.2 var(--font-titre)}
   .js .haut nav .bouton{margin:1.5rem 0 0;min-height:3.25rem;padding-inline:1.75rem}
   html:not(.js) .haut{position:absolute;flex-wrap:wrap}
+  html:not(.js) .haut nav{flex-wrap:wrap;margin-left:-1rem}
+  html:not(.js) .haut nav a{flex:none}
   .ecrans,.porteur,.calcul,.contact{grid-template-columns:minmax(0,1fr)}
   .porteur img{height:auto;aspect-ratio:1}
   .porteur>div{padding:2.25rem var(--marge) var(--bande)}
