@@ -10,7 +10,8 @@
   --color-rouge: #c92a1b;
   --color-rose: #ffd4ca;
   --color-voile: #fbf1f0;
-  --color-petrole: #0d5f5a;
+  --color-petrole: #1d4556;   /* le logo */
+  --color-ocre: #e6b873;
   --color-encre: #26090f;
   --color-gris: #6d5257;
   --color-filet: #e6d3d3;
@@ -54,12 +55,16 @@
   .haut { @apply fixed inset-x-0 top-0 z-40 flex items-center justify-between text-white; padding: 1.4rem var(--marge); view-transition-name: haut; transition: background-color .35s, color .35s, padding .35s var(--ease-doux), box-shadow .35s; }
   .haut.bas { @apply bg-white text-encre; padding-block: .7rem; box-shadow: 0 1px 0 var(--color-filet); }
   .haut:not(.bas) :focus-visible, .sombre :focus-visible { outline-color: #fff; }
-  .marque { @apply flex flex-col justify-center; min-height: 2.75rem; font-family: var(--font-titre); font-size: 1.6rem; line-height: 1; text-decoration: none; white-space: nowrap; }
-  .marque small { font-family: var(--font-sans); font-size: .82rem; margin-top: .3rem; opacity: .85; }
+  .marque { position: relative; display: block; flex: none; }
+  .marque img { width: auto; height: 3.6rem; transition: opacity .35s, height .35s var(--ease-doux); }
+  .marque img + img { position: absolute; inset: 0; opacity: 0; }
+  .haut.bas .marque img { height: 2.9rem; opacity: 0; }
+  .haut.bas .marque img + img { opacity: 1; }
+  @media (width >= 60rem) { .haut:not(.bas) .marque img { height: 4.4rem; } }
   .haut nav a { text-decoration: none; }
   .ouvrir { @apply grid place-content-center; width: 3rem; height: 3rem; margin-right: -.6rem; gap: .55rem; }
   .ouvrir i { display: block; width: 1.9rem; height: 2px; background: currentColor; }
-  .fermer { @apply absolute; right: var(--marge); top: 1.4rem; min-height: 3rem; font-weight: 500; }
+  .fermer { @apply absolute; right: var(--marge); top: 1.6rem; min-height: 3rem; font-weight: 500; }
   @media (width >= 52rem) {
     .ouvrir, .fermer { display: none; }
     .haut nav { @apply static m-0 flex h-auto w-auto items-center overflow-visible border-0 bg-transparent p-0; gap: 2.25rem; color: inherit; }
@@ -98,6 +103,15 @@
   .mot { transition: opacity .5s; }
   .eteint .mot { opacity: .3; }
   .eteint .mot.vu { opacity: 1; }
+
+  /* Auprès de qui */
+  .aupres { @apply grid items-center bg-petrole text-white; gap: 3rem clamp(3rem, 8vw, 8rem); padding: clamp(4.5rem, 9vw, 8rem) var(--marge); }
+  .aupres > img { width: min(58vw, 30rem); height: auto; }
+  .aupres h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem); color: var(--color-ocre); }
+  .aupres ul { list-style: none; padding: 0; margin-top: 1rem; }
+  .aupres li { font-family: var(--font-titre); font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem); line-height: 1.1; letter-spacing: -.015em; padding: .22em 0; }
+  .aupres small { display: block; margin-top: .5rem; font-family: var(--font-sans); font-size: 1.1rem; line-height: 1.5; letter-spacing: 0; }
+  @media (width >= 60rem) { .aupres { grid-template-columns: 5fr 7fr; } .aupres > img { width: 100%; } }
 
   /* Trois actions : la maison reste, la photo change */
   .actions { @apply bg-voile; padding: clamp(4rem, 8vw, 7rem) var(--marge); }
@@ -150,7 +164,7 @@
   .portes a { @apply flex flex-col items-center justify-end text-center text-white; min-height: min(38rem, 88svh); padding: 11rem 1.5rem 3.5rem; background: var(--color-bordeaux); clip-path: polygon(50% 0, 100% 8rem, 100% 100%, 0 100%, 0 8rem); text-decoration: none; transition: background-color .4s; }
   .portes a + a { background: var(--color-petrole); }
   .portes a:hover { background: #7d1629; }
-  .portes a + a:hover { background: #0a4e4a; }
+  .portes a + a:hover { background: #16374a; }
   .portes h2 { font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.8rem); }
   .portes p { margin: 1rem 0 1.75rem; font-size: 1.15rem; max-width: 20em; }
   .portes .fl { width: 2.6rem; height: 2.6rem; stroke-width: 1.1; }
@@ -210,7 +224,7 @@
 
   .pied { @apply bg-nuit text-white; padding: clamp(3rem, 6vw, 4.5rem) var(--marge) 2rem; }
   .colonnes { @apply flex flex-wrap justify-between; gap: 2.5rem 4rem; }
-  .pied .marque { font-size: 2.1rem; }
+  .pied .marque img { height: 5rem; }
   .pied nav { @apply flex flex-wrap; gap: 0 2rem; }
   .pied nav a { @apply inline-flex items-center; min-height: 2.75rem; }
   .pied nav a:not(:hover) { text-decoration: none; }

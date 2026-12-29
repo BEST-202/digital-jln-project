@@ -71,7 +71,7 @@
       e.target.classList.remove('cache');
       o.unobserve(e.target);
     }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rang, .facons li, .argent > *').forEach(x => {
+    document.querySelectorAll('.aupres > img, .aupres li, .rang, .facons li, .argent > *').forEach(x => {
       if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('cache'); o.observe(x); }
     });
   }
