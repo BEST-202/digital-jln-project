@@ -8,6 +8,7 @@
 //   {{livres nation}}        les livres de ce rayon, dans livres.txt
 //   {{publications}}         le choix des pages Facebook et Instagram
 //   {{villes}}               les églises à choisir sur le globe (gabarit/villes.html)
+//   {{equipe}}               les pasteurs, par ville (gabarit/equipe.html)
 //   {{place}}                la dernière invitation, avant le pied de page (gabarit/place.html)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -101,6 +102,7 @@ export function galeries(src) {
   const morceau = nom => readFileSync(join(src, 'gabarit', `${nom}.html`), 'utf8').trim();
   const faire = {
     villes: () => morceau('villes'),
+    equipe: () => morceau('equipe'),
     place: () => morceau('place'),
     filtres: () => Object.entries(FILTRES).filter(([f]) => videos.some(v => v.filtres.includes(f)))
       .map(([f, nom]) => `<button type="button" id="${f}" data-filtre="${f}" aria-pressed="false">${nom}</button>`).join(''),

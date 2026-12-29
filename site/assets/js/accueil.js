@@ -1,5 +1,5 @@
 {
-  // Sept centres : la bande survolée, touchée ou atteinte au clavier s'ouvre.
+  // Huit centres : la bande survolée, touchée ou atteinte au clavier s'ouvre.
   const bandes = [...document.querySelectorAll('.centres li')];
   const large = matchMedia('(min-width:1001px)');
   const ouvrir = li => bandes.forEach(b => b.classList.toggle('ouverte', b === li));
