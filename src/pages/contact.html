@@ -1,0 +1,140 @@
+<!--
+titre: Contact · JLN Mission
+description: Prenez rendez-vous avec un pasteur, demandez une prière ou posez une question à la Mission Jésus Lumière des Nations.
+style: contact
+scripts: contact
+verset: jean
+corps: data-onglet="rendez-vous"
+-->
+<main class="corps" id="contenu">
+<div class="choix">
+  <div class="titre">
+    <h1><span class="mot" style="--n:0"><span>Contact</span></span></h1>
+    <p class="entre" style="--n:0">Un rendez-vous, une prière, une question&nbsp;: nous vous lisons.</p>
+  </div>
+  <nav class="onglets" aria-label="Formulaires">
+    <ul>
+      <li data-onglet="rendez-vous"><a href="#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></span></a></li>
+      <li data-onglet="priere"><a href="#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><span><span class="long">Demander une prière</span><span class="court">Prière</span></span></a></li>
+      <li data-onglet="question"><a href="#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><span><span class="long">Poser une question</span><span class="court">Question</span></span></a></li>
+    </ul>
+  </nav>
+</div>
+<div class="formulaires">
+  <section id="rendez-vous" class="clinique" data-onglet="rendez-vous">
+    <div class="entete">
+      <div><h2>CLINIQUES DE L’ÂME</h2><p>Un service d’écoute et d’accompagnement moral et spirituel.</p></div>
+      <svg class="embleme" viewBox="0 -10 400 400" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="400"><path fill="#fff" d="M0 0H420V400H0Z"/><g fill="none" stroke="#000" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><path d="M150 22C140 58 158 92 200 104C242 92 260 58 250 22"/><path d="M200 104C204 142 246 112 284 118C330 126 328 184 288 212"/></g><circle cx="268" cy="237" r="41"/></mask></defs>
+<path fill="#1d4556" fill-rule="evenodd" mask="url(#m)" d="M200 372C176 352 60 268 48 176C40 112 82 74 128 74C162 74 188 94 200 122C212 94 238 74 272 74C318 74 360 112 352 176C340 268 224 352 200 372ZM145 146Q145 142 149 142H177Q181 142 181 146V174H209Q213 174 213 178V204Q213 208 209 208H181V290Q181 294 177 294H149Q145 294 145 290V208H117Q113 208 113 204V178Q113 174 117 174H145Z"/>
+<g fill="none" stroke="#d79a4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M150 22C140 58 158 92 200 104C242 92 260 58 250 22"/><path d="M200 104C204 142 246 112 284 118C330 126 328 184 288 212"/></g>
+<g fill="#d79a4a"><rect x="139" y="8" width="24" height="30" rx="11" transform="rotate(14 151 23)"/><rect x="237" y="8" width="24" height="30" rx="11" transform="rotate(-14 249 23)"/><path fill-rule="evenodd" d="M268 206a31 31 0 1 0 0 62a31 31 0 1 0 0-62ZM268 221a16 16 0 1 1 0 32a16 16 0 1 1 0-32Z"/></g></svg>
+    </div>
+    <p class="accueil"><b>Le mardi de 8&nbsp;h à 15&nbsp;h, venez sans rendez-vous.</b> Pour le mardi après 15&nbsp;h ou le jeudi de 8&nbsp;h à 12&nbsp;h, demandez un rendez-vous ici.</p>
+    <form action="https://wa.me/243999964995" data-titre="Demande de rendez-vous, Cliniques de l’âme">
+      <div class="fiche" role="group" aria-labelledby="f1">
+        <h3 id="f1"><svg class="ic" aria-hidden="true"><use href="#i-address-card"/></svg>Qui êtes-vous&nbsp;?</h3>
+        <label>Votre nom<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="rdv-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></span></label>
+        <label>Votre téléphone<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><input id="rdv-tel" name="Téléphone" data-erreur="Écrivez votre numéro de téléphone." type="tel" autocomplete="tel" maxlength="30" required></span></label>
+        <label><span>Votre ville <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><input id="rdv-ville" name="Ville" autocomplete="address-level2" maxlength="60"></span></label>
+        <fieldset class="segments" style="--c2:2">
+          <legend>Est-ce votre première visite&nbsp;?</legend>
+          <label><input type="radio" id="rdv-vis-1" name="Première visite" value="Oui" checked><span>Oui</span></label>
+          <label><input type="radio" id="rdv-vis-2" name="Première visite" value="Non"><span>Non</span></label>
+        </fieldset>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f2">
+        <h3 id="f2"><svg class="ic" aria-hidden="true"><use href="#i-user-doctor"/></svg>Qui souhaitez-vous voir&nbsp;?</h3>
+        <fieldset class="large pasteurs">
+          <legend class="cache" id="rdv-past-titre">Avec quel pasteur&nbsp;?</legend>
+          <details>
+            <summary aria-labelledby="rdv-past-titre rdv-past-choix"><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span id="rdv-past-choix">Pas de préférence</span></summary>
+            <div class="liste">
+              <label><input type="radio" id="rdv-past-1" name="Pasteur" value="Pas de préférence" checked><i aria-hidden="true"><svg viewBox="66 62 379.500 320"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><span>Pas de préférence</span></label>
+              <label><input type="radio" id="rdv-past-2" name="Pasteur" value="Apôtre Levi Kongolo"><img src="assets/img/vignette-levi.webp" width="176" height="176" alt=""><span>Apôtre Levi Kongolo</span></label>
+              <label><input type="radio" id="rdv-past-8" name="Pasteur" value="Prophétesse Marianne Kongolo"><img src="assets/img/vignette-marianne.webp" width="176" height="176" alt=""><span>Prophétesse Marianne Kongolo</span></label>
+              <label><input type="radio" id="rdv-past-3" name="Pasteur" value="Pasteur Grace Tshiashala"><img src="assets/img/vignette-grace.webp" width="176" height="176" alt=""><span>Pasteur Grace Tshiashala</span></label>
+              <label><input type="radio" id="rdv-past-4" name="Pasteur" value="Pasteur Kolu Kongolo (Lubumbashi)"><img src="assets/img/vignette-kolu.webp" width="176" height="176" alt=""><span>Pasteur Kolu Kongolo <small>Lubumbashi</small></span></label>
+              <label><input type="radio" id="rdv-past-5" name="Pasteur" value="Pasteur Joel Kateba (Brazzaville)"><img src="assets/img/vignette-joel.webp" width="176" height="176" alt=""><span>Pasteur Joel Kateba <small>Brazzaville</small></span></label>
+              <label><input type="radio" id="rdv-past-6" name="Pasteur" value="Pasteur Arlette Manegabe (Kinshasa)"><img src="assets/img/vignette-arlette.webp" width="176" height="176" alt=""><span>Pasteur Arlette Manegabe <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-7" name="Pasteur" value="Pasteur Abner Muamba Mubiayi (Kinshasa)"><img src="assets/img/vignette-abner.webp" width="176" height="176" alt=""><span>Pasteur Abner Muamba Mubiayi <small>Kinshasa</small></span></label>
+            </div>
+          </details>
+        </fieldset>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f3">
+        <h3 id="f3"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Quand pouvez-vous venir&nbsp;?</h3>
+        <fieldset class="large segments" style="--c2:2">
+          <legend>Type de rendez-vous</legend>
+          <label><input type="radio" id="rdv-type-1" name="Type" value="Cliniques de l’âme" checked><span>Cliniques de l’âme <small>Mardi ou jeudi</small></span></label>
+          <label><input type="radio" id="rdv-type-2" name="Type" value="Rendez-vous exceptionnel"><span>Exceptionnel <small>Un autre jour</small></span></label>
+          <p class="note" id="rdv-type-note" hidden><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>Le pasteur peut accorder un rendez-vous exceptionnel, selon sa convenance.</p>
+        </fieldset>
+        <!-- Le script remplit cette liste avec les prochains mardis et jeudis. Sans script, le calendrier ci-dessous reste affiché. -->
+        <fieldset class="large segments dates" id="rdv-dates" style="--c2:4" hidden>
+          <legend>Choisissez votre jour</legend>
+          <button type="button" class="second">Voir d’autres dates</button>
+        </fieldset>
+        <label>Jour souhaité<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><input id="rdv-jour" name="Jour souhaité" data-erreur="Choisissez un jour, à partir d’aujourd’hui." type="date" required></span></label>
+        <label>Heure souhaitée<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><input id="rdv-heure" name="Heure souhaitée" data-erreur="Choisissez une heure." type="time" aria-describedby="rdv-heure-note" data-aide="rdv-heure-note" required></span></label>
+        <p class="note large" id="rdv-heure-note"><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg><span><span id="rdv-plage">Mardi après 15&nbsp;h, ou jeudi de 8&nbsp;h à 12&nbsp;h.</span> Le pasteur vous confirmera le jour et l’heure.</span></p>
+      </div>
+      <div class="fiche" role="group" aria-labelledby="f4">
+        <h3 id="f4"><svg class="ic" aria-hidden="true"><use href="#i-notes-medical"/></svg>De quoi souhaitez-vous parler&nbsp;?</h3>
+        <fieldset class="large segments motifs" style="--c2:3">
+          <legend class="cache">Motif de la visite</legend>
+          <label><input type="radio" id="rdv-mot-1" name="Motif" value="À dire sur place" checked><span>Je le dirai sur place</span></label>
+          <label><input type="radio" id="rdv-mot-2" name="Motif" value="Écoute et conseil"><span>Écoute et conseil</span></label>
+          <label><input type="radio" id="rdv-mot-3" name="Motif" value="Prière"><span>Prière</span></label>
+          <label><input type="radio" id="rdv-mot-4" name="Motif" value="Couple et famille"><span>Couple et famille</span></label>
+          <label><input type="radio" id="rdv-mot-5" name="Motif" value="Deuil"><span>Deuil</span></label>
+          <label><input type="radio" id="rdv-mot-6" name="Motif" value="Autre sujet"><span>Autre sujet</span></label>
+        </fieldset>
+        <label class="large"><span>Un mot de plus <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comment-medical"/></svg><textarea id="rdv-sujet" name="text" data-nom="Précisions" maxlength="1000"></textarea></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-circle-info"/></svg>C’est un accompagnement spirituel. Il ne remplace pas un médecin.</p>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Préparer ma demande</button>
+    </form>
+  </section>
+
+  <section id="priere" data-onglet="priere">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><div><h2>Demander une prière</h2><p>Écrivez simplement, avec vos mots. Quelques lignes suffisent.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Demande de prière">
+      <div class="fiche">
+        <label class="large">Votre sujet de prière<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><textarea id="pri-sujet" name="text" data-erreur="Écrivez votre sujet de prière." data-nom="Sujet" maxlength="1500" required></textarea></span></label>
+        <label class="large"><span>Votre nom <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="pri-nom" name="Nom" autocomplete="name" maxlength="80"></span></label>
+        <fieldset class="large segments" style="--c2:2">
+          <legend>Souhaitez-vous qu’un pasteur vous rappelle&nbsp;?</legend>
+          <label><input type="radio" id="pri-rap-1" name="Être rappelé" value="Non" checked><span>Non</span></label>
+          <label><input type="radio" id="pri-rap-2" name="Être rappelé" value="Oui"><span>Oui</span></label>
+        </fieldset>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg>Préparer ma demande</button>
+    </form>
+  </section>
+
+  <section id="question" data-onglet="question">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres. Aucune question n’est trop simple.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Question">
+      <div class="fiche">
+        <label class="large">Votre question<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></span></label>
+        <label class="large"><span>Votre nom <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="que-nom" name="Nom" autocomplete="name" maxlength="80"></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-comment-dots"/></svg>Préparer ma question</button>
+    </form>
+  </section>
+
+  <div id="pret" tabindex="-1" hidden>
+    <h2>Votre message est prêt</h2>
+    <p data-consigne></p>
+    <pre></pre>
+    <div class="suite">
+      <a class="bouton" target="_blank" rel="noopener"></a>
+      <button type="button" class="second" data-copier>Copier le message</button>
+    </div>
+    <button type="button" class="retour">Modifier le message</button>
+  </div>
+</div>
+</main>

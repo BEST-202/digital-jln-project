@@ -1,0 +1,43 @@
+{
+  // Les vidéos se lancent dans la page. Rien n'est demandé à YouTube avant le clic.
+  // Sans script, ou avec Ctrl + clic, le lien ouvre YouTube.
+  const lecteur = document.createElement('dialog');
+  lecteur.className = 'lecteur';
+  lecteur.setAttribute('aria-labelledby', 'titre-video');
+  lecteur.innerHTML = '<div class="barre"><p id="titre-video"></p><button type="button">Fermer</button></div><div class="ecran"></div><a target="_blank" rel="noopener">Ouvrir dans YouTube (nouvel onglet)</a>';
+  document.body.append(lecteur);
+  const ecran = lecteur.querySelector('.ecran');
+
+  document.addEventListener('click', e => {
+    const lien = e.target.closest('a[href*="youtube.com/watch?v="]');
+    if (!lien || lecteur.contains(lien) || e.ctrlKey || e.metaKey || e.shiftKey || !lecteur.showModal) return;
+    e.preventDefault();
+    const titre = lien.dataset.titre || lien.querySelector('b').textContent;
+    const cadre = document.createElement('iframe');
+    cadre.title = titre;
+    cadre.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    cadre.allowFullscreen = true;
+    // YouTube refuse la lecture (erreur 153) s'il ne sait pas quel site l'affiche.
+    cadre.referrerPolicy = 'strict-origin-when-cross-origin';
+    cadre.src = `https://www.youtube-nocookie.com/embed/${new URL(lien.href).searchParams.get('v')}?autoplay=1&rel=0&playsinline=1&hl=fr`;
+    lecteur.querySelector('p').textContent = titre;
+    lecteur.querySelector('a').href = lien.href;
+    ecran.replaceChildren(cadre);
+    lecteur.showModal();
+  });
+  // Miniature introuvable : le fond et le signe de lecture restent.
+  const retirer = img => { if (img.closest('.videos, .messages')) img.style.visibility = 'hidden'; };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') retirer(e.target); }, true);
+  lecteur.querySelector('button').addEventListener('click', () => lecteur.close());
+  lecteur.addEventListener('click', e => { if (e.target === lecteur) lecteur.close(); });
+  // Retirer le cadre arrête le son.
+  lecteur.addEventListener('close', () => ecran.replaceChildren());
+  // Là où les cadres extérieurs sont interdits, comme dans un aperçu, on le dit.
+  document.addEventListener('securitypolicyviolation', e => {
+    if (!lecteur.open || !/^(frame|child|default)-src/.test(e.effectiveDirective)) return;
+    const refus = document.createElement('p');
+    refus.className = 'refus';
+    refus.textContent = 'La vidéo ne peut pas s’afficher ici. Ouvrez-la dans YouTube.';
+    ecran.replaceChildren(refus);
+  });
+}

@@ -1,0 +1,15 @@
+# Une photo par ligne : fichier | galerie | légende
+# Le fichier se dépose dans src/public/assets/img/, sans espace ni accent dans son nom. Les photos ne sont jamais recadrées.
+# Galeries : cultes, alliance, matondo, paris. Une ligne vide ou précédée de « # » n'est pas affichée.
+culte-assemblee.jpg | cultes | L’assemblée pendant l’enseignement
+culte-predication.jpg | cultes | La prédication, au Culte des Découvertes
+culte-levi.jpg | cultes | L’Apôtre Levi Kongolo, au Culte des Découvertes
+alliance-2026-cloture.jpg | alliance | La clôture du Sommet Alliance 2026
+alliance-2026-orateur.jpg | alliance | Un orateur du Sommet Alliance 2026
+matondo-consecration-groupe.jpg | matondo | Les personnes consacrées, avec leur certificat
+matondo-consecration.jpg | matondo | Les personnes consacrées, dans la cour
+matondo-consecration-cour.jpg | matondo | Le jour de la consécration
+matondo-consecration-duo.jpg | matondo | Deux personnes consacrées
+matondo-2026-affiche.jpg | matondo | L’affiche de la Convention Matondo 2026
+matondo-paris-levi.jpg | paris | L’Apôtre Levi Kongolo à Paris
+matondo-paris-predication.jpg | paris | La prédication de l’Apôtre Levi Kongolo à Paris

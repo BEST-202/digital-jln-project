@@ -2,49 +2,89 @@
 
 Digitalisation de la **Mission Jésus Lumière des Nations (JLN Mission)**.
 
-## Site officiel `jlnmission.org` (dossier `site/`)
+## Le site `jlnmission.org`
 
-Site statique en français : HTML et CSS simples, sans dépendance externe, pour rester rapide sur les connexions mobiles lentes.
+Site statique en français. Toutes les pages partagent le même menu, le même pied de page et le même style.
 
 | Page | Fichier |
 |---|---|
 | Accueil | `index.html` |
-| Qui sommes-nous (vision, pasteur, croyances) | `a-propos.html` |
-| Nos églises (Kinshasa, Mbanza-Ngungu, Brazzaville) | `eglises.html` |
-| Nos structures (Terre Sacrée, Losambo, Alliance Academy, Allô Grossesse, Clinique de l'âme, Éditions Kenawe, Alliance Méditation du jour) | `structures.html` |
-| Prédications (ADNJ TV, livres, audio) | `predications.html` |
-| Agenda | `evenements.html` |
-| Soutenir (Mobile Money, diaspora) | `soutenir.html` |
-| Contact (téléphone, WhatsApp, prière) | `contact.html` |
+| Qui sommes-nous (histoire, vision, pasteurs, valeurs) | `qui-sommes-nous.html` |
+| Nos églises | `eglises.html` |
+| Nos œuvres | `oeuvres.html` |
+| Prédications | `predications.html` |
+| Événements (photos, vidéos, publications) | `evenements.html` |
+| Agenda (horaires et dates) | `agenda.html` |
+| Soutenir | `soutenir.html` |
+| Contact (rendez-vous, prière, question) | `contact.html` |
+| Site en maintenance | `maintenance.html` |
+| Page introuvable | `404.html` |
 
-Référencement inclus : titres et descriptions par page, balises Open Graph, données structurées `Church` (schema.org), `sitemap.xml`, `robots.txt`, page 404.
+Les anciennes adresses en `.html` mènent aux nouvelles. `a-propos.html`, `structures.html` et `nous-ecrire.html` redirigent vers les nouvelles pages (voir `.htaccess`).
 
-### Aperçu local
+## Organisation du dépôt
 
-Ouvrir `site/index.html` dans un navigateur, ou :
+- `site/` : le site prêt à mettre en ligne. **Ne pas le modifier à la main** : il est recréé à chaque compilation.
+- `src/pages/` : le contenu de chaque page. Les lignes en haut du fichier donnent le titre, la description et le style.
+- `src/donnees/` : les vidéos, les photos et les publications, une par ligne. `src/galeries.js` en fait des galeries.
+- `src/gabarit/` : ce qui est commun à toutes les pages (en-tête, pied de page, icônes).
+- `src/site.js` : l'adresse du site, le menu et les versets du pied de page.
+- `src/styles/` : le style ([Tailwind CSS](https://tailwindcss.com) 4). Les couleurs, la police, l'en-tête et le pied de page sont dans `commun.css`.
+- `src/public/` : images, police, scripts, `.htaccess` et `robots.txt`, copiés tels quels.
+
+## Modifier le site
+
+Avec Node.js 20 ou plus récent :
 
 ```bash
-cd site && python3 -m http.server 8000
+npm install     # la première fois seulement
+npm run build
 ```
 
-### Mise en ligne sur Hostinger
+La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`.
+
+Aperçu local : `npx serve site`. Un serveur simple comme `python3 -m http.server` ne connaît pas les adresses sans « .html ».
+
+Quand un horaire change, le corriger à quatre endroits : `src/pages/agenda.html`, `src/pages/index.html`, `src/public/assets/js/prochain.js` (prochain programme de l'accueil) et, pour les Cliniques de l'âme, `src/public/assets/js/contact.js`.
+
+### Adresses des pages
+
+Les fichiers restent en `.html`, mais les adresses n'en ont pas : `contact.html` s'ouvre à `/contact`. Dans `src/`, écrire les liens avec `.html` ; la compilation les raccourcit. C'est `.htaccess` qui relie l'adresse au fichier et redirige les anciens liens : sans lui, seul l'accueil s'ouvre.
+
+### Ajouter une vidéo, une photo ou une publication
+
+- **Vidéo** : une ligne en haut de `src/donnees/videos.txt`, avec l'identifiant YouTube, le filtre, l'événement, le thème, le prédicateur et la date. Une information inconnue reste vide. `npm run miniatures` copie ensuite la miniature dans le site. Sans cette copie, la miniature est lue chez YouTube.
+- **Photo** : déposer le fichier JPEG dans `src/public/assets/img/`, puis ajouter une ligne dans `src/donnees/photos.txt`. La photo n'est jamais recadrée.
+- **Facebook et Instagram** : une ligne dans `src/donnees/publications.txt`. Une page ou un compte affiche seul ses dernières publications. Le lien d'une publication affiche cette publication. Le visiteur donne son accord avant le chargement.
+
+La page Facebook « Terre Sacrée /JLN » ne montre pas ses publications aux visiteurs non connectés : le module de Facebook renvoie vers la connexion. Elle n'est donc pas dans la liste. À vérifier dans les réglages de la page (restriction de pays ou d'âge).
+
+Un lien vers `https://www.youtube.com/watch?v=…` ouvre la vidéo dans la page dès que `video` figure dans la ligne `scripts:` de cette page. Les vidéos ne se lancent pas en ouvrant le fichier directement : il faut un serveur (Hostinger, ou `npx serve site`).
+
+## Mettre en ligne sur Hostinger
 
 1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
-2. Sauvegarder puis vider `public_html` (le site Hostinger Horizons actuel doit être désactivé ou remplacé).
-3. Téléverser **le contenu** du dossier `site/` dans `public_html` (y compris `.htaccess`).
-4. Dans Google Search Console, ajouter jlnmission.org et soumettre `https://jlnmission.org/sitemap.xml`.
+2. Sauvegarder le contenu de `public_html`, puis le vider.
+3. Téléverser **le contenu** du dossier `site/` dans `public_html`, y compris `.htaccess` (fichier caché).
+4. Dans Google Search Console, soumettre `https://www.jlnmission.org/sitemap.xml`.
 
-### Contenu à compléter avec la mission
+### Mode maintenance
 
-Les éléments manquants sont signalés sur les pages par un encadré jaune « à compléter ».
+Dans `.htaccess`, retirer le `#` devant les lignes du bloc « Mode maintenance ». Seules les pages Maintenance, Qui sommes-nous et Contact restent alors ouvertes ; les autres adresses affichent la page de maintenance avec le code 503. Remettre les `#` pour rouvrir le site.
 
-- Adresses, responsables et horaires des cultes des trois églises
-- Responsables de chaque structure
-- Parcours du Pasteur Lévi Kongolo Kazadi et sa photo
-- Lien de la chaîne YouTube ADNJ TV, vidéo récente et playlists par thème
-- Titres des livres et brochures du pasteur
-- Numéros Mobile Money officiels (M-Pesa, Orange Money, Airtel Money, MTN) et noms des comptes
+## Formulaires
+
+Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien et n'envoie rien à un autre service. Le numéro se change au début de `src/public/assets/js/contact.js`, et dans les liens des pages et du pied de page.
+
+## À compléter avec la mission
+
+- Adresse de chaque église, et pasteur de Paris
+- Responsable de Mbanza-Ngungu
+- Moyens officiels pour les dons (Mobile Money, noms des comptes)
 - Adresse e-mail officielle et adresse du siège
-- Dates et lieux des prochains événements
-- Confirmer le numéro +243 999 964 995 et les pages Facebook `pasteurlevi` et `terresacree.jln`
-- Valider le résumé « Ce que nous croyons »
+- Liens de Kenawe, Losambo et Allô Grossesse
+- Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
+- Témoignages, avec l'accord des personnes
+- L'accord des personnes visibles sur `culte-assemblee.jpg` (Nos églises) et sur les photos de la consécration (Événements), avant la mise en ligne
+- Informations manquantes des vidéos (cases vides de `src/donnees/videos.txt`)
+- Photos et dates des vernissages des Éditions Kenawe et des activités de Losambo

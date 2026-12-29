@@ -1,0 +1,37 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Anciennes adresses
+RewriteRule ^a-propos(\.html)?$ /qui-sommes-nous [L,R=301]
+RewriteRule ^structures(\.html)?$ /oeuvres [L,R=301]
+RewriteRule ^nous-ecrire(\.html)?$ /contact [L,R=301]
+
+# Adresses sans « .html » : /contact.html mène à /contact.
+# 404.html et maintenance.html gardent la leur, car le serveur les affiche avec un code d'erreur.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+[^/\s?]+\.html[\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\.|maintenance\.)([^/]+)\.html$ /$1 [L,R=301]
+# Une barre à la fin : /contact/ mène à /contact.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)/$ /$1 [L,R=301]
+
+# Mode maintenance : retirer le « # » au début des lignes ci-dessous pour l'activer,
+# le remettre pour rouvrir le site. Le code 503 indique à Google que la fermeture est
+# temporaire. Les sous-domaines, comme aa.jlnmission.org, restent ouverts.
+#ErrorDocument 503 /maintenance.html
+#RewriteCond %{HTTP_HOST} ^(www\.)?jlnmission\.org$ [NC]
+#RewriteCond %{REQUEST_URI} !^/(assets/.*|(maintenance|qui-sommes-nous|contact)(\.html)?)$
+#RewriteRule ^ - [R=503,L]
+#Header always set Retry-After "3600" "expr=%{REQUEST_STATUS} == 503"
+#Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} == 503"
+
+# /contact affiche le fichier contact.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]

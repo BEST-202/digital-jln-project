@@ -1,0 +1,35 @@
+/* Liste de vidéos : la miniature, le titre, le signe de lecture. */
+@layer components{
+  .messages{margin:0;padding:0;list-style:none}
+  .messages a{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;align-items:center;gap:1.1rem;padding-block:.9rem;text-decoration:none}
+  .messages li+li{border-top:1px solid var(--trait,var(--color-filet))}
+  .messages img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;object-fit:cover;background:#2c5a6d}
+  .messages span{font-size:1rem;line-height:1.4;color:var(--pale,var(--color-doux))}
+  .messages b{display:block;margin-bottom:.15rem;font-weight:600;font-size:1.1875rem;line-height:1.3;color:var(--fort,var(--color-encre))}
+  .messages .ic{flex:none;display:block;width:1.75rem;height:1.75rem;fill:var(--fort,var(--color-petrole))}
+  .messages a:hover b{text-decoration:underline 1px;text-underline-offset:.25em}
+}
+
+@layer components{
+  @media (max-width:480px){.messages a{grid-template-columns:7rem minmax(0,1fr)}.messages .ic{display:none}}
+}
+
+/* Lecteur : la vidéo s'ouvre au-dessus de la page. */
+@layer components{
+  .lecteur{width:min(100vw - 2rem,70rem,(100vh - 11rem)*16/9);max-width:none;margin:auto;padding:0;border:0;border-radius:16px;background:var(--color-encre);color:var(--color-blanc);overflow:hidden}
+  .lecteur::backdrop{background:rgb(10 24 31/.82)}
+  .lecteur .barre{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .6rem .6rem 1.25rem}
+  .lecteur p{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.35}
+  .lecteur button{flex:none;min-height:44px;padding:.5rem 1.1rem;border:0;border-radius:10px;background:var(--color-blanc);color:var(--color-encre);font:600 1rem/1.2 var(--font-sans);cursor:pointer}
+  .lecteur button:hover{background:var(--color-brume)}
+  .lecteur .ecran{position:relative;aspect-ratio:16/9;background:#000}
+  .lecteur iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lecteur .refus{position:absolute;inset:0;display:grid;place-content:center;padding:1.5rem;text-align:center;font-weight:400}
+  .lecteur>a{display:inline-flex;align-items:center;min-height:48px;margin-inline:1.25rem;color:#cfdfe5;text-underline-offset:.3em}
+  .lecteur :focus-visible{outline:3px solid var(--color-or);outline-offset:2px}
+  .lecteur,.lecteur::backdrop{opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),display .3s allow-discrete,overlay .3s allow-discrete}
+  .lecteur{transform:translateY(16px) scale(.98)}
+  .lecteur[open],.lecteur[open]::backdrop{opacity:1;transform:none}
+  @starting-style{.lecteur[open],.lecteur[open]::backdrop{opacity:0}.lecteur[open]{transform:translateY(16px) scale(.98)}}
+  @media (hover:hover){.messages .ic{transition:transform .2s}.messages a:hover .ic{transform:scale(1.12)}}
+}
