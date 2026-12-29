@@ -1,5 +1,5 @@
 // Ce que toutes les pages partagent : menu, versets du pied de page, adresse du site.
-export const ADRESSE = 'https://jlnmission.org';
+export const ADRESSE = 'https://www.jlnmission.org';
 
 // `maintenance` : page qui reste ouverte quand le mode maintenance est activé (voir public/.htaccess).
 export const MENU = [

@@ -63,6 +63,8 @@ try {
 }
 
 // ---- Assemblage.
+// Dans src/, les liens gardent « .html ». Le site en ligne s'en passe, grâce à public/.htaccess.
+const sansHtml = fichier => (fichier === 'index.html' ? '' : fichier.replace(/\.html$/, ''));
 const TYPES = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const integrer = chemin => `data:${TYPES[extname(chemin)]};base64,${readFileSync(join(site, chemin)).toString('base64')}`;
 // Le ?v= change avec le fichier : après une mise à jour, le navigateur ne garde pas l'ancien.
@@ -94,7 +96,7 @@ for (const page of pages) {
   });
 
   const cachee = autonome || page.fichier === '404.html';
-  const adresse = `${ADRESSE}/${page.fichier === 'index.html' ? '' : page.fichier}`;
+  const adresse = `${ADRESSE}/${sansHtml(page.fichier)}`;
   const css = `assets/css/${page.style}.css`;
   const scripts = ['site', ...(page.scripts?.split(' ') ?? [])].map(s => `assets/js/${s}.js`);
 
@@ -131,7 +133,7 @@ for (const page of pages) {
 // ---- Plan du site pour Google.
 writeFileSync(join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${MENU.map(m => `  <url><loc>${ADRESSE}/${m.fichier === 'index.html' ? '' : m.fichier}</loc></url>`).join('\n')}
+${MENU.map(m => `  <url><loc>${ADRESSE}/${sansHtml(m.fichier)}</loc></url>`).join('\n')}
 </urlset>
 `);
 
@@ -148,4 +150,11 @@ for (const { fichier } of pages) {
   }
 }
 if (casses.length) throw new Error(`Liens cassés :\n${casses.join('\n')}`);
+
+// ---- Adresses sans « .html », une fois les liens contrôlés.
+for (const { fichier } of pages) {
+  const chemin = join(site, fichier);
+  writeFileSync(chemin, readFileSync(chemin, 'utf8').replace(/(\shref=")(\/?)([\w-]+\.html)(?=["#])/g,
+    (_, debut, racine, page) => debut + (racine + sansHtml(page) || './')));
+}
 console.log(`${pages.length} pages construites dans site/, tous les liens internes fonctionnent.`);

@@ -20,7 +20,7 @@ Site statique en français. Toutes les pages partagent le même menu, le même p
 | Site en maintenance | `maintenance.html` |
 | Page introuvable | `404.html` |
 
-Les anciennes adresses `a-propos.html`, `structures.html` et `nous-ecrire.html` redirigent vers les nouvelles pages (voir `.htaccess`).
+Les anciennes adresses en `.html` mènent aux nouvelles. `a-propos.html`, `structures.html` et `nous-ecrire.html` redirigent vers les nouvelles pages (voir `.htaccess`).
 
 ## Organisation du dépôt
 
@@ -43,9 +43,13 @@ npm run build
 
 La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`.
 
-Aperçu local : `cd site && python3 -m http.server 8000`, puis ouvrir http://localhost:8000.
+Aperçu local : `npx serve site`. Un serveur simple comme `python3 -m http.server` ne connaît pas les adresses sans « .html ».
 
 Quand un horaire change, le corriger à quatre endroits : `src/pages/agenda.html`, `src/pages/index.html`, `src/public/assets/js/prochain.js` (prochain programme de l'accueil) et, pour les Cliniques de l'âme, `src/public/assets/js/contact.js`.
+
+### Adresses des pages
+
+Les fichiers restent en `.html`, mais les adresses n'en ont pas : `contact.html` s'ouvre à `/contact`. Dans `src/`, écrire les liens avec `.html` ; la compilation les raccourcit. C'est `.htaccess` qui relie l'adresse au fichier et redirige les anciens liens : sans lui, seul l'accueil s'ouvre.
 
 ### Ajouter une vidéo, une photo ou une publication
 
@@ -62,7 +66,7 @@ Un lien vers `https://www.youtube.com/watch?v=…` ouvre la vidéo dans la page 
 1. hPanel → **Sites web** → jlnmission.org → **Gestionnaire de fichiers**.
 2. Sauvegarder le contenu de `public_html`, puis le vider.
 3. Téléverser **le contenu** du dossier `site/` dans `public_html`, y compris `.htaccess` (fichier caché).
-4. Dans Google Search Console, soumettre `https://jlnmission.org/sitemap.xml`.
+4. Dans Google Search Console, soumettre `https://www.jlnmission.org/sitemap.xml`.
 
 ### Mode maintenance
 

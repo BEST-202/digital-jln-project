@@ -50,7 +50,7 @@
   .pages svg{flex:none;width:1.1em;height:1.1em;fill:currentColor}
   .pages a:not(.appel) svg,.bascule{display:none}
   /* Neuf liens : sur ordinateur, le logo mène à l'accueil ; sous 1280 px, le menu passe derrière le bouton. */
-  @media (min-width:1280px){.pages a[href="index.html"],.pages a[href="/"]{display:none}}
+  @media (min-width:1280px){.pages a[href="./"],.pages a[href="/"]{display:none}}
   @media (min-width:1280px){
     .haut{gap:1rem}
     .pages a{padding-inline:.55rem;font-size:1rem}

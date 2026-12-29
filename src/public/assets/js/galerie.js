@@ -44,7 +44,7 @@
   };
   const afficher = () => ranger(trier);
   const choisir = f => { filtre = f; limite = PAS; afficher(); };
-  // L'adresse garde le filtre : predications.html#matondo ouvre les vidéos de Matondo.
+  // L'adresse garde le filtre : predications#matondo ouvre les vidéos de Matondo.
   const lireAdresse = () => {
     const f = location.hash.slice(1);
     if (!boutons.some(b => b.dataset.filtre === f)) return;
