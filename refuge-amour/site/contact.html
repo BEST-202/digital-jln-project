@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nous écrire · Refuge d’Amour</title>
+<meta name="description" content="Demander de l’aide à Refuge d’Amour ou proposer la vôtre, par WhatsApp ou par téléphone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refuge d’Amour">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nous écrire · Refuge d’Amour">
+<meta property="og:description" content="Demander de l’aide à Refuge d’Amour ou proposer la vôtre, par WhatsApp ou par téléphone.">
+<meta name="theme-color" content="#64101f">
+<link rel="icon" href="assets/img/jln.svg">
+<link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="./">Refuge d’Amour<small>Centre d’aide de JLN</small></a>
+  <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu" popover aria-label="Pages du site">
+    <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+    <a style="--i:0" href="./#actions">Nos actions</a>
+    <a style="--i:1" href="aider">Aider</a>
+    <a style="--i:2" class="bouton" href="contact" aria-current="page">Nous écrire</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="page seule sombre">
+  <div class="mots"><h1><span><span>Nous écrire</span></span></h1></div>
+</section>
+<section class="contact">
+  <div>
+    <form action="https://wa.me/243999964995">
+      <fieldset>
+        <legend class="sr">Votre demande</legend>
+        <div class="choix deux">
+          <label><input type="radio" id="besoin" name="Demande" value="J’ai besoin d’aide" checked>J’ai besoin d’aide</label>
+          <label><input type="radio" id="aider" name="Demande" value="Je veux aider">Je veux aider</label>
+        </div>
+      </fieldset>
+      <fieldset data-pour="besoin">
+        <legend>Pour qui&nbsp;?</legend>
+        <div class="choix">
+          <label><input type="radio" id="moi" name="Pour" value="Moi" checked>Moi</label>
+          <label><input type="radio" id="enfant" name="Pour" value="Un enfant">Un enfant</label>
+          <label><input type="radio" id="famille" name="Pour" value="Une famille">Une famille</label>
+          <label><input type="radio" id="autre" name="Pour" value="Une autre personne">Une autre personne</label>
+        </div>
+      </fieldset>
+      <fieldset data-pour="aider">
+        <legend>De quelle manière&nbsp;?</legend>
+        <div class="choix">
+          <label><input type="radio" id="priere" name="Manière" value="Prier" checked>Prier</label>
+          <label><input type="radio" id="dons" name="Manière" value="Donner">Donner</label>
+          <label><input type="radio" id="materiel" name="Manière" value="Offrir du matériel">Offrir du matériel</label>
+          <label><input type="radio" id="temps" name="Manière" value="Donner de son temps">Donner de son temps</label>
+          <label><input type="radio" id="experience" name="Manière" value="Partager son expérience">Partager son expérience</label>
+        </div>
+      </fieldset>
+      <p class="avis" id="avis-don" hidden>N’envoyez rien avant d’avoir reçu de nous le moyen officiel.</p>
+      <label class="champ"><b>Votre message</b><textarea id="message" name="Message" required aria-describedby="message-erreur"></textarea><span class="erreur" id="message-erreur" hidden>Écrivez quelques mots pour que nous puissions vous répondre.</span></label>
+      <div class="paire">
+        <label class="champ"><b>Votre nom <small>facultatif</small></b><input id="nom" name="Nom" autocomplete="name" maxlength="80"></label>
+        <label class="champ"><b>Votre ville <small>facultatif</small></b><input id="ville" name="Ville" autocomplete="address-level2" maxlength="80"></label>
+      </div>
+      <div><button class="bouton plein" type="submit">Relire mon message</button></div>
+    </form>
+    <div class="pret" tabindex="-1" hidden>
+      <h2>Votre message est prêt</h2>
+      <p>Il n’est pas encore envoyé. Ouvrez WhatsApp, puis appuyez sur Envoyer.</p>
+      <pre></pre>
+      <div class="boutons"><a class="bouton plein" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="bouton contour" type="button" data-copier>Copier le message</button><button class="bouton contour" type="button" data-retour>Modifier</button></div>
+    </div>
+  </div>
+  <aside>
+    <div><h2>Par téléphone</h2><a class="numero" href="tel:+243999964995">+243&nbsp;999&nbsp;964&nbsp;995</a><p>Le numéro de JLN Mission.</p></div>
+    <div><h2>Votre vie privée</h2><p>Ce site n’enregistre rien. Votre message part de votre WhatsApp. Si vous écrivez pour un enfant, n’envoyez ni sa photo ni ses papiers.</p></div>
+    <div><h2>Danger immédiat</h2><p>Si quelqu’un est en danger maintenant, appelez d’abord les secours près de vous.</p></div>
+  </aside>
+</section>
+</main>
+<footer class="pied sombre">
+  <div class="colonnes">
+    <a class="marque" href="./">Refuge d’Amour</a>
+    <nav aria-label="Pied de page"><a href="./#actions">Nos actions</a><a href="aider">Aider</a><a href="contact">Nous écrire</a></nav>
+    <a class="jln" href="https://www.jlnmission.org/"><img src="assets/img/jln.svg" alt="" width="460" height="380">Un centre de la Mission Jésus Lumière des Nations</a>
+  </div>
+  <p class="credit">Photos&nbsp;: cultes et rencontres de JLN.</p>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>

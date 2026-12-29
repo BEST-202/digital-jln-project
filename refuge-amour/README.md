@@ -1,0 +1,46 @@
+# Site Refuge d’Amour
+
+Site statique en français du centre d’aide de JLN, distinct de `jlnmission.org`. Seul le dossier `site/` est mis en ligne.
+
+| Page | Fichier |
+|---|---|
+| Accueil (présentation, trois actions, verset, deux portes) | `index.html` |
+| Aider (cinq façons de participer) | `aider.html` |
+| Nous écrire (message préparé pour WhatsApp) | `contact.html` |
+| Page introuvable | `404.html` |
+
+L’en-tête et le pied de page sont répétés dans chaque fichier : un changement de menu se fait dans les quatre.
+
+## Parti pris
+
+- La maison (le refuge) sert de cadre aux photos, aux deux portes et au choix du formulaire.
+- Les photos ne montrent que des mains. Il n’existe pas encore de photo des actions du centre : montrer le visage de fidèles laisserait croire qu’ils sont aidés par lui.
+- Les couleurs viennent de la veste de la première photo : bordeaux, rouge, vert pétrole.
+- Le nom est écrit en lettres, sans logo inventé. Ne pas ajouter de slogan, de chiffre ni d’activité que le centre n’a pas annoncés.
+- Si l’appareil demande moins d’animations, ou sans JavaScript, les pages restent complètes et immobiles.
+
+## Mettre en ligne
+
+Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l’accueil s’ouvre, car les adresses n’ont pas « .html ».
+
+## Modifier
+
+- **Numéro** : dans `assets/js/contact.js`, `contact.html` et `aider.html`.
+- **Styles** : Tailwind CSS 4, dans `styles/site.css`, puis `npm install` et `npm run styles`.
+
+## Sources
+
+- Textes : page Refuge d’Amour de `missionjln.org`, et sa page JLN Partenaire (vers laquelle mène « Soutenir Refuge d’Amour ») pour les cinq façons d’aider, abrégées.
+- Verset : Ésaïe 58.7, Louis Segond 1910. Le document de vision cite Ésaïe 58.6-12 pour les œuvres sociales.
+- Consigne sur l’argent : page Soutenir de `jlnmission.org`.
+- Ajoutés pour ce site, à valider : les choix « Pour qui ? », le conseil de ne pas envoyer la photo ni les papiers d’un enfant, et la phrase sur le danger immédiat.
+- Photos recadrées sur les mains : Matondo 2026 à Paris (`mains-jointes`, `mains-livre`), clôture du sommet Alliance 2026 (`mains-don`), Opération Jéricho, teintée en bordeaux (`main-tendue`), culte à Terre Sacrée (`main-levee`).
+
+L’image d’ouverture de la page sur `missionjln.org` est générée (son fichier s’appelle `generated_image`) et montre un concert : elle n’est pas reprise.
+
+## À compléter avec l’équipe
+
+- Numéro propre au centre : celui de JLN Mission est utilisé en attendant
+- Refuge d’Amour et Aide-moi : même œuvre ou non ? Le logo d’Aide-moi n’est pas utilisé
+- Logo, photos des actions (avec l’accord des personnes, et des tuteurs pour les enfants)
+- Adresse du site, puis `canonical`, `og:url` et `og:image`
