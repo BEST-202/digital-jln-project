@@ -1,0 +1,14 @@
+{
+  "name": "kenawe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pages": "node construire.mjs",
+    "styles": "tailwindcss -i styles/site.css -o site/assets/css/site.css --minify",
+    "build": "npm run pages && npm run styles"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
