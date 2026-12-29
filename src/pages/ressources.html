@@ -1,0 +1,63 @@
+<!--
+titre: Ressources · JLN Mission
+description: Toutes les publications de Kenawe Éditions : les livres de l’Apôtre Levi Kongolo, les prières pour la nation, les manuels d’administration et de formation, et le coffret Alliance Home Library.
+style: site
+verset: jean
+corps: class="vitrine"
+scripts: ressources
+-->
+<main id="contenu">
+<section class="seuil presentoir">
+  <div>
+    <h1><span class="mot" style="--n:0"><span>Écrire</span></span> <span class="mot" style="--n:1"><span>pour</span></span> <span class="mot" style="--n:2"><span>transmettre.</span></span> <br> <span class="mot" style="--n:3"><span>Publier</span></span> <span class="mot" style="--n:4"><span>pour</span></span> <span class="mot" style="--n:5"><span>pérenniser.</span></span></h1>
+    <p class="entre" style="--n:7">Kenawe Éditions est le centre rédactionnel et éditorial de JLN. Elle a pour vocation de rédiger, éditer et diffuser les ouvrages de la mission et ceux d’autres auteurs.</p>
+  </div>
+  <div class="etagere" aria-hidden="true"><img src="assets/img/livres/saint-esprit-mon-intime.webp" width="387" height="620" alt=""><img src="assets/img/livres/atmosphere-de-sa-presence.webp" width="387" height="620" alt=""><img src="assets/img/livres/le-disciple.webp" width="389" height="620" alt=""><img src="assets/img/livres/matondo-vivre-par-les-actions-de-graces.webp" width="388" height="620" alt=""><img src="assets/img/livres/40-semaines-pour-mon-bebe.webp" width="387" height="620" alt=""></div>
+</section>
+
+<section class="bande patrimoine">
+  <div>
+    <h2>Un patrimoine intellectuel au service des générations</h2>
+    <p class="quoi">Étudier. Former. Structurer. Transmettre. Pérenniser.</p>
+  </div>
+  <p>Les ouvrages de l’Apôtre Levi Kongolo réunissent des travaux spirituels, théologiques, administratifs et pédagogiques. Explorez les ouvrages consacrés au Saint-Esprit, à la guérison, à la famille, à la nation, à l’administration de l’Église et à la formation des serviteurs de Dieu. Chaque collection répond à un domaine de connaissance et permet au lecteur de choisir les ouvrages adaptés à son parcours.</p>
+</section>
+
+<div class="guide" id="collections">
+  <nav aria-label="Les collections"><a href="#spirituel">Spirituel</a><a href="#home-library">Alliance Home Library</a><a href="#nation">Nation</a><a href="#administration">Administration</a><a href="#formation">Formation</a></nav>
+  <!-- Le script affiche la recherche. Les livres se modifient dans src/donnees/livres.txt. -->
+  <label hidden><span class="sr-only">Rechercher un titre</span><input type="search" placeholder="Rechercher un titre" autocomplete="off"></label>
+</div>
+<p class="vide" role="status" hidden>Aucun titre ne correspond à votre recherche.</p>
+
+<section class="bande rayon" id="spirituel">
+  <div class="tete"><h2>Connaître Dieu et vivre sa Parole</h2><p>Patrimoine spirituel. Une collection consacrée à la communion avec Dieu, à la vie chrétienne et aux préoccupations des personnes et des familles.</p></div>
+  {{livres spirituel}}
+</section>
+
+<section class="bande rayon coffret nuit-claire" id="home-library">
+  <div class="tete"><h2>Alliance Home Library</h2><p>Faire entrer la prière dans chaque maison. Vingt ouvrages, quatre thèmes, pour accompagner les personnes et les familles dans les différentes circonstances de la vie.</p></div>
+  <div class="theme"><h3>Mariage et vie conjugale</h3>{{livres mariage}}</div>
+  <div class="theme"><h3>Délivrance et combat spirituel</h3>{{livres delivrance}}</div>
+  <div class="theme"><h3>Études, profession et finances</h3>{{livres etudes}}</div>
+  <div class="theme"><h3>Famille et parentalité</h3>{{livres famille}}</div>
+  <p class="suite"><a class="plein" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20commander%20le%20coffret%20Alliance%20Home%20Library.">Commander le coffret</a><a class="verre" href="galerie.html#vernissages">Voir la sortie officielle</a></p>
+</section>
+
+<section class="bande rayon sable" id="nation">
+  <div class="tete"><h2>Porter sa nation dans la prière</h2><p>La prière au service de la nation. Ces publications invitent le chrétien à porter sa nation dans la prière et à réfléchir à sa responsabilité spirituelle et citoyenne.</p></div>
+  {{livres nation}}
+</section>
+
+<section class="bande rayon" id="administration">
+  <div class="tete"><h2>Organiser l’Église, transmettre une vision</h2><p>Patrimoine administratif. Des ouvrages consacrés à la gouvernance et à l’organisation ecclésiastiques, destinés aux responsables, aux étudiants et aux institutions chrétiennes.</p></div>
+  {{livres administration}}
+</section>
+
+<section class="bande rayon brume" id="formation">
+  <div class="tete"><h2>Former le chrétien, équiper le serviteur</h2><p>Patrimoine pédagogique. Un patrimoine de formation qui accompagne le chrétien dans son parcours de foi et prépare les responsables à leurs engagements.</p></div>
+  {{livres formation}}
+</section>
+
+{{place}}
+</main>

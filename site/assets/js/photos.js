@@ -69,4 +69,21 @@
   vue.querySelector('.fermer').addEventListener('click', fermer);
   vue.addEventListener('cancel', e => { e.preventDefault(); fermer(); });
   vue.addEventListener('click', e => { if (e.target === vue) fermer(); });
+
+  // Un grand album montre d'abord sept photos. Sur téléphone, il se fait glisser : tout y est déjà.
+  for (const album of document.querySelectorAll('.album .galerie')) {
+    const nombre = album.children.length;
+    if (nombre < 9) continue;
+    album.classList.add('courte');
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'bouton toutes';
+    bouton.textContent = `Voir les ${nombre} photos`;
+    bouton.addEventListener('click', () => {
+      album.classList.remove('courte');
+      bouton.remove();
+      album.children[7].querySelector('a').focus({ preventScroll: true });
+    });
+    album.after(bouton);
+  }
 }

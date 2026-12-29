@@ -1,0 +1,109 @@
+<!--
+titre: Galerie · JLN Mission
+description: Les photos de la Mission Jésus Lumière des Nations : ATMO, Alliance, Matondo, les cérémonies, les publications, et chaque culte de l’église Terre Sacrée.
+style: site
+verset: esaie
+corps: class="vitrine"
+scripts: photos publications
+-->
+<main id="contenu">
+<section class="seuil long">
+  <img src="assets/img/galerie/decouvertes-2.jpg" width="1280" height="720" alt="L’assemblée debout pendant un Culte des Découvertes" fetchpriority="high">
+  <div>
+    <h1><span class="mot" style="--n:0"><span>La</span></span> <span class="mot" style="--n:1"><span>mémoire</span></span> <span class="mot" style="--n:2"><span>visuelle</span></span> <span class="mot" style="--n:3"><span>de</span></span> <span class="mot" style="--n:4"><span>notre</span></span> <span class="mot" style="--n:5"><span>communauté</span></span></h1>
+    <p class="entre" style="--n:7">Les images conservent les traces de notre parcours et permettent de partager les moments qui jalonnent la vie de JLN.</p>
+  </div>
+</section>
+
+<section class="bande rayons" id="albums">
+  <h2>Les événements</h2>
+  {{albums evenements}}
+  <h2 id="cultes">Les cultes</h2>
+  {{albums cultes}}
+</section>
+
+<section class="bande album nuit-claire" id="atmo">
+  <div class="tete"><h2>ATMO</h2><a class="trait" href="programmes.html#atmo">Le programme</a></div>
+  <p class="chapeau">Les croisades et la proclamation de l’Évangile.</p>
+  {{photos atmo}}
+</section>
+
+<section class="bande album" id="alliance">
+  <div class="tete"><h2>Alliance</h2><a class="trait" href="predications.html#alliance">Les vidéos d’Alliance</a></div>
+  <p class="chapeau">Les rencontres pastorales, édition 2026.</p>
+  {{photos alliance}}
+</section>
+
+<section class="bande album sable" id="matondo">
+  <div class="tete"><h2>Matondo</h2><a class="trait" href="predications.html#matondo">Les vidéos de Matondo</a></div>
+  <p class="chapeau">Les temps de reconnaissance.</p>
+  <div class="moment">
+    <h3>Kinshasa, décembre 2026</h3>
+    <p>Des pasteurs, des diacres, des bergers et des anciens y ont été consacrés.</p>
+    {{photos matondo}}
+  </div>
+  <div class="moment">
+    <h3>Paris, décembre 2026</h3>
+    {{photos paris}}
+  </div>
+</section>
+
+<section class="bande album" id="academique">
+  <div class="tete"><h2>Parcours académique</h2><a class="trait" href="centres.html#alliance-academy">Alliance Academy</a></div>
+  <p class="chapeau">Cours et cérémonies.</p>
+  {{photos academique}}
+</section>
+
+<section class="bande album brume" id="vernissages">
+  <div class="tete"><h2>Publications</h2><a class="trait" href="predications.html#vernissages">Les vidéos</a></div>
+  <p class="chapeau">Vernissages et dédicaces.</p>
+  {{photos vernissages}}
+</section>
+
+<section class="bande album culte" id="decouvertes">
+  <div class="tete"><h2>Culte des Découvertes</h2><a class="trait" href="predications.html#decouvertes">Les prédications</a></div>
+  <p class="chapeau">Le dimanche, de 9&nbsp;h à 12&nbsp;h.</p>
+  {{photos decouvertes}}
+</section>
+
+<section class="bande album culte nuit-claire" id="impact">
+  <div class="tete"><h2>Culte d’Impact</h2><a class="trait" href="predications.html#impact">Les prédications</a></div>
+  <p class="chapeau">Le mercredi, de 17&nbsp;h à 19&nbsp;h.</p>
+  {{photos impact}}
+</section>
+
+<section class="bande album culte" id="proclamation">
+  <div class="tete"><h2>3&nbsp;heures de Proclamation</h2><a class="trait" href="predications.html#proclamation">Les vidéos</a></div>
+  <p class="chapeau">Un temps de prière et de déclaration.</p>
+  {{photos proclamation}}
+</section>
+
+<section class="bande album culte sable" id="trone">
+  <div class="tete"><h2>Trône Blanc</h2><a class="trait" href="predications.html#trone">Les vidéos</a></div>
+  <p class="chapeau">Culte spécial.</p>
+  {{photos trone}}
+</section>
+
+<section class="bande album culte nuit-claire" id="nuits">
+  <div class="tete"><h2>Nuits de prière</h2><a class="trait" href="predications.html#nuits">Les vidéos</a></div>
+  <p class="chapeau">Nuit des réponses, Nuit des trésors et veillées.</p>
+  {{photos nuits}}
+</section>
+
+<section class="bande album culte" id="speciaux">
+  <div class="tete"><h2>Cultes spéciaux</h2><a class="trait" href="predications.html#autres">Les vidéos</a></div>
+  <p class="chapeau">Jeunesse Sacrée, Femmes Sacrées, Connexion et rendez-vous particuliers.</p>
+  {{photos speciaux}}
+</section>
+
+<section class="bande publications" id="publications">
+  <div>
+    <h2>Dernières publications</h2>
+    <ul class="sources">
+        {{publications}}
+    </ul>
+  </div>
+  <!-- Le script affiche ici la page choisie, après l'accord du visiteur. -->
+  <div class="fil" hidden></div>
+</section>
+</main>

@@ -8,7 +8,8 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 
 # Anciennes adresses
 RewriteRule ^a-propos(\.html)?$ /qui-sommes-nous [L,R=301]
-RewriteRule ^structures(\.html)?$ /oeuvres [L,R=301]
+RewriteRule ^(structures|oeuvres)(\.html)?$ /centres [L,R=301]
+RewriteRule ^evenements(\.html)?$ /galerie [L,R=301]
 RewriteRule ^nous-ecrire(\.html)?$ /contact [L,R=301]
 
 # Adresses sans « .html » : /contact.html mène à /contact.

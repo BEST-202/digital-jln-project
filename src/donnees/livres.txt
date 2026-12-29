@@ -1,0 +1,68 @@
+# Un livre par ligne : couverture | rayon | titre | description | référence Amazon
+# La couverture se dépose dans src/public/assets/img/livres/. Sans couverture, le titre la remplace.
+# Rayons : spirituel, nation, administration, formation, et le coffret Alliance Home Library : mariage, delivrance, etudes, famille.
+les-10-commandements-du-mariage.webp | spirituel | Les 10 commandements du mariage | Des repères pour réfléchir à la vie conjugale. | 
+saint-esprit-mon-intime.webp | spirituel | Saint-Esprit, mon intime | La communion personnelle avec le Saint-Esprit. | B0B4C291Y9
+comment-liberer-la-puissance-du-saint-esprit.webp | spirituel | Comment libérer la puissance du Saint-Esprit | Une invitation à étudier l’action et la puissance du Saint-Esprit. | 1721089780
+atmosphere-de-sa-presence.webp | spirituel | Atmosphère de sa présence | La présence de Dieu au cœur de la vie spirituelle. | 
+comprendre-et-recevoir-la-guerison.webp | spirituel | Comprendre et recevoir la guérison | Une approche biblique de la guérison divine. | 
+gestion-spirituelle-de-la-grossesse.webp | spirituel | Gestion spirituelle de la grossesse | Un accompagnement spirituel de la période de grossesse. | B07BT4TM8C
+comprendre-l-esprit-de-la-sterilite-pour-en-e.webp | spirituel | Comprendre l’esprit de la stérilité pour en être délivré | Une réflexion spirituelle autour de la stérilité et de la prière. | B077MMCMLS
+le-disciple.webp | spirituel | Le disciple | Une réflexion sur la condition et la vie du disciple de Christ. | 
+matondo-vivre-par-les-actions-de-graces.webp | spirituel | Matondo : Vivre par les actions de grâces | La reconnaissance envers Dieu comme expression de la foi. | 
+40-semaines-pour-mon-bebe.webp | spirituel | 40 semaines pour mon bébé | Un compagnon de prière durant la grossesse. | 
+prieres-de-la-mission.webp | spirituel | Prières de la mission | La prière au service de la mission chrétienne. | 
+liberer-ma-famille-de-l-occultisme.webp | spirituel | Libérer ma famille de l’occultisme | La prière et la foi chrétienne face aux préoccupations liées à l’occultisme. | 
+le-saint-esprit-m-a-dit-tu-m-as-fait-taire.webp | spirituel | Le Saint-Esprit m’a dit : Tu m’as fait taire | Une réflexion sur l’écoute du Saint-Esprit. | 
+la-reine-50.webp | spirituel | La Reine 50 | Un titre du patrimoine littéraire de l’auteur. | 
+le-choix-d-un-e-conjoint-e.webp | mariage | Le choix d’un(e) conjoint(e) | Sept semaines pour discerner et confier son choix de vie conjugale à Dieu. | 
+la-gestion-de-la-periode-des-fiancailles.webp | mariage | La gestion de la période des fiançailles | Sept semaines de prière pour bâtir sa relation sur la volonté de Dieu. | 
+je-prie-pour-ma-femme.webp | mariage | Je prie pour ma femme | Sept semaines d’intercession pour couvrir, protéger et bénir son épouse. | 
+je-veux-pardonner.webp | mariage | Je veux pardonner | Un cheminement de sept jours pour guérir le cœur, pardonner et retrouver la paix. | 
+je-m-oppose-au-divorce.webp | mariage | Je m’oppose au divorce | Sept jours de prière pour dire non à la séparation et oui à la restauration. | 
+le-salut-de-mon-ma-partenaire.webp | mariage | Le salut de mon/ma partenaire | Sept semaines d’intercession pour le salut de la personne aimée. | 
+programme-de-priere-pour-ma-delivrance.webp | delivrance | Programme de prière pour ma délivrance | Sept semaines de prière pour entrer dans une liberté durable. | 
+contre-la-mort.webp | delivrance | Contre la mort | Un programme de sept semaines pour sécuriser sa vie et accomplir sa destinée. | 
+victoire-sur-l-occultisme.webp | delivrance | Victoire sur l’occultisme | Sept semaines de prière pour briser les chaînes et marcher dans la liberté en Jésus-Christ. | 
+vaincre-la-pornographie.webp | delivrance | Vaincre la pornographie | Sept semaines de prière pour sortir de l’esclavage et entrer dans la liberté. | 
+les-reclamations-familiales.webp | delivrance | Les réclamations familiales | Quatorze semaines de prière pour briser les réclamations et établir une nouvelle lignée. | 
+le-sommeil-spirituel.webp | delivrance | Le sommeil spirituel | Quatorze semaines pour sortir de l’endormissement spirituel et entrer dans le réveil. | 
+contre-les-blocages.webp | etudes | Contre les blocages | Un parcours de sept semaines pour identifier et briser les blocages de la vie. | 
+libere-e-de-la-pauvrete.webp | etudes | Libéré(e) de la pauvreté | Un parcours de prière pour briser les chaînes spirituelles de la pauvreté. | 
+mes-etudes.webp | etudes | Mes études | Sept semaines de prière pour réussir et exceller dans ses études. | 
+les-batailles-professionnelles.webp | etudes | Les batailles professionnelles | Sept jours de combat spirituel pour son lieu de travail. | 
+les-portes-de-l-acquisition.webp | etudes | Les portes de l’acquisition | Un programme prophétique pour ouvrir les portes de son héritage divin. | 
+mes-enfants.webp | famille | Mes enfants | Un programme de prière pour confier ses enfants et leur avenir à Dieu. | 
+mes-filles.webp | famille | Mes filles | Un guide d’intercession pour couvrir ses filles de prière et de promesses. | 
+la-sterilite.webp | famille | La stérilité | Un programme de prière de quatorze semaines pour croire à la guérison de la stérilité. | 
+recueil-de-prieres-pour-la-nation.webp | nation | Recueil de prières pour la nation | Des prières consacrées à la nation. | 
+prieres-pour-l-integrite-territoriale.webp | nation | Prières pour l’intégrité territoriale | Porter l’intégrité du territoire national dans la prière. | 
+le-ministere-de-la-priere-dans-le-developpeme.webp | nation | Le ministère de la prière dans le développement d’une nation | Une réflexion sur la place de la prière dans la vie nationale. | 
+1000-prieres-pour-la-rdc.webp | nation | 1000 prières pour la RDC | Un recueil consacré à la prière pour la République démocratique du Congo. | 
+ | nation | 40 thèmes de prière pour une nation | Des thèmes pour orienter la prière en faveur de la nation. | 
+l-administration-de-l-eglise.webp | administration | L’administration de l’Église | Un ouvrage consacré aux principes d’organisation et de gouvernance de l’Église. | 
+la-coordination-de-la-vie-de-l-ame.webp | administration | La Coordination de la Vie de l’Âme | Un support consacré à l’organisation de l’accueil et de l’accompagnement spirituel. | 
+la-coordination-de-la-vie-sociale-et-famille.webp | administration | La Coordination de la Vie sociale et Famille | Un ouvrage consacré à la structuration de la vie communautaire et familiale. | 
+la-coordination-service.webp | administration | La Coordination Service | Un support consacré à l’organisation des services ecclésiastiques. | 
+la-coordination-operation-et-event.webp | administration | La Coordination Opération et Event | Un ouvrage consacré à la coordination des activités et des moyens opérationnels. | 
+la-coordination-des-formations.webp | administration | La Coordination des Formations | Un support consacré à l’organisation des parcours de formation. | 
+cpad-conseil-des-pasteurs-anciens-et-diacres.webp | administration | CPAD, Conseil des Pasteurs, Anciens et Diacres | Manuel de formation et de fonctionnement du Conseil des Pasteurs, Anciens et Diacres. | 
+confession-de-foi.webp | formation | Confession de foi | Un support de présentation des convictions doctrinales. | 
+classe-de-bapteme.webp | formation | Classe de baptême | Un parcours de préparation au baptême. | 
+classe-d-affranchissement.webp | formation | Classe d’affranchissement | Un support de formation consacré à l’affranchissement chrétien. | 
+classe-de-la-delivrance.webp | formation | Classe de la délivrance | Un support d’enseignement sur la délivrance. | 
+classe-des-membres.webp | formation | Classe des membres | Un parcours d’intégration à la vie de l’Église. | 
+classe-de-la-vie-chretienne.webp | formation | Classe de la vie chrétienne | Des repères pour vivre sa foi au quotidien. | 
+les-ouvriers.webp | formation | Les Ouvriers | Une formation destinée à ceux qui s’engagent dans le service. | 
+classe-du-salut.webp | formation | Classe du salut | Une formation sur les fondements du salut. | 
+les-ministres.webp | formation | Les Ministres | Un support de formation des ministres de Dieu. | 
+les-diacres.webp | formation | Les Diacres | Un support consacré au ministère et aux responsabilités des diacres. | 
+les-anciens.webp | formation | Les Anciens | Un support consacré aux responsabilités des anciens. | 
+les-bergers.webp | formation | Les Bergers | Un support consacré à l’accompagnement et aux responsabilités des bergers. | 
+fondement-du-disciple.webp | formation | Fondement du disciple | Un parcours Alliance Academy sur les fondements de la vie du disciple. | 
+faireur-de-disciple-manuel-de-l-enseignant.webp | formation | Faiseur de disciple, Manuel de l’enseignant | Un manuel Alliance Academy pour ceux qui forment des disciples. | 
+la-clinique-de-l-ame.webp | formation | La Clinique de l’Âme | Un support consacré à l’accompagnement de la personne. | 
+ecole-biblique-des-hommes-sacres.webp | formation | École biblique des Hommes Sacrés | Un support de formation biblique destiné aux hommes. | 
+ecole-biblique-des-femmes-sacrees.webp | formation | École biblique des Femmes Sacrées | Un support de formation biblique destiné aux femmes. | 
+ecole-biblique-des-jeunes-sacres.webp | formation | École biblique des Jeunes Sacrés | Un support de formation biblique destiné aux jeunes. | 
+tronc-commun-jln-charte-de-personnalite-et-co.webp | formation | Tronc commun JLN, Charte de personnalité et Code d’éthique | Un cadre de réflexion sur la personnalité, la conduite et la déontologie du serviteur de Dieu. | 

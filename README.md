@@ -11,9 +11,11 @@ Site statique en français. Toutes les pages partagent le même menu, le même p
 | Accueil | `index.html` |
 | Qui sommes-nous (histoire, vision, pasteurs, valeurs) | `qui-sommes-nous.html` |
 | Nos églises | `eglises.html` |
-| Nos œuvres | `oeuvres.html` |
+| Nos centres | `centres.html` |
+| Grands programmes | `programmes.html` |
 | Prédications | `predications.html` |
-| Événements (photos, vidéos, publications) | `evenements.html` |
+| Ressources (toutes les publications, dans `src/donnees/livres.txt`) | `ressources.html` |
+| Galerie (photos des événements et des cultes, publications) | `galerie.html` |
 | Agenda (horaires et dates) | `agenda.html` |
 | Soutenir | `soutenir.html` |
 | Contact (rendez-vous, prière, question) | `contact.html` |
@@ -51,7 +53,7 @@ npm install     # la première fois seulement
 npm run build
 ```
 
-La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`. Le champ `groupe` range la page sous « La mission » ou « Cultes et messages ».
+La compilation s'arrête si un lien interne ne mène nulle part. Pour ajouter une page, créer le fichier dans `src/pages/`, puis l'ajouter au menu dans `src/site.js`. Le champ `groupe` range la page sous « La mission » ou « Programmes ».
 
 Aperçu local : `npx serve site`. Un serveur simple comme `python3 -m http.server` ne connaît pas les adresses sans « .html ».
 

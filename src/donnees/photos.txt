@@ -1,9 +1,9 @@
 # Une photo par ligne : fichier | galerie | légende
 # Le fichier se dépose dans src/public/assets/img/, sans espace ni accent dans son nom. Les photos ne sont jamais recadrées.
-# Galeries : atmo, cultes, alliance, matondo, paris, vernissages. Une ligne vide ou précédée de « # » n'est pas affichée.
-culte-assemblee.jpg | cultes | L’assemblée pendant l’enseignement
-culte-predication.jpg | cultes | La prédication, au Culte des Découvertes
-culte-levi.jpg | cultes | L’Apôtre Levi Kongolo, au Culte des Découvertes
+# Galeries : atmo, alliance, matondo, paris, academique, vernissages, decouvertes, impact, proclamation, trone, nuits, speciaux. Une ligne vide ou précédée de « # » n'est pas affichée.
+culte-assemblee.jpg | decouvertes | L’assemblée pendant l’enseignement
+culte-predication.jpg | decouvertes | La prédication, au Culte des Découvertes
+culte-levi.jpg | decouvertes | L’Apôtre Levi Kongolo, au Culte des Découvertes
 alliance-2026-cloture.jpg | alliance | La clôture du Sommet Alliance 2026
 alliance-2026-orateur.jpg | alliance | Un orateur du Sommet Alliance 2026
 matondo-consecration-groupe.jpg | matondo | Les personnes consacrées, avec leur certificat
@@ -29,3 +29,85 @@ home-library-1.jpg | vernissages | L’Apôtre Levi Kongolo présente Alliance H
 home-library-2.jpg | vernissages | La dédicace, à la sortie officielle d’Alliance Home Library
 home-library-3.jpg | vernissages | L’Apôtre Levi Kongolo dédicace un livre
 home-library-4.jpg | vernissages | Un livre dédicacé
+
+# Galerie de missionjln.org, et images tirées des cultes filmés par la chaîne Terre Sacrée TV
+galerie/atmo-scene.jpg | atmo | La scène d’ATMO
+galerie/atmo-plaine.jpg | atmo | La plaine d’ATMO, la nuit
+galerie/alliance-1.jpg | alliance | Une session du matin, au Sommet Alliance 2026
+galerie/alliance-2.jpg | alliance | La remise d’un certificat, à la clôture du Sommet Alliance 2026
+galerie/alliance-3.jpg | alliance | La remise d’un certificat, à la clôture du Sommet Alliance 2026
+galerie/alliance-4.jpg | alliance | La remise d’un certificat, à la clôture du Sommet Alliance 2026
+galerie/alliance-5.jpg | alliance | Les livres présentés au Sommet Alliance 2026
+galerie/alliance-6.jpg | alliance | Les coffrets Alliance Home Library, au Sommet Alliance 2026
+galerie/alliance-7.jpg | alliance | L’affiche d’Alliance Home Library
+galerie/matondo-1.jpg | matondo | Convention Matondo 2026
+galerie/matondo-2.jpg | matondo | Convention Matondo 2026, jour 3
+galerie/matondo-3.jpg | matondo | Convention Matondo 2026, jour 4
+galerie/matondo-4.jpg | matondo | Convention Matondo 2026
+galerie/academique-1.jpg | academique | Charisma Preacher, tous les participants sur la scène
+galerie/academique-2.jpg | academique | Charisma Preacher, les certificats
+galerie/academique-3.jpg | academique | Charisma Preacher, la remise d’un certificat
+galerie/academique-4.jpg | academique | Charisma Preacher, un participant reçoit son prix
+galerie/academique-5.jpg | academique | La prise de parole, au Culte d’Impact
+galerie/publications-1.jpg | vernissages | L’Apôtre Levi Kongolo, à la sortie officielle d’Alliance Home Library
+galerie/publications-2.jpg | vernissages | La séance de dédicace
+galerie/publications-3.jpg | vernissages | La prière pendant la séance de dédicace
+galerie/publications-4.jpg | vernissages | La séance de dédicace
+galerie/publications-5.jpg | vernissages | La rencontre avec l’auteur
+galerie/publications-6.jpg | vernissages | Une dédicace
+galerie/impact-1.jpg | impact | Culte d’Impact, 25 novembre 2026
+galerie/impact-2.jpg | impact | Culte d’Impact, 28 octobre 2026
+galerie/impact-3.jpg | impact | Culte d’Impact, 21 octobre 2026
+galerie/impact-4.jpg | impact | Culte d’Impact, 11 novembre 2026
+galerie/impact-5.jpg | impact | Culte d’Impact, 16 septembre 2026
+galerie/impact-6.jpg | impact | Culte d’Impact
+galerie/impact-7.jpg | impact | Culte d’Impact, 30 septembre 2026
+galerie/impact-8.jpg | impact | Culte d’Impact, 14 octobre 2026
+galerie/impact-9.jpg | impact | Culte d’Impact, 12 août 2026
+galerie/impact-10.jpg | impact | Culte d’Impact, 9 septembre 2026
+galerie/impact-11.jpg | impact | Culte d’Impact, 19 août 2026
+galerie/impact-12.jpg | impact | Culte d’Impact, 2 décembre 2026
+galerie/decouvertes-1.jpg | decouvertes | Culte des Découvertes, 29 novembre 2026
+galerie/decouvertes-2.jpg | decouvertes | Culte des Découvertes, 21 juin 2026
+galerie/decouvertes-3.jpg | decouvertes | Culte des Découvertes, 6 décembre 2026
+galerie/decouvertes-4.jpg | decouvertes | Culte des Découvertes, 25 octobre 2026
+galerie/decouvertes-5.jpg | decouvertes | Culte des Découvertes, 18 octobre 2026
+galerie/decouvertes-6.jpg | decouvertes | Culte des Découvertes, 2 août 2026
+galerie/decouvertes-7.jpg | decouvertes | Culte des Découvertes, 6 septembre 2026
+galerie/decouvertes-8.jpg | decouvertes | Culte des Découvertes, 5 juillet 2026
+galerie/decouvertes-9.jpg | decouvertes | Culte des Découvertes, 27 décembre 2026
+galerie/proclamation-1.jpg | proclamation | 3 heures de Proclamation, 6 mai 2026
+galerie/proclamation-2.jpg | proclamation | Culte d’Impact, 3 heures de Proclamation, 18 mars 2026
+galerie/proclamation-3.jpg | proclamation | 3 heures de Proclamation, 11 mars 2026
+galerie/proclamation-4.jpg | proclamation | 3 heures de Proclamation, 7 janvier 2026
+galerie/proclamation-5.jpg | proclamation | Spéciale 3 heures de Proclamation, 5 octobre 2025
+galerie/proclamation-6.jpg | proclamation | Culte d’Impact, 3 heures de Proclamation, 4 juin 2025
+galerie/proclamation-7.jpg | proclamation | 3 heures de Proclamation
+galerie/proclamation-8.jpg | proclamation | 3 heures de Proclamation
+galerie/trone-1.jpg | trone | Trône Blanc, 14 juin 2026
+galerie/trone-2.jpg | trone | Trône Blanc, 14 juin 2026
+galerie/trone-3.jpg | trone | Culte des Découvertes, Trône Blanc, 7 septembre 2025
+galerie/trone-4.jpg | trone | Culte des Découvertes, Trône Blanc, 7 septembre 2025
+galerie/trone-5.jpg | trone | Trône Blanc, clôture de la Retraite 30, 22 février 2026
+galerie/trone-6.jpg | trone | Trône Blanc, clôture de la Retraite 30, 22 février 2026
+galerie/nuits-1.jpg | nuits | Nuit des trésors, 23 octobre 2026
+galerie/nuits-2.jpg | nuits | Nuit des réponses, 19 juin 2026
+galerie/nuits-3.jpg | nuits | Nuit des réponses, 19 juin 2026
+galerie/nuits-4.jpg | nuits | Nuit des réponses
+galerie/nuits-5.jpg | nuits | Veillée pascale, 10 avril 2026
+galerie/nuits-6.jpg | nuits | Nuit de la traversée, 31 décembre 2025
+galerie/nuits-7.jpg | nuits | Metamorphoo 2025, Veillée d’Atmosphère (Atmo)
+galerie/nuits-8.jpg | nuits | Metamorphoo 2025, Veillée d’Atmosphère (Atmo)
+galerie/nuits-9.jpg | nuits | Autorité 5, veillée de prière, 13 novembre 2026
+galerie/atmo-direct-1.jpg | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026
+galerie/atmo-direct-2.jpg | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026
+galerie/atmo-direct-3.jpg | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026
+galerie/speciaux-1.jpg | speciaux | Jeunesse Sacrée, 28 mars 2026
+galerie/speciaux-2.jpg | speciaux | Culte des Femmes Sacrées, 20 novembre 2026
+galerie/speciaux-3.jpg | speciaux | Culte de Connexion, 20 septembre 2026
+galerie/speciaux-4.jpg | speciaux | Culte de Connexion, 20 septembre 2026
+galerie/speciaux-5.jpg | speciaux | Culte chanté, spécial adoration, 13 septembre 2026
+galerie/speciaux-6.jpg | speciaux | Culte chanté, spécial adoration, 13 septembre 2026
+galerie/speciaux-7.jpg | speciaux | Dimanche bénédiction, 15 novembre 2026
+galerie/speciaux-8.jpg | speciaux | Soirée des couples, 10 octobre 2026
+galerie/speciaux-9.jpg | speciaux | Culte d’édification, 28 décembre 2025
