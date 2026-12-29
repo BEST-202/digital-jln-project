@@ -32,6 +32,13 @@ Les anciennes adresses en `.html` mènent aux nouvelles. `a-propos.html`, `struc
 - `src/styles/` : le style ([Tailwind CSS](https://tailwindcss.com) 4). Les couleurs, la police, l'en-tête et le pied de page sont dans `commun.css`.
 - `src/public/` : images, police, scripts, `.htaccess` et `robots.txt`, copiés tels quels.
 
+### La page d'accueil
+
+`src/pages/index.html` a son propre style (`src/styles/vitrine.css`) et deux scripts : `accueil.js` (en-tête, sept centres) et `globe.js` (globe des églises). Pour ajouter une église, copier un bouton de la liste : `data-lieu` donne la latitude et la longitude, `data-adresse` l'adresse.
+
+- Textes, adresses, couvertures de livres et photos d'ATMO, d'Alliance et de Matondo : [missionjln.org](https://missionjln.org). Aucune image n'est générée par IA.
+- Image de la Terre : NASA, domaine public. Titres : police Marcellus, licence SIL OFL.
+
 ## Modifier le site
 
 Avec Node.js 20 ou plus récent :
