@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e134b">
 <title>Nos rencontres, Losambo</title>
 <meta name="description" content="Photos et affiches des rencontres de prière de Losambo à Kinshasa : 25 février 2023, 27 janvier 2023 et 18 décembre 2022.">
 <meta property="og:type" content="website">
@@ -12,35 +13,40 @@
 <meta property="og:description" content="Photos et affiches des rencontres de prière de Losambo à Kinshasa : 25 février 2023, 27 janvier 2023 et 18 décembre 2022.">
 <link rel="icon" href="assets/img/icone.png">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
+  <a class="marque" href="./"><img src="assets/img/losambo-blanc.webp" alt="Losambo, structure de prière en faveur de la nation, accueil" width="702" height="240"><img src="assets/img/losambo.webp" alt="" width="702" height="240"></a>
   <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" popover aria-label="Pages du site">
     <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
-    <a style="--i:0" href="./">Accueil</a>
-    <a style="--i:1" href="mission">Qui sommes-nous</a>
-    <a style="--i:2" href="activites" aria-current="page">Rencontres</a>
-    <a style="--i:3" href="prier">Prier</a>
-    <a style="--i:4" class="etiquette" href="contact">Contact</a>
-    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
+    <a style="--i:0" href="mission">Qui sommes-nous</a>
+    <a style="--i:1" href="activites" aria-current="page">Nos rencontres</a>
+    <a style="--i:2" href="prier">Prier</a>
+    <a style="--i:3" href="prier#livres">Livres</a>
+    <a style="--i:4" class="bouton" href="contact">Contact</a>
   </nav>
 </header>
 <main id="contenu">
-<section class="tete"><h1>Nos rencontres</h1></section>
-<section class="moment" id="fevrier" style="padding-top:0">
-  <p class="date"><b>Samedi 25</b> février 2023, 12h à 15h</p>
-  <h2>Losambo pona RDC</h2>
-  <div style="max-width:44rem"><div class="photos">
+<section class="tete">
+  <img src="assets/img/nation-8.webp" alt="Un intercesseur chante au micro et lève le drapeau de la RDC" width="960" height="640" style="object-position:42% 35%" fetchpriority="high">
+  <div><h1>Nos rencontres</h1><nav class="sauts" aria-label="Rencontres de la page"><a href="#fevrier">25 février 2023</a><a href="#janvier">27 janvier 2023</a><a href="#ronde">18 décembre 2022</a><a href="#equipe">L’équipe</a></nav></div>
+</section>
+<section class="bloc duo" id="fevrier">
+  <div class="mots">
+    <p class="date"><b>Samedi 25</b> février 2023, 12h à 15h</p>
+    <h2>Losambo pona RDC</h2>
+  </div>
+  <div class="photos">
     <a class="h" href="assets/img/affiche-jy-serai.webp"><img src="assets/img/affiche-jy-serai.webp" alt="Affiche : J’y serai, et vous ? Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="768" height="960" loading="lazy"></a>
     <a class="h" href="assets/img/affiche-25-fevrier.webp"><img src="assets/img/affiche-25-fevrier.webp" alt="Affiche : Losambo pona RDC, samedi 25 février 2023, de 12h à 15h" width="750" height="937" loading="lazy"></a>
-  </div></div>
+  </div>
 </section>
-<section class="moment" id="janvier">
+<section class="bloc gris" id="janvier">
   <p class="date"><b>Vendredi 27</b> janvier 2023, 17h à 19h</p>
   <h2>Prière pour la nation</h2>
   <div class="photos">
@@ -54,8 +60,8 @@
     <a href="assets/img/nation-1.webp"><img src="assets/img/nation-1.webp" alt="Un intercesseur prie au micro à côté du drapeau" width="960" height="640" loading="lazy"></a>
   </div>
 </section>
-<section class="bloc nuit"><p class="verset allumer">Nous proclamons Jésus-Christ, Roi de notre nation, <em>la République Démocratique du Congo</em>.</p></section>
-<section class="moment" id="ronde">
+<section class="bloc centre sombre"><p class="verset allumer">Nous proclamons Jésus-Christ, Roi de notre nation, <em>la République Démocratique du Congo</em>.</p></section>
+<section class="bloc" id="ronde">
   <p class="date"><b>Dimanche 18</b> décembre 2022</p>
   <h2>Ronde de prière dans Kinshasa</h2>
   <p>En bus, de rue en rue, pour présenter à Dieu la population et les institutions du pays.</p>
@@ -69,7 +75,7 @@
     <a href="assets/img/ronde-7.webp"><img src="assets/img/ronde-7.webp" alt="Un intercesseur lit debout dans le bus" width="960" height="640" loading="lazy"></a>
   </div>
 </section>
-<section class="moment" style="padding-bottom:6rem">
+<section class="bloc gris" id="equipe">
   <h2>L’équipe</h2>
   <div class="photos">
     <a href="assets/img/assemblee-1.webp"><img src="assets/img/assemblee-1.webp" alt="Des membres de Losambo, mains levées, dans une grande assemblée" width="960" height="640" loading="lazy"></a>
@@ -78,14 +84,24 @@
     <a href="assets/img/equipe-2.webp"><img src="assets/img/equipe-2.webp" alt="L’équipe de Losambo devant sa bannière, drapeaux à la main" width="960" height="640" loading="lazy"></a>
     <a href="assets/img/equipe-3.webp"><img src="assets/img/equipe-3.webp" alt="Trois femmes de l’équipe tiennent des drapeaux de la RDC" width="960" height="640" loading="lazy"></a>
   </div>
-  <p style="margin-top:2rem"><a class="lien" href="https://www.facebook.com/profile.php?id=100087900603824">Suivre Losambo sur Facebook</a></p>
+  <p><a class="lien" href="https://www.facebook.com/profile.php?id=100087900603824">Suivre Losambo sur Facebook<svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</section>
+<section class="venir">
+  <img src="assets/img/assemblee-2.webp" alt="Des membres de Losambo debout pendant la louange, avec un petit drapeau" width="960" height="640" style="object-position:50% 30%" loading="lazy">
+  <div>
+    <h2>Venez prier avec nous</h2>
+    <p>9 avenue Colonel Mpia, quartier Joli Parc<br>Arrêt Saint-Luc, Ngaliema, Kinshasa</p>
+    <div class="boutons"><a class="bouton" href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20prier%20avec%20Losambo.">Écrire sur WhatsApp</a><a class="bouton verre" href="tel:+243823067344">Appeler</a></div>
+  </div>
 </section>
 </main>
 <footer class="pied">
-  <div>
-    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
-    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
+  <div class="colonnes">
+    <div><img src="assets/img/losambo-blanc.webp" alt="Losambo" width="702" height="240" loading="lazy"><p>Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p></div>
+    <nav aria-label="Plan du site"><h2>Losambo</h2><a href="mission">Qui sommes-nous</a><a href="activites">Nos rencontres</a><a href="prier">Prier pour la nation</a><a href="prier#livres">Nos livres</a></nav>
+    <nav aria-label="Nous joindre"><h2>Nous joindre</h2><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a><a href="contact">Adresse</a></nav>
   </div>
+  <i class="drapeau"></i>
 </footer>
 <script src="assets/js/animations.js"></script>
 </body>

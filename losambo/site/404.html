@@ -3,39 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e134b">
 <title>Page introuvable, Losambo</title>
 <meta name="description" content="Cette page n’existe pas.">
 <link rel="icon" href="/assets/img/icone.png">
 <link rel="apple-touch-icon" href="/assets/img/icone.png">
+<link rel="preload" href="/assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <a href="/"><img src="/assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
+  <a class="marque" href="/"><img src="/assets/img/losambo-blanc.webp" alt="Losambo, structure de prière en faveur de la nation, accueil" width="702" height="240"><img src="/assets/img/losambo.webp" alt="" width="702" height="240"></a>
   <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" popover aria-label="Pages du site">
     <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
-    <a style="--i:0" href="/">Accueil</a>
-    <a style="--i:1" href="/mission">Qui sommes-nous</a>
-    <a style="--i:2" href="/activites">Rencontres</a>
-    <a style="--i:3" href="/prier">Prier</a>
-    <a style="--i:4" class="etiquette" href="/contact">Contact</a>
-    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
+    <a style="--i:0" href="/mission">Qui sommes-nous</a>
+    <a style="--i:1" href="/activites">Nos rencontres</a>
+    <a style="--i:2" href="/prier">Prier</a>
+    <a style="--i:3" href="/prier#livres">Livres</a>
+    <a style="--i:4" class="bouton" href="/contact">Contact</a>
   </nav>
 </header>
 <main id="contenu">
-<section class="tete" style="padding-bottom:8rem">
-  <h1>Cette page n’existe pas</h1>
-  <p><a class="lien" href="/">Retour à l’accueil</a></p>
+<section class="tete">
+  <img src="/assets/img/equipe.webp" alt="L’équipe de Losambo tient un grand drapeau de la RDC" width="960" height="640" style="object-position:50% 45%" fetchpriority="high">
+  <div><h1>Cette page n’existe pas</h1><div class="boutons"><a class="bouton" href="/">Retour à l’accueil</a></div></div>
 </section>
 </main>
 <footer class="pied">
-  <div>
-    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
-    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
+  <div class="colonnes">
+    <div><img src="/assets/img/losambo-blanc.webp" alt="Losambo" width="702" height="240" loading="lazy"><p>Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p></div>
+    <nav aria-label="Plan du site"><h2>Losambo</h2><a href="/mission">Qui sommes-nous</a><a href="/activites">Nos rencontres</a><a href="/prier">Prier pour la nation</a><a href="/prier#livres">Nos livres</a></nav>
+    <nav aria-label="Nous joindre"><h2>Nous joindre</h2><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a><a href="/contact">Adresse</a></nav>
   </div>
+  <i class="drapeau"></i>
 </footer>
 <script src="/assets/js/animations.js"></script>
 </body>

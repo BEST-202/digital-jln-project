@@ -15,13 +15,15 @@ L'en-tête et le pied de page sont répétés dans chaque fichier : un changemen
 
 ## Parti pris
 
-Le site montre les documents de Losambo tels qu'ils sont : affiches, photos entières, publications et document de vision. L'étiquette jaune des dates vient de l'affiche du 27 janvier 2023. Peu de texte à l'écran : le détail s'ouvre à la demande. Ne pas ajouter de slogan ni d'activité que Losambo n'a pas annoncés.
+Le niveau et la présentation suivent `missionjln.org` et le nouveau style de `jlnmission.org` : photos pleine largeur, en-tête transparent, grands titres en Marcellus, boutons arrondis, coins doux, invitation finale. Losambo garde son identité : le bleu de son logo, le jaune du drapeau, l'étiquette de date de l'affiche du 27 janvier 2023, ses photos et ses mots. Ne pas ajouter de slogan ni d'activité que Losambo n'a pas annoncés.
+
+Parcours : quatre accès sur l'ouverture, des raccourcis en haut des pages longues, et des liens WhatsApp dont le message est déjà écrit (prier, commander un livre précis, poser une question).
 
 ## Animations
 
-- Ouverture : quatre photos se succèdent toutes les six secondes, avec un bouton pour arrêter.
+- Ouverture : une photo par accès, toutes les six secondes ou au survol, avec un bouton pour arrêter.
 - Verset et objectifs (`allumer`) : les mots s'éclairent quand on descend.
-- Bande de photos : elle avance avec le défilement de la page.
+- Rencontres de l'accueil : les panneaux se recouvrent au défilement.
 - Titres et photos se dévoilent à l'arrivée ; une photo touchée s'agrandit.
 - Si l'appareil demande moins d'animations, tout reste immobile.
 
@@ -44,6 +46,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 - La page Facebook et une bannière renvoient à `losambo.com`. Le 29 décembre 2026, cette adresse présente une application de prière sans mention de JLN. Le site n'y renvoie donc pas.
 - La publication Facebook cite « 1 Rois 8.5 » ; le texte est celui de 1 Rois 8.50, corrigé sur le site.
+- Les couvertures en volume et les livres « 1000 prières pour la RDC » et « Prières pour l'intégrité territoriale » viennent de la rubrique « nation » des ressources de `missionjln.org`. Le volume de « 40 thèmes » est monté à partir de sa vraie couverture.
 - La vidéo Facebook du 27 janvier 2023 n'est plus accessible au public.
 
 ## À compléter avec l'équipe

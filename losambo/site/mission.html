@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e134b">
 <title>Qui sommes-nous, Losambo</title>
 <meta name="description" content="Objectifs, postes de prière et projets de Losambo, structure d’intercession nationale pour la RDC.">
 <meta property="og:type" content="website">
@@ -12,31 +13,30 @@
 <meta property="og:description" content="Objectifs, postes de prière et projets de Losambo, structure d’intercession nationale pour la RDC.">
 <link rel="icon" href="assets/img/icone.png">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
+  <a class="marque" href="./"><img src="assets/img/losambo-blanc.webp" alt="Losambo, structure de prière en faveur de la nation, accueil" width="702" height="240"><img src="assets/img/losambo.webp" alt="" width="702" height="240"></a>
   <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" popover aria-label="Pages du site">
     <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
-    <a style="--i:0" href="./">Accueil</a>
-    <a style="--i:1" href="mission" aria-current="page">Qui sommes-nous</a>
-    <a style="--i:2" href="activites">Rencontres</a>
-    <a style="--i:3" href="prier">Prier</a>
-    <a style="--i:4" class="etiquette" href="contact">Contact</a>
-    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
+    <a style="--i:0" href="mission" aria-current="page">Qui sommes-nous</a>
+    <a style="--i:1" href="activites">Nos rencontres</a>
+    <a style="--i:2" href="prier">Prier</a>
+    <a style="--i:3" href="prier#livres">Livres</a>
+    <a style="--i:4" class="bouton" href="contact">Contact</a>
   </nav>
 </header>
 <main id="contenu">
 <section class="tete">
-  <h1>Qui sommes-nous</h1>
-  <p>Des chrétiens de différentes églises, réunis sous un même fardeau&nbsp;: prier pour la nation et ses institutions.</p>
+  <img src="assets/img/equipe.webp" alt="L’équipe de Losambo tient un grand drapeau de la RDC" width="960" height="640" style="object-position:50% 68%" fetchpriority="high">
+  <div><h1>Qui <span class="uni">sommes-nous</span></h1><p>Des chrétiens de différentes églises, réunis sous un même fardeau&nbsp;: prier pour la nation et ses institutions.</p></div>
 </section>
-<img class="pleine" src="assets/img/equipe-banniere.webp" alt="L’équipe de Losambo debout autour de sa bannière" width="960" height="640">
-<section class="bloc nuit">
+<section class="bloc">
   <h2>Nos objectifs</h2>
   <ul class="buts allumer">
     <li>Une armée de prière active dans chaque province</li>
@@ -46,29 +46,44 @@
     <li>La RDC réconciliée avec sa vocation divine</li>
   </ul>
 </section>
-<section class="bloc">
+<section class="bloc sombre">
   <h2>Quatre postes de prière</h2>
-  <div class="postes">
-    <div><h3>Rue</h3><p>Avec les habitants, sur les places publiques</p></div>
-    <div><h3>Néhémie</h3><p>Avec les autorités locales</p></div>
-    <div><h3>David</h3><p>Pour et avec le président de la République</p></div>
-    <div><h3>Joseph</h3><p>Avec les étrangers sur le sol congolais</p></div>
+  <dl class="postes">
+    <div><dt>Rue</dt><dd>Avec les habitants, sur les places publiques</dd></div>
+    <div><dt>Néhémie</dt><dd>Avec les autorités locales</dd></div>
+    <div><dt>David</dt><dd>Pour et avec le président de la République</dd></div>
+    <div><dt>Joseph</dt><dd>Avec les étrangers sur le sol congolais</dd></div>
+  </dl>
+</section>
+<section class="bloc duo haute">
+  <div class="cadre"><img src="assets/img/ronde-4.webp" alt="Une femme prie dans le bus, la main levée" width="768" height="960" loading="lazy"></div>
+  <div>
+    <h2>Nos moyens</h2>
+    <div class="plis">
+      <details name="moyens" open><summary>Les rondes de prière</summary><p>Des équipes circulent dans les quartiers et les communes pour prier, bénir, et motiver le peuple à présenter ses requêtes à Dieu.</p></details>
+      <details name="moyens"><summary>Les maisons de prière</summary><p>Des lieux permanents dans chaque district, pour former les intercesseurs.</p></details>
+      <details name="moyens"><summary>Le culte de la nation</summary><p>Un rassemblement national de louange, d’intercession et de proclamation pour bénir le pays et ses dirigeants.</p></details>
+      <details name="moyens"><summary>La radio Losambo</summary><p>Un média d’intercession 24h/24, avec l’émission «&nbsp;Ligne 24&nbsp;».</p></details>
+      <details name="moyens"><summary>La cité de retraite Losambo</summary><p>Un domaine dédié à la prière, au repos spirituel et à la formation, avec un complexe scolaire secondaire et universitaire.</p></details>
+    </div>
   </div>
 </section>
-<section class="bloc" style="padding-top:0">
-  <h2 style="margin-bottom:2rem">Nos moyens</h2>
-  <details><summary>Les rondes de prière</summary><p>Des équipes circulent dans les quartiers et les communes pour prier, bénir, et motiver le peuple à présenter ses requêtes à Dieu.</p></details>
-  <details><summary>Les maisons de prière</summary><p>Des lieux permanents dans chaque district, pour former les intercesseurs.</p></details>
-  <details><summary>Le culte de la nation</summary><p>Un rassemblement national de louange, d’intercession et de proclamation pour bénir le pays et ses dirigeants.</p></details>
-  <details><summary>La radio Losambo</summary><p>Un média d’intercession 24h/24, avec l’émission «&nbsp;Ligne 24&nbsp;».</p></details>
-  <details><summary>La cité de retraite Losambo</summary><p>Un domaine dédié à la prière, au repos spirituel et à la formation, avec un complexe scolaire secondaire et universitaire.</p></details>
+<section class="venir">
+  <img src="assets/img/assemblee-2.webp" alt="Des membres de Losambo debout pendant la louange, avec un petit drapeau" width="960" height="640" style="object-position:50% 30%" loading="lazy">
+  <div>
+    <h2>Venez prier avec nous</h2>
+    <p>9 avenue Colonel Mpia, quartier Joli Parc<br>Arrêt Saint-Luc, Ngaliema, Kinshasa</p>
+    <div class="boutons"><a class="bouton" href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20prier%20avec%20Losambo.">Écrire sur WhatsApp</a><a class="bouton verre" href="tel:+243823067344">Appeler</a></div>
+  </div>
 </section>
 </main>
 <footer class="pied">
-  <div>
-    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
-    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
+  <div class="colonnes">
+    <div><img src="assets/img/losambo-blanc.webp" alt="Losambo" width="702" height="240" loading="lazy"><p>Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p></div>
+    <nav aria-label="Plan du site"><h2>Losambo</h2><a href="mission">Qui sommes-nous</a><a href="activites">Nos rencontres</a><a href="prier">Prier pour la nation</a><a href="prier#livres">Nos livres</a></nav>
+    <nav aria-label="Nous joindre"><h2>Nous joindre</h2><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a><a href="contact">Adresse</a></nav>
   </div>
+  <i class="drapeau"></i>
 </footer>
 <script src="assets/js/animations.js"></script>
 </body>

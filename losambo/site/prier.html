@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e134b">
 <title>Prier pour la nation, Losambo</title>
 <meta name="description" content="La Bible pour la RDC, les livres et les messages de Losambo pour prier en faveur de la République Démocratique du Congo.">
 <meta property="og:type" content="website">
@@ -12,60 +13,76 @@
 <meta property="og:description" content="La Bible pour la RDC, les livres et les messages de Losambo pour prier en faveur de la République Démocratique du Congo.">
 <link rel="icon" href="assets/img/icone.png">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <a href="./"><img src="assets/img/losambo.webp" alt="Losambo, structure de prière en faveur de la nation" width="936" height="321"></a>
+  <a class="marque" href="./"><img src="assets/img/losambo-blanc.webp" alt="Losambo, structure de prière en faveur de la nation, accueil" width="702" height="240"><img src="assets/img/losambo.webp" alt="" width="702" height="240"></a>
   <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" popover aria-label="Pages du site">
     <button type="button" class="fermer" popovertarget="menu" popovertargetaction="hide">Fermer</button>
-    <a style="--i:0" href="./">Accueil</a>
-    <a style="--i:1" href="mission">Qui sommes-nous</a>
-    <a style="--i:2" href="activites">Rencontres</a>
-    <a style="--i:3" href="prier" aria-current="page">Prier</a>
-    <a style="--i:4" class="etiquette" href="contact">Contact</a>
-    <div class="menu-pied" style="--i:6"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a></div>
+    <a style="--i:0" href="mission">Qui sommes-nous</a>
+    <a style="--i:1" href="activites">Nos rencontres</a>
+    <a style="--i:2" href="prier" aria-current="page">Prier</a>
+    <a style="--i:3" href="prier#livres">Livres</a>
+    <a style="--i:4" class="bouton" href="contact">Contact</a>
   </nav>
 </header>
 <main id="contenu">
 <section class="tete">
-  <h1>Prier pour la nation</h1>
-  <p>Un devoir et une grande responsabilité pour tout Congolais.</p>
+  <img src="assets/img/assemblee-1.webp" alt="Des membres de Losambo, mains levées, dans une grande assemblée" width="960" height="640" style="object-position:55% 62%" fetchpriority="high">
+  <div><h1>Prier pour la nation</h1><p>Un devoir et une grande responsabilité pour tout Congolais.</p><nav class="sauts" aria-label="Parties de la page"><a href="#versets">La Bible pour la RDC</a><a href="#livres">Les livres</a><a href="#messages">Nos messages</a></nav></div>
 </section>
-<section class="bloc nuit">
+<section class="bloc" id="versets">
   <h2>La Bible pour la RDC</h2>
   <div class="versets" tabindex="0" role="region" aria-label="Versets">
-    <blockquote><cite>2 Chroniques 7.14</cite>Si la République Démocratique du Congo sur qui est invoqué mon nom s’humilie, prie, et cherche ma face, et si elle se détourne de ses mauvaises voies, je l’exaucerai des cieux, je lui pardonnerai son péché, et je guérirai son pays.</blockquote>
-    <blockquote><cite>Exode 33.19</cite>Je ferai passer devant la RDC toute ma bonté, et je proclamerai devant elle le nom de l’Éternel.</blockquote>
-    <blockquote><cite>1 Rois 8.50</cite>Pardonne à ton peuple, la RDC, ses péchés et toutes ses transgressions contre toi.</blockquote>
-    <blockquote><cite>1 Jean 5.14</cite>Nous avons auprès de lui cette assurance, que si nous demandons quelque chose selon sa volonté, il nous écoute.</blockquote>
+    <blockquote>Si la République Démocratique du Congo sur qui est invoqué mon nom s’humilie, prie, et cherche ma face, et si elle se détourne de ses mauvaises voies, je l’exaucerai des cieux, je lui pardonnerai son péché, et je guérirai son pays.<cite>2 Chroniques 7.14</cite></blockquote>
+    <blockquote>Je ferai passer devant la RDC toute ma bonté, et je proclamerai devant elle le nom de l’Éternel.<cite>Exode 33.19</cite></blockquote>
+    <blockquote>Pardonne à ton peuple, la RDC, ses péchés et toutes ses transgressions contre toi.<cite>1 Rois 8.50</cite></blockquote>
+    <blockquote>Nous avons auprès de lui cette assurance, que si nous demandons quelque chose selon sa volonté, il nous écoute.<cite>1 Jean 5.14</cite></blockquote>
   </div>
 </section>
-<section class="bloc">
-  <h2>Trois livres pour mieux intercéder</h2>
-  <div class="livres">
-    <div><img src="assets/img/couverture-40-themes.webp" alt="Couverture du livre 40 thèmes de prière pour une nation" width="440" height="630" loading="lazy"><h3>40 thèmes de prière pour une nation</h3></div>
-    <div><img src="assets/img/couverture-ministere.webp" alt="Couverture du livre Le ministère de la prière dans le développement d’une nation" width="440" height="630" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3></div>
-    <div><img src="assets/img/couverture-recueil.webp" alt="Couverture du Recueil de prières pour la nation" width="440" height="630" loading="lazy"><h3>Recueil de prières pour la nation</h3></div>
-  </div>
-  <a class="lien" href="contact">Demander un livre</a>
+<section class="bloc gris" id="livres">
+  <h2>Des livres pour mieux intercéder</h2>
+  <ul class="livres">
+    <li><a href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20commander%20le%20livre%20%C2%AB%2040%20th%C3%A8mes%20de%20pri%C3%A8re%20pour%20une%20nation%20%C2%BB."><img src="assets/img/livre-40-themes.webp" alt="" width="372" height="594" loading="lazy"><h3>40 thèmes de prière pour une nation</h3><span>Commander</span></a></li>
+    <li><a href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20commander%20le%20livre%20%C2%AB%20Recueil%20de%20pri%C3%A8res%20pour%20la%20nation%20%C2%BB."><img src="assets/img/livre-recueil.webp" alt="" width="372" height="594" loading="lazy"><h3>Recueil de prières pour la nation</h3><span>Commander</span></a></li>
+    <li><a href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20commander%20le%20livre%20%C2%AB%20Le%20minist%C3%A8re%20de%20la%20pri%C3%A8re%20dans%20le%20d%C3%A9veloppement%20d%E2%80%99une%20nation%20%C2%BB."><img src="assets/img/livre-ministere.webp" alt="" width="372" height="594" loading="lazy"><h3>Le ministère de la prière dans le développement d’une nation</h3><span>Commander</span></a></li>
+    <li><a href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20commander%20le%20livre%20%C2%AB%201000%20pri%C3%A8res%20pour%20la%20RDC%20%C2%BB."><img src="assets/img/livre-1000.webp" alt="" width="372" height="598" loading="lazy"><h3>1000 prières pour la RDC</h3><span>Commander</span></a></li>
+    <li><a href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20commander%20le%20livre%20%C2%AB%20Pri%C3%A8res%20pour%20l%E2%80%99int%C3%A9grit%C3%A9%20territoriale%20%C2%BB."><img src="assets/img/livre-integrite.webp" alt="" width="372" height="596" loading="lazy"><h3>Prières pour l’intégrité territoriale</h3><span>Commander</span></a></li>
+  </ul>
 </section>
-<section class="bloc" style="padding-top:0">
-  <h2 style="margin-bottom:2rem">Nos messages</h2>
-  <details><summary>Travaillons également pour les intérêts de la nation</summary><p>Tant que nos intérêts personnels seront toujours privilégiés et tant que les intérêts de la nation seront bafoués, cette nation ne va pas se développer.</p><p>Notre Dieu a une volonté pour cette nation. Alors découvrons cette volonté afin d’agir selon elle.</p><p class="quand">18 septembre 2023</p></details>
-  <details><summary>Intercéder pour chaque famille de cette nation</summary><p>Pour garantir l’avenir d’une nation, il faudrait mieux investir dans chaque famille de cette nation, tout en garantissant une bonne éducation, une bonne instruction et le vrai évangile. La famille est le tout premier milieu éducatif.</p><p class="quand">15 juin 2023</p></details>
-  <details><summary>Le vrai réveil spirituel</summary><p>La prise de conscience, le changement de mentalité, la transformation de notre esprit, le renouvellement de l’intelligence. Notre nation en a besoin dans tous les secteurs et dans tous les domaines.</p><p class="quand">25 mai 2023</p></details>
-  <details><summary>Notre tribu&nbsp;: RDC</summary><p>Notre pays&nbsp;: RDC. Notre province&nbsp;: RDC. Notre tribu&nbsp;: RDC. Notre ethnie&nbsp;: RDC. Notre village&nbsp;: RDC.</p><p class="quand">31 décembre 2022</p></details>
+<section class="bloc duo haute" id="messages">
+  <div class="cadre"><img src="assets/img/nation-7.webp" alt="Une femme de l’équipe prie les yeux fermés" width="768" height="960" loading="lazy"></div>
+  <div>
+    <h2>Nos messages</h2>
+    <div class="plis">
+      <details name="messages" open><summary>Travaillons également pour les intérêts de la nation</summary><p>Tant que nos intérêts personnels seront toujours privilégiés et tant que les intérêts de la nation seront bafoués, cette nation ne va pas se développer.</p><p>Notre Dieu a une volonté pour cette nation. Alors découvrons cette volonté afin d’agir selon elle.</p><p class="quand">18 septembre 2023</p></details>
+      <details name="messages"><summary>Intercéder pour chaque famille de cette nation</summary><p>Pour garantir l’avenir d’une nation, il faudrait mieux investir dans chaque famille de cette nation, tout en garantissant une bonne éducation, une bonne instruction et le vrai évangile. La famille est le tout premier milieu éducatif.</p><p class="quand">15 juin 2023</p></details>
+      <details name="messages"><summary>Le vrai réveil spirituel</summary><p>La prise de conscience, le changement de mentalité, la transformation de notre esprit, le renouvellement de l’intelligence. Notre nation en a besoin dans tous les secteurs et dans tous les domaines.</p><p class="quand">25 mai 2023</p></details>
+      <details name="messages"><summary>Notre tribu&nbsp;: RDC</summary><p>Notre pays&nbsp;: RDC. Notre province&nbsp;: RDC. Notre tribu&nbsp;: RDC. Notre ethnie&nbsp;: RDC. Notre village&nbsp;: RDC.</p><p class="quand">31 décembre 2022</p></details>
+    </div>
+  </div>
+</section>
+<section class="venir">
+  <img src="assets/img/assemblee-2.webp" alt="Des membres de Losambo debout pendant la louange, avec un petit drapeau" width="960" height="640" style="object-position:50% 30%" loading="lazy">
+  <div>
+    <h2>Venez prier avec nous</h2>
+    <p>9 avenue Colonel Mpia, quartier Joli Parc<br>Arrêt Saint-Luc, Ngaliema, Kinshasa</p>
+    <div class="boutons"><a class="bouton" href="https://wa.me/243823067344?text=Bonjour%2C%20je%20voudrais%20prier%20avec%20Losambo.">Écrire sur WhatsApp</a><a class="bouton verre" href="tel:+243823067344">Appeler</a></div>
+  </div>
 </section>
 </main>
 <footer class="pied">
-  <div>
-    <p>Losambo, un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p>
-    <nav aria-label="Nous joindre"><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a></nav>
+  <div class="colonnes">
+    <div><img src="assets/img/losambo-blanc.webp" alt="Losambo" width="702" height="240" loading="lazy"><p>Un projet de la <a href="https://www.jlnmission.org/">Mission Jésus Lumière des Nations</a></p></div>
+    <nav aria-label="Plan du site"><h2>Losambo</h2><a href="mission">Qui sommes-nous</a><a href="activites">Nos rencontres</a><a href="prier">Prier pour la nation</a><a href="prier#livres">Nos livres</a></nav>
+    <nav aria-label="Nous joindre"><h2>Nous joindre</h2><a href="tel:+243823067344">+243&nbsp;823&nbsp;067&nbsp;344</a><a href="https://wa.me/243823067344">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100087900603824">Facebook</a><a href="contact">Adresse</a></nav>
   </div>
+  <i class="drapeau"></i>
 </footer>
 <script src="assets/js/animations.js"></script>
 </body>

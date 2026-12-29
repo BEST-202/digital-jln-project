@@ -5,24 +5,33 @@
   const tous = (s, d = document) => [...d.querySelectorAll(s)];
   const haut = document.querySelector('.haut');
 
-  // Ouverture : une photo toutes les six secondes, avec un bouton pour arrêter.
+  // Ouverture : quatre photos, une par accès rapide. Elles se succèdent toutes les
+  // six secondes ; survoler ou atteindre un accès montre la sienne. Un bouton arrête tout.
   const ouverture = document.querySelector('.ouverture');
-  const vues = tous('.vues img');
-  if (vues.length > 1 && !calme) {
+  if (ouverture && !calme) {
+    const vues = tous('.vues img'), acces = tous('.acces a');
     const pause = ouverture.querySelector('.pause');
-    let n = 0, minuterie;
-    const suivante = () => {
-      vues[n].classList.remove('vue');
-      n = (n + 1) % vues.length;
-      vues[n].classList.add('vue');
+    let n = 0, minuterie, fige = false;
+    const montrer = i => {
+      for (const [liste, classe] of [[vues, 'vue'], [acces, 'la']]) {
+        liste[n].classList.remove(classe);
+        liste[i].classList.add(classe);
+      }
+      n = i;
     };
-    const lancer = () => { minuterie = setInterval(suivante, 6000); };
+    const lancer = () => {
+      clearInterval(minuterie);
+      if (!fige) minuterie = setInterval(() => montrer((n + 1) % vues.length), 6000);
+    };
     vues.forEach(v => { v.loading = 'eager'; });
+    acces.forEach((a, i) => {
+      for (const e of ['pointerenter', 'focus']) a.addEventListener(e, () => { if (i !== n) { montrer(i); lancer(); } });
+    });
     pause.hidden = false;
     pause.addEventListener('click', () => {
-      const fige = ouverture.classList.toggle('fige');
+      fige = ouverture.classList.toggle('fige');
       pause.textContent = fige ? 'Reprendre le défilé' : 'Arrêter le défilé';
-      if (fige) clearInterval(minuterie); else lancer();
+      lancer();
     });
     lancer();
   }
@@ -42,7 +51,6 @@
     }
     return [bloc, tous('.mot', bloc)];
   });
-  const bandes = calme ? [] : tous('.bande');
 
   let prevu = false;
   function suivre() {
@@ -52,10 +60,6 @@
       const r = bloc.getBoundingClientRect();
       const part = (innerHeight * .88 - r.top) / (r.height + innerHeight * .3);
       mots.forEach((m, i) => m.classList.toggle('vu', part > i / mots.length));
-    }
-    for (const b of bandes) {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))).toFixed(4));
     }
   }
   addEventListener('scroll', () => { if (!prevu) { prevu = true; requestAnimationFrame(suivre); } }, { passive: true });
@@ -72,10 +76,10 @@
         target.classList.remove('cache');
       }
     }, { rootMargin: '0px 0px -8%' });
-    for (const e of tous('main h2, .rencontres > *, .livres > *, .postes > *, .photos > *, main details, .pleine, .affiches > *')) {
+    for (const e of tous('main .bloc h2, .cadre, .livres > *, .postes > *, .buts > *, .photos > *, .versets > *, .plis, .choix, .fiche')) {
       if (e.getBoundingClientRect().top < innerHeight) continue;
       const rang = [...e.parentElement.children].indexOf(e);
-      e.style.setProperty('--d', `${e.matches('h2, .pleine') ? 0 : rang % 4 * .09}s`);
+      e.style.setProperty('--d', `${e.matches('h2, .cadre, .buts > *') ? 0 : rang % 4 * .09}s`);
       e.classList.add('cache');
       guetteur.observe(e);
     }
