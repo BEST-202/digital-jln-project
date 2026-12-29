@@ -18,6 +18,7 @@ corps: data-onglet="rendez-vous"
       <li data-onglet="rendez-vous"><a href="#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></span></a></li>
       <li data-onglet="priere"><a href="#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><span><span class="long">Demander une prière</span><span class="court">Prière</span></span></a></li>
       <li data-onglet="question"><a href="#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><span><span class="long">Poser une question</span><span class="court">Question</span></span></a></li>
+      <li data-onglet="intervention"><a href="#intervention"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><span><span class="long">Solliciter une intervention</span><span class="court">Intervention</span></span></a></li>
     </ul>
   </nav>
 </div>
@@ -124,7 +125,7 @@ corps: data-onglet="rendez-vous"
   </section>
 
   <section id="question" data-onglet="question">
-    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres. Aucune question n’est trop simple.</p></div></div>
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos centres. Aucune question n’est trop simple.</p></div></div>
     <form action="https://wa.me/243999964995" data-titre="Question">
       <div class="fiche">
         <label class="large">Votre question<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></span></label>
@@ -132,6 +133,27 @@ corps: data-onglet="rendez-vous"
         <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
       </div>
       <button><svg class="ic" aria-hidden="true"><use href="#i-comment-dots"/></svg>Préparer ma question</button>
+    </form>
+  </section>
+
+  <section id="intervention" data-onglet="intervention">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><div><h2>Solliciter une intervention</h2><p>Vous êtes une église ou une institution&nbsp;? Invitez l’Apôtre Levi Kongolo pour une conférence ou une formation.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Demande d’intervention">
+      <div class="fiche">
+        <label>Votre église ou institution<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-church"/></svg><input id="int-inst" name="Église ou institution" data-erreur="Écrivez le nom de votre église ou institution." autocomplete="organization" maxlength="100" required></span></label>
+        <label>Votre nom<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="int-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></span></label>
+        <label>Ville et pays<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><input id="int-ville" name="Ville et pays" data-erreur="Écrivez votre ville et votre pays." maxlength="80" required></span></label>
+        <label><span>Date ou période <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><input id="int-date" name="Date ou période" maxlength="80"></span></label>
+        <fieldset class="large segments" style="--c2:3">
+          <legend>Votre demande</legend>
+          <label><input type="radio" id="int-type-1" name="Demande" value="Conférence" checked><span>Conférence</span></label>
+          <label><input type="radio" id="int-type-2" name="Demande" value="Formation"><span>Formation</span></label>
+          <label><input type="radio" id="int-type-3" name="Demande" value="Autre"><span>Autre</span></label>
+        </fieldset>
+        <label class="large"><span>Le thème, le public <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="int-texte" name="text" data-nom="Précisions" maxlength="1500"></textarea></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg>Préparer ma demande</button>
     </form>
   </section>
 

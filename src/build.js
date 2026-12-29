@@ -128,6 +128,11 @@ ${g.map(m => `        ${lien(m)}`).join('\n')}
       `<meta property="og:title" content="${page.titre}">`,
       `<meta property="og:description" content="${page.description}">`,
       `<meta property="og:url" content="${adresse}">`,
+      `<meta property="og:image" content="${ADRESSE}/assets/img/partage.jpg">`,
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta property="og:image:alt" content="Logo de la Mission Jésus Lumière des Nations">',
+      '<meta name="twitter:card" content="summary_large_image">',
       ...(page.fichier === 'index.html' ? [`<script type="application/ld+json">${JSON.stringify(FICHE)}</script>`] : []),
     ].join('\n'),
     style: autonome

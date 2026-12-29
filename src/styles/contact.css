@@ -147,13 +147,16 @@
     .titre{padding-block:1.25rem}
     .titre p{margin-top:.35rem}
     .onglets{position:sticky;top:0;z-index:3;padding-bottom:1rem}
-    .onglets ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+    .onglets ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
     .onglets a{border-radius:16px;flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
     .onglets a>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
     .long{display:none}.court{display:inline}
     main section,#pret{scroll-margin-top:7rem}
   }
   @media (max-width:560px){
+    .onglets ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .onglets a{flex-direction:row;justify-content:flex-start;gap:.6rem;min-height:48px;padding:.4rem .6rem;border-radius:12px;text-align:left}
+    main section,#pret{scroll-margin-top:9rem}
     .motifs{--c2:2!important}
     .fiche{grid-template-columns:minmax(0,1fr)}
     form>button,.suite>*{width:100%}

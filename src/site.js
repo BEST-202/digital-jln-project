@@ -36,6 +36,7 @@ export const FICHE = {
     'https://www.facebook.com/terresacree.jln',
     'https://www.youtube.com/@terresacreetv-canalmission',
     'https://www.instagram.com/levi_kongolo/',
+    'https://www.tiktok.com/@levikongolo.officiel',
   ],
   areaServed: ['Kinshasa', 'Lubumbashi', 'Mbanza-Ngungu', 'Brazzaville', 'Paris'],
 };

@@ -149,6 +149,19 @@
   .oeuvre .suite{margin-top:1rem}
   .oeuvre figure{position:relative;overflow:hidden;min-height:22rem}
   .oeuvre figure>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* La photo lance la vidéo dans la page. */
+  .oeuvre .lecture{position:absolute;inset:0;color:var(--color-blanc);text-decoration:none;outline-offset:-6px}
+  .oeuvre .lecture img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--doux)}
+  .oeuvre .lecture:hover img{transform:scale(1.04)}
+  .oeuvre .lecture::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgb(8 21 28/.85))}
+  .oeuvre .lecture span{position:absolute;z-index:1;inset:auto 0 0;display:flex;align-items:center;gap:1rem;padding:clamp(1.25rem,2.5vw,2.25rem);font:400 clamp(1.375rem,2vw,1.75rem)/1.2 var(--grave)}
+  .oeuvre .lecture .ic{flex:none;width:clamp(3rem,4.5vw,4rem);height:clamp(3rem,4.5vw,4rem);transition:transform .3s var(--doux)}
+  .oeuvre .lecture:hover .ic{transform:scale(1.1)}
+  .audience{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin:2rem 0 0;padding:0;list-style:none}
+  .audience a{display:block;color:inherit;line-height:1.4;text-decoration:none}
+  .audience b{display:block;font:400 clamp(1.625rem,2.4vw,2.25rem)/1.15 var(--grave)}
+  .audience a:hover b{text-decoration:underline 1px;text-underline-offset:.2em}
+  .oeuvre .releve{margin-top:1rem;font-size:1rem;opacity:.8}
   .oeuvre .sceau{display:grid;place-items:center;background:var(--fond,var(--color-sable))}
   .oeuvre .sceau>img{position:static;width:min(58%,22rem);height:auto;object-fit:contain}
   .oeuvre .marque-oeuvre{display:block;mix-blend-mode:multiply;width:5.5rem;height:5.5rem;margin-bottom:1.5rem;object-fit:contain}

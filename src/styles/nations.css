@@ -4,7 +4,7 @@
   .planete{position:relative;align-self:stretch;min-height:min(54rem,100vh);cursor:grab;touch-action:pan-y}
   .planete:active{cursor:grabbing}
   .planete canvas{position:absolute;inset:0;width:100%;height:100%}
-  .planete .points{pointer-events:none}
+  .planete .points{margin:0;padding:0;pointer-events:none}
   .lieux{padding:clamp(3rem,7vw,6.5rem) var(--spacing-marge) clamp(3rem,7vw,6.5rem) clamp(1.25rem,3vw,3rem)}
   .fiche{display:grid;align-content:start;justify-items:start;gap:.4rem;min-height:13.5rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
   .fiche h3{font:400 1.75rem/1.2 var(--grave)}
@@ -17,7 +17,9 @@
   .pays button{display:block;width:100%;min-height:44px;padding:.35rem 0;border:0;background:none;color:inherit;font:500 1.0625rem/1.3 var(--font-sans);text-align:left;cursor:pointer;transition:color .2s,transform .3s var(--doux)}
   .pays button:hover{color:var(--orange)}
   .pays [aria-pressed=true]{color:var(--orange);transform:translateX(.5rem)}
-  .parcours{margin-top:1.5rem;font-size:1rem;color:#9fb5bf}
+  .pays .parcours{grid-column:1/-1;padding-top:1.25rem;border-top:1px solid rgb(255 255 255/.2)}
+  .parcours ul{display:flex;flex-wrap:wrap;gap:0 2rem}
+  .parcours button{width:auto}
   @media (min-width:1001px){.planete{-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}}
   @media (max-width:1000px){
     .nations{grid-template-columns:minmax(0,1fr)}

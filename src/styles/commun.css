@@ -145,7 +145,7 @@
   .suivre a:hover{background:var(--color-brume)}
   .suivre a:active{transform:scale(.94)}
   .suivre svg{width:26px;height:26px}
-  .facebook{fill:#0866ff}.youtube{fill:red}.instagram{fill:url(#insta)}.whatsapp{fill:#25d366}
+  .facebook{fill:#0866ff}.youtube{fill:red}.instagram{fill:url(#insta)}.whatsapp{fill:#25d366}.tiktok{fill:#000}
   @media (max-width:1100px){
     .plan{grid-template-columns:minmax(0,1fr)}
     .suivre{max-width:24rem}

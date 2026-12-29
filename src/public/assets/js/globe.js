@@ -9,7 +9,6 @@
   const RAD = Math.PI / 180;
   const boutons = [...document.querySelectorAll('[data-lieu]')];
   const lieux = boutons.map(b => { const [lat, lon] = b.dataset.lieu.split(' ').map(Number); return { b, lat, lon }; });
-  const ailleurs = [[45.5, -73.57], [6.37, 2.39], [-26.2, 28.05]]; // Montréal, Cotonou, Johannesburg
   const vue = { lat: 12, lon: -30, zoom: 1 };
   let vers = { lat: 6, lon: 16, zoom: 1 };
   let choisi = null, prise = null, repos = true, visible = false, image = 0, pret = false, avant = 0;
@@ -18,12 +17,12 @@
   const choisir = lieu => {
     choisi = lieu;
     boutons.forEach(b => b.setAttribute('aria-pressed', b === lieu.b));
-    const { nom, adresse } = lieu.b.dataset;
+    const { nom, adresse, parcours } = lieu.b.dataset; // « parcours » : ville de notre histoire, pas un lieu de culte annoncé
     const [titre, texte, lien] = fiche.children;
     titre.textContent = nom;
-    texte.textContent = adresse || 'Écrivez-nous : nous vous donnerons l’adresse.';
-    lien.textContent = adresse ? 'Préparer ma visite' : 'Demander l’adresse';
-    lien.href = 'https://wa.me/243999964995?text=' + encodeURIComponent(`Bonjour, je voudrais venir pour la première fois. Ma ville est : ${nom}`);
+    texte.textContent = adresse || (parcours !== undefined ? 'Une ville de notre parcours international.' : 'Écrivez-nous : nous vous donnerons l’adresse.');
+    lien.textContent = parcours !== undefined ? 'Nous écrire' : adresse ? 'Préparer ma visite' : 'Demander l’adresse';
+    lien.href = 'https://wa.me/243999964995?text=' + encodeURIComponent(parcours !== undefined ? `Bonjour, je voudrais des informations sur JLN à ${nom}.` : `Bonjour, je voudrais venir pour la première fois. Ma ville est : ${nom}`);
   };
   const montrer = lieu => {
     choisir(lieu);
@@ -105,11 +104,6 @@
     const e = points.width / planete.clientWidth;
     ctx.clearRect(0, 0, points.width, points.height);
     ctx.globalAlpha = entree;
-    for (const [lat, lon] of ailleurs) {
-      const p = placer(lat, lon);
-      if (p.z < .05) continue;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 3.5 * e, 0, 7); ctx.lineWidth = 1.5 * e; ctx.strokeStyle = '#fff'; ctx.stroke();
-    }
     // La ville choisie se dessine en dernier, par-dessus ses voisines.
     for (const l of [...lieux.filter(l => l !== choisi), choisi]) {
       if (!l) continue;
@@ -122,6 +116,7 @@
         ctx.fillStyle = `rgb(245 134 52/${.45 * (1 - o)})`; ctx.fill();
       }
       ctx.beginPath(); ctx.arc(p.x, p.y, (actif ? 7 : 4) * e, 0, 7);
+      if (!actif && l.b.dataset.parcours !== undefined) { ctx.lineWidth = 1.5 * e; ctx.strokeStyle = '#fff'; ctx.stroke(); continue; }
       ctx.fillStyle = actif ? '#f58634' : '#fff'; ctx.fill();
       if (actif) { ctx.lineWidth = 2 * e; ctx.strokeStyle = '#fff'; ctx.stroke(); }
     }
