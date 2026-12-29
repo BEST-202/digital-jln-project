@@ -2,72 +2,64 @@
 titre: Agenda · JLN Mission
 description: Les rendez-vous de la Mission Jésus Lumière des Nations : cultes de la semaine, prière du matin sur Zoom, Cliniques de l’âme, séminaires et nuits de prière.
 style: site
-scripts: agenda
 verset: jean
+corps: class="vitrine"
+scripts: agenda
 -->
 <main id="contenu">
-<section class="ouverture">
-  <h1><span class="mot" style="--n:0"><span>Agenda</span></span></h1>
-  <p class="entre" style="--n:0">Il y a chaque jour une occasion de prier ensemble.</p>
+<section class="seuil agenda">
+  <img src="assets/img/pages/priere-main.webp" width="1600" height="1039" alt="Un homme en prière, la main levée, pendant un culte" fetchpriority="high">
+  <div>
+    <h1><span class="mot" style="--n:0"><span>Agenda</span></span></h1>
+    <p class="entre" style="--n:2">Il y a chaque jour une occasion de prier ensemble.</p>
+  </div>
+  <!-- Le script met en avant le jour d'aujourd'hui. -->
+  <ul class="semainier entre" style="--n:4">
+    <li data-jour="1"><h2>Lundi</h2><p><b>Monte à la Brèche</b>5&nbsp;h à 6&nbsp;h, Zoom</p></li>
+    <li data-jour="2"><h2>Mardi</h2><p><b>Monte à la Brèche</b>5&nbsp;h à 6&nbsp;h, Zoom</p><p><b>Cliniques de l’âme</b>8&nbsp;h à 15&nbsp;h</p></li>
+    <li data-jour="3"><h2>Mercredi</h2><p><b>Monte à la Brèche</b>5&nbsp;h à 6&nbsp;h, Zoom</p><p><b>Culte d’Impact</b>17&nbsp;h à 19&nbsp;h</p></li>
+    <li data-jour="4"><h2>Jeudi</h2><p><b>Monte à la Brèche</b>5&nbsp;h à 6&nbsp;h, Zoom</p><p><b>Cliniques de l’âme</b>8&nbsp;h à 12&nbsp;h, sur rendez-vous</p></li>
+    <li data-jour="5"><h2>Vendredi</h2><p><b>Monte à la Brèche</b>5&nbsp;h à 6&nbsp;h, Zoom</p></li>
+    <li data-jour="6"><h2>Samedi</h2><p><b>Jeunesse Sacrée</b>17&nbsp;h à 19&nbsp;h</p></li>
+    <li data-jour="0"><h2>Dimanche</h2><p><b>Culte des Découvertes</b>9&nbsp;h à 12&nbsp;h</p></li>
+  </ul>
+  <div class="gestes entre" style="--n:6"><a class="plein" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20recevoir%20le%20lien%20Zoom%20de%20%C2%AB%20Monte%20%C3%A0%20la%20Br%C3%A8che%20%C2%BB.">Recevoir le lien Zoom</a><a class="verre" href="eglises.html">Trouver une église</a></div>
 </section>
-  <section class="hebdo">
-    <div>
-      <h2>Les programmes de la semaine dans nos églises</h2>
-      <p>Ils ont lieu dans toutes les églises de la mission, à Kinshasa comme à Paris.</p>
-      <a class="lien" href="#villes">Choisir votre ville</a>
-    </div>
-    <ul class="programme">
-      <li><b class="jour">Lundi à vendredi</b><div><h3>Monte à la Brèche</h3><p>Culte et dévotion matinale sur Zoom, à l’heure de Kinshasa. <a href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20recevoir%20le%20lien%20Zoom%20de%20%C2%AB%20Monte%20%C3%A0%20la%20Br%C3%A8che%20%C2%BB.">Demander le lien sur WhatsApp</a></p></div><span class="heure">5&nbsp;h à 6&nbsp;h</span></li>
-      <li><b class="jour">Mardi</b><div><h3>Cliniques de l’âme</h3><p>Réception pastorale, sans rendez-vous. Après 15&nbsp;h, uniquement sur rendez-vous.</p></div><span class="heure">8&nbsp;h à 15&nbsp;h</span></li>
-      <li><b class="jour">Mercredi</b><div><h3>Culte d’Impact</h3><p>Culte d’intercession, d’enseignement et de prière.</p></div><span class="heure">17&nbsp;h à 19&nbsp;h</span></li>
-      <li><b class="jour">Jeudi</b><div><h3>Cliniques de l’âme</h3><p>Uniquement sur rendez-vous.</p></div><span class="heure">8&nbsp;h à 12&nbsp;h</span></li>
-      <li><b class="jour">Samedi</b><div><h3>Jeunesse Sacrée</h3><p>La rencontre des jeunes. <a href="eglises.html#services">Voir tous les services</a></p></div><span class="heure">17&nbsp;h à 19&nbsp;h</span></li>
-      <li><b class="jour">Dimanche</b><div><h3>Culte des Découvertes</h3></div><span class="heure">9&nbsp;h à 12&nbsp;h</span></li>
-    </ul>
-  </section>
-  <section class="sable hebdo">
-    <h2>Chaque mois dans nos églises</h2>
-    <!-- Le script écrit la prochaine date à droite de chaque ligne. -->
-    <ul class="programme">
-      <li><b class="jour">Le 1<sup>er</sup> du mois</b><div><h3>Monte à la Brèche avec l’Apôtre Levi Kongolo</h3><p>Sur Zoom, de 5&nbsp;h à 6&nbsp;h, heure de Kinshasa. <a href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20recevoir%20le%20lien%20Zoom%20de%20%C2%AB%20Monte%20%C3%A0%20la%20Br%C3%A8che%20%C2%BB.">Demander le lien</a></p></div><span class="heure" data-prochain="premier" hidden></span></li>
-      <li><b class="jour">1<sup>er</sup> mercredi</b><div><h3>Culte d’Impact spécial</h3><p>Déclaration et prière.</p></div><span class="heure" data-prochain="mercredi" hidden></span></li>
-    </ul>
-  </section>
-  <section class="brume semaine">
-    <div>
-      <h2>Cliniques de l’âme</h2>
-      <p>Un pasteur vous reçoit et vous écoute. Le mardi, venez sans rendez-vous de 8&nbsp;h à 15&nbsp;h. Pour le mardi après 15&nbsp;h ou le jeudi, prenez rendez-vous.</p>
-      <a class="bouton" href="contact.html#rendez-vous">Prendre rendez-vous</a>
-    </div>
-    <!-- Le script écrit ici les prochains mardis et jeudis. -->
-    <ol class="jours" aria-label="Prochaines dates" hidden></ol>
-  </section>
-  <section class="petrole hebdo forts">
-    <div>
-      <h2>Les temps forts de la mission</h2>
-      <p>Les dates sont annoncées sur Facebook. Vous pouvez aussi nous les demander.</p>
-      <p class="liens-bas"><a class="lien" href="evenements.html">Revoir en photos et en vidéos</a><a class="lien" href="https://www.facebook.com/terresacree.jln">Voir la page Facebook</a><a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20les%20dates%20des%20prochains%20temps%20forts%20de%20JLN%20Mission.">Demander les dates</a></p>
-    </div>
-    <ul class="programme">
-      <li><b class="jour">Août</b><div><h3>Séminaire Alliance</h3><p>Une semaine de séminaires spéciaux.</p></div></li>
-      <li><b class="jour">Décembre</b><div><h3>Convention Matondo</h3><p>Deux semaines de convention.</p></div></li>
-      <li><b class="jour">Vernissages</b><div><h3>Éditions Kenawe</h3><p>La présentation des ouvrages que nous publions.</p></div></li>
-      <li><b class="jour">Losambo</b><div><h3>Prière pour la RDC</h3><p>Des chrétiens de différentes églises prient ensemble pour la nation.</p></div></li>
-      <li><b class="jour">Nuits de prière</b><div><h3>Nuit des réponses, Nuit des trésors, Nuit d’Atmosphère</h3><p>La Nuit d’Atmosphère s’appelle aussi «&nbsp;Atmo&nbsp;».</p></div></li>
-      <li><b class="jour">Cultes spéciaux</b><div><h3>Trône Blanc</h3></div></li>
-    </ul>
-  </section>
-  <section class="semaine" id="villes">
-    <div>
-      <h2>Où nous rejoindre</h2>
-      <p>Choisissez votre ville. Nous vous donnons l’adresse sur WhatsApp.</p>
-    </div>
-    <ul class="raccourcis teinte">
-      <li><a href="eglises.html#kinshasa">Kinshasa</a></li>
-      <li><a href="eglises.html#lubumbashi">Lubumbashi</a></li>
-      <li><a href="eglises.html#brazzaville">Brazzaville</a></li>
-      <li><a href="eglises.html#mbanza-ngungu">Mbanza-Ngungu</a></li>
-      <li><a href="eglises.html#paris">Paris</a></li>
-    </ul>
-  </section>
+
+<section class="bande">
+  <h2>Chaque mois</h2>
+  <!-- Le script écrit la prochaine date à droite de chaque ligne. -->
+  <ul class="lignes">
+    <li><h3>Monte à la Brèche avec l’Apôtre Levi Kongolo</h3><p>Le 1<sup>er</sup> du mois, sur Zoom, de 5&nbsp;h à 6&nbsp;h, heure de Kinshasa</p><b data-prochain="premier" hidden></b></li>
+    <li><h3>Culte d’Impact spécial</h3><p>Le 1<sup>er</sup> mercredi du mois, déclaration et prière</p><b data-prochain="mercredi" hidden></b></li>
+  </ul>
+</section>
+
+<section class="bande sable clinique">
+  <div>
+    <h2>Cliniques de l’âme</h2>
+    <p class="chapeau">Un pasteur vous reçoit et vous écoute. Le mardi, venez sans rendez-vous de 8&nbsp;h à 15&nbsp;h. Après 15&nbsp;h, ou le jeudi, prenez rendez-vous.</p>
+    <a class="bouton" href="contact.html#rendez-vous">Prendre rendez-vous</a>
+  </div>
+  <!-- Le script écrit ici les prochains mardis et jeudis. -->
+  <ol class="jours" aria-label="Prochaines dates" hidden></ol>
+</section>
+
+<section class="bande nuit-claire">
+  <div class="tete">
+    <h2>Les temps forts</h2>
+    <a class="trait" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20les%20dates%20des%20prochains%20temps%20forts%20de%20JLN%20Mission.">Demander les dates</a>
+  </div>
+  <ul class="lignes">
+    <li><h3>Alliance</h3><p>Une semaine de séminaires spéciaux</p><b>Chaque année</b></li>
+    <li><h3>Matondo</h3><p>Deux semaines de convention</p><b>Décembre</b></li>
+    <li><h3>Nuits de prière</h3><p>Nuit des réponses, Nuit des trésors, Nuit d’Atmosphère («&nbsp;Atmo&nbsp;»)</p></li>
+    <li><h3>Losambo</h3><p>Des chrétiens de différentes églises prient ensemble pour la RDC</p></li>
+    <li><h3>Vernissages</h3><p>La présentation des ouvrages des Éditions Kenawe</p></li>
+    <li><h3>Trône Blanc</h3><p>Culte spécial</p></li>
+  </ul>
+  <p class="suite"><a class="trait" href="evenements.html">Revoir en photos et en vidéos</a><a class="trait" href="https://www.facebook.com/terresacree.jln">Les annonces sur Facebook</a></p>
+</section>
+
+{{place}}
 </main>

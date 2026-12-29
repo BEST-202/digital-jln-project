@@ -1,5 +1,4 @@
-@import "./commun.css";
-@import "./messages.css";
+@import "./socle.css";
 
 @layer base{
   *{box-sizing:border-box;min-width:0}
@@ -7,7 +6,6 @@
   body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--color-blanc);color:var(--color-encre);font:400 1.125rem/1.6 var(--font-sans);overflow-x:clip}
   a{color:inherit}
   :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-  h1,h2,blockquote{font-family:var(--font-sans);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 }
 
 @layer components{
@@ -24,11 +22,10 @@
   .devise span{display:inline-block}
   .texte .devise+p{margin-top:.75rem}
   .actions{display:flex;flex-wrap:wrap;gap:.6rem}
-  .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.1rem;border:1px solid var(--color-petrole);border-radius:10px;font:600 1rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
-  /* Une couleur par demande, la même que son onglet sur la page Contact. */
-  .actions a{gap:.6rem;border-color:var(--c);background:var(--c);color:var(--color-blanc)}
-  .actions a:hover{border-color:var(--color-encre);background:var(--color-encre)}
-  .rdv{--c:#1b6f72}.priere{--c:#694a86}.question{--c:#98521f}
+  .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.1rem;border:1px solid var(--color-petrole);border-radius:99px;font:600 1rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
+  .actions a{gap:.6rem;background:var(--color-petrole);color:var(--color-blanc)}
+  .actions a+a{background:transparent;color:var(--color-petrole)}
+  .actions a:hover,.actions a+a:hover{color:var(--color-blanc);border-color:var(--color-encre);background:var(--color-encre)}
   .ic{flex:none;width:1.15em;height:1.15em;fill:currentColor}
   .actions a:active{transform:scale(.98)}
   .liens{display:flex;flex-wrap:wrap;column-gap:1.75rem;margin-top:1rem}
@@ -39,7 +36,7 @@
   .rencontre>div{align-self:center;padding-right:clamp(0rem,4vw,4rem)}
   .rencontre p{max-width:44ch;margin:1.25rem 0 .75rem}
   .rencontre figure{margin:0}
-  .rencontre img{display:block;width:100%;height:auto;border-radius:50vw 50vw 16px 16px;background:linear-gradient(#cfdfe5,#e9eff0 60%,#f9eddc)}
+  .rencontre img{display:block;width:100%;height:auto;border-radius:6px;background:linear-gradient(#cfdfe5,#e9eff0 60%,#f9eddc)}
   figcaption{min-height:4.5rem;margin-top:1rem;font-size:1rem;line-height:1.4;color:var(--color-doux)}
   figcaption span{white-space:nowrap}
   figcaption b{display:block;font-weight:600;font-size:1.125rem;color:var(--color-encre)}
@@ -98,7 +95,7 @@
   /* Un message à la une, puis la liste. */
   .ecoute{--fort:var(--color-blanc);--pale:#cfdfe5;--trait:#3f6677;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 4rem;background:var(--color-petrole);color:var(--color-blanc)}
   .phare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:2rem}
-  .phare img{display:block;width:100%;height:auto;border-radius:50vw 50vw 16px 16px;background:linear-gradient(#cfdfe5,#e9eff0 60%,#f9eddc)}
+  .phare img{display:block;width:100%;height:auto;border-radius:6px;background:linear-gradient(#cfdfe5,#e9eff0 60%,#f9eddc)}
   .phare p{margin:1rem 0 1.75rem;color:#cfdfe5}
   .ecoute h3{margin:0 0 .5rem;font-weight:600;font-size:1.25rem;color:var(--color-or)}
   .ecoute .lien{margin-top:.75rem}

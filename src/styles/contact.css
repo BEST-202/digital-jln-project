@@ -1,4 +1,4 @@
-@import "./commun.css";
+@import "./socle.css";
 
 @layer base{
   *{box-sizing:border-box;min-width:0}
@@ -8,33 +8,33 @@
   h1,h2,p,ul{margin:0;padding:0}
   ul{list-style:none}
   :focus-visible{outline:3px solid var(--color-encre);outline-offset:3px}
-  h1,h2{font-family:var(--font-sans);font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
-  h1{font-size:clamp(2.4rem,4.6vw,4.25rem)}
+  h1{font-size:clamp(3.1rem,6.4vw,6rem);line-height:1;letter-spacing:-.03em}
   h2{font-size:clamp(1.8rem,3vw,2.5rem)}
 }
 
 @layer components{
-  /* Une couleur par onglet : --c (forte), --d (douce), --f (fond de page). */
-  body,[data-onglet=rendez-vous]{--c:#1b6f72;--d:#d9eeec;--f:#eff7f6}
-  [data-onglet=priere]{--c:#694a86;--d:#ebe2f3;--f:#f7f3fa}
-  [data-onglet=question]{--c:#98521f;--d:#f9e6d3;--f:#fdf6ee}
+  /* --c (forte), --d (douce), --f (fond de page). */
+  body{--c:#1d4556;--d:#e6eef1;--f:#f3f6f7}
   .ic{flex:none;display:block;width:1.15em;height:1.15em;fill:currentColor}
 
   /* Le cadre retient les onglets collants au-dessus du pied de page. */
   .corps{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
-  .choix{display:flex;flex-direction:column;gap:clamp(1.75rem,5vh,3.5rem);padding:clamp(1.25rem,3vw,2.5rem) var(--spacing-marge) clamp(2rem,5vw,4rem);background:linear-gradient(#d5e3e8,#eaf0f0 55%,#f9eddc)}
+  .choix{display:flex;flex-direction:column;gap:clamp(1.75rem,5vh,3.5rem);padding:clamp(1.25rem,3vw,2.5rem) var(--spacing-marge) clamp(2rem,5vw,4rem);background:var(--nuit);color:var(--color-blanc);position:relative;isolation:isolate}
+  /* La photo reste en place derrière les onglets pendant qu'on remplit le formulaire. */
+  @media (min-width:821px){.choix{clip-path:inset(0)}}
+  .choix>img{position:fixed;inset:0 auto auto 0;z-index:-1;width:calc(100vw/2.75);height:100vh;object-fit:cover;object-position:36% 50%;filter:brightness(.45)}
   .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline 1px;text-underline-offset:.35em;transition:text-decoration-thickness .2s}
   .lien:hover{text-decoration-thickness:2px}
   .titre p{margin-top:.75rem;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
 
   /* Onglets : chacun garde sa couleur, celui en cours est plein. */
   .onglets ul{display:grid;gap:.6rem}
-  .onglets a{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.6rem 1rem .6rem .6rem;border-radius:16px;background:var(--color-blanc);color:var(--color-encre);font-weight:600;font-size:1.1875rem;line-height:1.2;text-decoration:none;transition:background-color .3s,color .3s,transform .15s}
-  .onglets a>.ic{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:12px;background:var(--d);color:var(--c);transition:background-color .3s,color .3s}
-  .onglets a:hover{background:var(--d)}
+  .onglets a{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.6rem 1rem .6rem .6rem;border-radius:99px;background:rgb(8 21 28/.55);box-shadow:inset 0 0 0 1px rgb(255 255 255/.4);color:var(--color-blanc);font-weight:600;font-size:1.1875rem;line-height:1.2;text-decoration:none;transition:background-color .3s,color .3s,transform .15s}
+  .onglets a>.ic{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:50%;background:rgb(255 255 255/.16);color:inherit;transition:background-color .3s,color .3s}
+  .onglets a:hover{background:rgb(255 255 255/.2)}
   .onglets a:active{transform:scale(.98)}
-  .onglets a[aria-current]{background:var(--c);color:var(--color-blanc)}
-  .onglets a[aria-current]>.ic{background:rgb(255 255 255/.18);color:var(--color-blanc)}
+  .onglets a[aria-current]{background:var(--color-blanc);color:var(--color-encre)}
+  .onglets a[aria-current]>.ic{background:var(--c);color:var(--color-blanc)}
   .court{display:none}
   @media (min-width:821px){.onglets{position:sticky;top:2rem}}
 
@@ -122,7 +122,7 @@
   .js main section>*,.js #pret>*{animation:arrive .45s cubic-bezier(.2,.8,.2,1) both}
   .js main section>:nth-child(2),.js #pret>:nth-child(2){animation-delay:50ms}
   .js main section>:nth-child(3),.js #pret>:nth-child(4){animation-delay:100ms}
-  button,.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:56px;padding:.75rem 1.4rem;border:1px solid var(--c);border-radius:12px;background:var(--c);color:var(--color-blanc);font:600 1.0625rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
+  button,.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:56px;padding:.75rem 1.6rem;border:1px solid var(--c);border-radius:99px;background:var(--c);color:var(--color-blanc);font:600 1.0625rem/1.2 var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
   button:hover,.bouton:hover{background:var(--color-encre);border-color:var(--color-encre)}
   .second{background:var(--color-blanc);color:var(--c)}
   .second:hover{background:var(--d);border-color:var(--c);color:var(--c)}
@@ -142,12 +142,13 @@
     .corps{display:block}
     /* Onglets collés en haut de l'écran : on change de formulaire sans remonter. */
     .choix{display:contents}
-    .titre,.onglets{background:#dde8ec;padding-inline:var(--spacing-marge)}
+    .choix>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;-webkit-mask:none;mask:none;filter:none}
+    .titre,.onglets{background:var(--nuit);color:var(--color-blanc);padding-inline:var(--spacing-marge)}
     .titre{padding-block:1.25rem}
     .titre p{margin-top:.35rem}
     .onglets{position:sticky;top:0;z-index:3;padding-bottom:1rem}
     .onglets ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-    .onglets a{flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
+    .onglets a{border-radius:16px;flex-direction:column;justify-content:center;gap:.3rem;min-height:72px;height:100%;padding:.5rem .15rem;font-size:1rem;text-align:center}
     .onglets a>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
     .long{display:none}.court{display:inline}
     main section,#pret{scroll-margin-top:7rem}
@@ -162,9 +163,10 @@
 
   /* Ordinateur : le formulaire s'arrête au même bord droit que l'en-tête. */
   @media (min-width:1025px){
-    h1{font-size:clamp(3.25rem,4.6vw,4rem);letter-spacing:-.02em}
+    h1{font-size:4.75rem}
     .corps{grid-template-columns:calc(var(--spacing-marge) + 25rem) minmax(0,1fr)}
     .choix{padding:3.5rem 3rem 4rem var(--spacing-marge)}
+    .choix>img{width:calc(var(--spacing-marge) + 25rem)}
     .formulaires{padding-left:3rem}
     main section,#pret{max-width:none}
   }

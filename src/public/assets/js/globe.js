@@ -166,7 +166,15 @@
     pret = true;
     lancer();
   };
-  choisir(lieux[0]);
+  // eglises#paris ouvre le globe sur Paris.
+  const lireAdresse = () => {
+    const l = lieux.find(l => l.b.id && l.b.id === location.hash.slice(1));
+    if (!l) return false;
+    montrer(l);
+    return true;
+  };
+  addEventListener('hashchange', lireAdresse);
+  if (!lireAdresse()) choisir(lieux[0]);
   if (u) {
     let demande = false;
     new IntersectionObserver(([v]) => {

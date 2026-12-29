@@ -1,6 +1,6 @@
 # Une photo par ligne : fichier | galerie | légende
 # Le fichier se dépose dans src/public/assets/img/, sans espace ni accent dans son nom. Les photos ne sont jamais recadrées.
-# Galeries : cultes, alliance, matondo, paris. Une ligne vide ou précédée de « # » n'est pas affichée.
+# Galeries : atmo, cultes, alliance, matondo, paris, vernissages. Une ligne vide ou précédée de « # » n'est pas affichée.
 culte-assemblee.jpg | cultes | L’assemblée pendant l’enseignement
 culte-predication.jpg | cultes | La prédication, au Culte des Découvertes
 culte-levi.jpg | cultes | L’Apôtre Levi Kongolo, au Culte des Découvertes
@@ -13,3 +13,19 @@ matondo-consecration-duo.jpg | matondo | Deux personnes consacrées
 matondo-2026-affiche.jpg | matondo | L’affiche de la Convention Matondo 2026
 matondo-paris-levi.jpg | paris | L’Apôtre Levi Kongolo à Paris
 matondo-paris-predication.jpg | paris | La prédication de l’Apôtre Levi Kongolo à Paris
+atmo-1.jpg | atmo | ATMO, vu depuis la foule
+atmo-3.jpg | atmo | La foule rassemblée pour ATMO
+atmo-4.jpg | atmo | La prière dans la foule, à ATMO
+atmo-5.jpg | atmo | ATMO, vu du ciel
+alliance-2026-1.jpg | alliance | Un orateur du Sommet Alliance 2026, au pupitre
+alliance-2026-3.jpg | alliance | Une participante prend la parole
+alliance-2026-2.jpg | alliance | Une session du matin, au Sommet Alliance 2026
+alliance-2026-4.jpg | alliance | Une session du soir, au Sommet Alliance 2026
+alliance-2026-5.jpg | alliance | Un échange entre deux orateurs
+alliance-2026-6.jpg | alliance | La veillée d’Alliance
+matondo-2026-1.jpg | matondo | L’assemblée pendant la Convention Matondo 2026
+matondo-2026-2.jpg | matondo | La Convention Matondo 2026, vue du fond de la salle
+home-library-1.jpg | vernissages | L’Apôtre Levi Kongolo présente Alliance Home Library
+home-library-2.jpg | vernissages | La dédicace, à la sortie officielle d’Alliance Home Library
+home-library-3.jpg | vernissages | L’Apôtre Levi Kongolo dédicace un livre
+home-library-4.jpg | vernissages | Un livre dédicacé

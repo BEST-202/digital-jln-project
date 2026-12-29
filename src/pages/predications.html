@@ -2,55 +2,41 @@
 titre: Prédications · JLN Mission
 description: Les cultes, les prédications et les enseignements de la Mission Jésus Lumière des Nations, sur YouTube, en livres et en cours.
 style: site
-scripts: video galerie
 verset: esaie
+corps: class="vitrine"
+scripts: video galerie
 -->
 <main id="contenu">
-<section class="ouverture">
-  <h1><span class="mot" style="--n:0"><span>Prédications</span></span></h1>
-  <p class="entre" style="--n:0">La Parole ne reste pas à l’église. Retrouvez-la chez vous, en route, quand vous en avez besoin.</p>
+<section class="seuil parole">
+  <img src="assets/img/pages/parole.webp" width="1080" height="720" alt="L’Apôtre Levi Kongolo, micro à la main, pendant un enseignement" fetchpriority="high">
+  <div>
+    <h1><span class="mot" style="--n:0"><span>Prédications</span></span></h1>
+    <p class="entre" style="--n:2">La Parole ne reste pas à l’église. Retrouvez-la chez vous, en route, quand vous en avez besoin.</p>
+    <div class="gestes entre" style="--n:4">{{derniere}}<a class="verre" href="https://www.youtube.com/@terresacreetv-canalmission">Notre chaîne YouTube</a></div>
+  </div>
 </section>
-  <section class="videotheque">
-    <h2 class="sr-only">Toutes les vidéos</h2>
-    <!-- Le script affiche les filtres et montre les vidéos par groupes. Les vidéos se modifient dans src/donnees/videos.txt. -->
-    <div class="tri" hidden>
-      <label for="chercher">Chercher un thème, un prédicateur ou une année</label>
-      <input id="chercher" type="search" autocomplete="off">
-      <div class="filtres" role="group" aria-label="Choisir un programme"><button type="button" data-filtre="" aria-pressed="true">Tout voir</button>{{filtres}}</div>
-      <p class="compte" role="status"></p>
-    </div>
-    {{videos}}
-    <button class="bouton plus" type="button" hidden>Voir plus de vidéos</button>
-  </section>
-  <section class="petrole antenne">
-    <svg aria-hidden="true"><use href="#i-youtube"/></svg>
-    <div>
-      <h2>Canal Mission</h2>
-      <p>Le centre audiovisuel de la mission. Nos messages sont sur la chaîne YouTube «&nbsp;Terre Sacrée TV, Canal Mission&nbsp;».</p>
-      <a class="clair" href="https://www.youtube.com/@terresacreetv-canalmission">Ouvrir la chaîne YouTube</a>
-    </div>
-  </section>
-  <section class="serie brume">
-    <h2>Pour aller plus loin</h2>
-    <div>
-    <article class="oeuvre" id="livres">
-      <img src="assets/img/logo-kenawe.webp" width="320" height="320" loading="lazy" alt="">
-      <div>
-        <h3>Lire</h3>
-        <p class="quoi">Les livres et les manuels de Kenawe</p>
-        <p>Notre maison d’édition publie les enseignements de la communauté et les livres de ses serviteurs.</p>
-        <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20les%20livres%20des%20%C3%89ditions%20Kenawe.">Demander un livre sur WhatsApp</a>
-      </div>
-    </article>
-    <article class="oeuvre" id="cours">
-      <img src="assets/img/logo-alliance-academy.webp" width="320" height="320" loading="lazy" alt="">
-      <div>
-        <h3>Étudier</h3>
-        <p class="quoi">Les cours d’Alliance Academy</p>
-        <p>Notre école biblique en ligne vous accompagne, de la découverte de la foi jusqu’à l’appel au ministère.</p>
-        <a class="lien" href="https://aa.jlnmission.org">Visiter Alliance Academy</a>
-      </div>
-    </article>
-    </div>
-  </section>
+
+<section class="bande videotheque">
+  <h2 class="sr-only">Toutes les vidéos</h2>
+  <!-- Le script affiche les filtres et montre les vidéos par groupes. Les vidéos se modifient dans src/donnees/videos.txt. -->
+  <div class="tri" hidden>
+    <label for="chercher">Chercher un thème, un prédicateur ou une année</label>
+    <input id="chercher" type="search" autocomplete="off">
+    <div class="filtres" role="group" aria-label="Choisir un programme"><button type="button" data-filtre="" aria-pressed="true">Tout voir</button>{{filtres}}</div>
+    <p class="compte" role="status"></p>
+  </div>
+  {{videos}}
+  <button class="bouton plus" type="button" hidden>Voir plus de vidéos</button>
+</section>
+
+<section class="portes" aria-label="Pour aller plus loin">
+  <article id="livres">
+    <img src="assets/img/pages/dedicace-livre.webp" width="1080" height="720" alt="" loading="lazy">
+    <div><h2>Lire</h2><p>Les enseignements de la communauté et les livres de ses serviteurs, aux Éditions Kenawe.</p><a class="verre" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20les%20livres%20des%20%C3%89ditions%20Kenawe.">Demander un livre</a></div>
+  </article>
+  <article id="cours">
+    <img src="assets/img/accueil/alliance-academy.webp" width="1170" height="696" alt="" loading="lazy">
+    <div><h2>Étudier</h2><p>De la découverte de la foi jusqu’à l’appel au ministère, avec notre école biblique en ligne.</p><a class="verre" href="https://aa.jlnmission.org">Visiter Alliance Academy</a></div>
+  </article>
+</section>
 </main>

@@ -1,49 +1,11 @@
 /* Page d'accueil : grandes photos, titres gravés (Marcellus), peu de texte. */
-@import "./commun.css";
-@import "./messages.css";
+@import "./socle.css";
+@import "./nations.css";
 
-@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(../polices/marcellus.woff2) format("woff2")}
 /* Rayon de la lumière qui part de la scène, à l'ouverture. */
 @property --jour{syntax:"<percentage>";inherits:false;initial-value:130%}
 
-@layer base{
-  :root{--nuit:#08151c;--orange:#f58634;--grave:Marcellus,"Trajan Pro",Georgia,serif;--doux:cubic-bezier(.2,.8,.2,1)}
-  *{box-sizing:border-box;min-width:0}
-  html{scroll-padding-top:4.5rem}
-  body{margin:0;background:var(--color-blanc);color:var(--color-encre);font:400 1.125rem/1.6 var(--font-sans);overflow-x:clip}
-  a{color:inherit}
-  h1,h2{margin:0;font-family:var(--grave);font-weight:400;text-wrap:balance}
-  h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.015em}
-  h3,p,figure{margin:0}
-  main ul{margin:0;padding:0;list-style:none}
-  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-}
-
 @layer components{
-  .ic{flex:none;width:1.2em;height:1.2em;fill:currentColor}
-  .plein,.verre{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:54px;padding:.75rem 1.6rem;border-radius:99px;font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;transition:background-color .25s,color .25s,transform .15s}
-  .plein{background:var(--color-blanc);color:var(--color-encre)}
-  .plein:hover{background:var(--color-sable)}
-  .verre{border:1px solid rgb(255 255 255/.55);color:var(--color-blanc);background:rgb(8 21 28/.35)}
-  .verre:hover{background:var(--color-blanc);color:var(--color-encre)}
-  .plein:active,.verre:active{transform:scale(.98)}
-  /* Lien : le trait se retire puis se redessine. */
-  .trait{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:1.0625rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 82%/100% 1.5px no-repeat;transition:background-size .35s var(--doux)}
-  .trait:hover{animation:trait .7s var(--doux)}
-  .tete{display:flex;align-items:end;justify-content:space-between;gap:1rem 3rem}
-  .tete h2{max-width:17ch}
-  .tete .trait{flex:none}
-  @media (max-width:760px){.tete{flex-direction:column;align-items:start}}
-
-  /* En-tête posé sur la photo ; il devient blanc dès qu'on descend. */
-  .vitrine .haut{position:fixed;inset:0 0 auto;padding-block:1.25rem;background:transparent;box-shadow:none;transition:background-color .35s,padding .35s var(--doux),box-shadow .35s}
-  .vitrine .haut:not(.pose,.ouvert){--color-encre:#fff;--color-petrole:#fff;--color-doux:#dfe8ec;--color-brume:rgb(255 255 255/.14);color:#fff}
-  .vitrine .haut:not(.pose,.ouvert) .appel{background:#fff;color:#16303b}
-  .vitrine .haut:is(.pose,.ouvert){padding-block:.6rem;background:#fff;box-shadow:0 1px 0 #d9e3e7}
-  .vitrine .marque b{font:400 1.5rem/1.1 var(--grave);letter-spacing:0}
-  .vitrine .marque svg,.vitrine .marque b,.vitrine .marque small,.vitrine .pages a{transition:color .35s,fill .35s,background-color .25s}
-  .vitrine .pages .appel{border-radius:99px}
-
   /* Ouverture : la nuit d'ATMO, éclairée depuis la scène. */
   .ouverture{position:relative;display:grid;align-content:end;min-height:100vh;min-height:100svh;padding:9rem var(--spacing-marge) clamp(1.5rem,4vh,2.75rem);background:var(--nuit);color:var(--color-blanc);overflow:hidden;isolation:isolate}
   .nuit{position:absolute;inset:0 0 20%;z-index:-1;overflow:hidden}
@@ -58,32 +20,6 @@
   .prochain b{font-weight:600}
   .prochain:hover b{text-decoration:underline 1px;text-underline-offset:.3em}
   @media (max-width:760px){.nuit{bottom:26%}.gestes>*{flex:1 1 100%}}
-
-  /* Le globe et la liste des églises. */
-  .nations{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;background:var(--nuit);color:var(--color-blanc);overflow:hidden}
-  .planete{position:relative;align-self:stretch;min-height:min(54rem,100vh);cursor:grab;touch-action:pan-y}
-  .planete:active{cursor:grabbing}
-  .planete canvas{position:absolute;inset:0;width:100%;height:100%}
-  .planete .points{pointer-events:none}
-  .lieux{padding:clamp(3rem,7vw,6.5rem) var(--spacing-marge) clamp(3rem,7vw,6.5rem) clamp(1.25rem,3vw,3rem)}
-  .fiche{display:grid;align-content:start;justify-items:start;gap:.4rem;min-height:13.5rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
-  .fiche h3{font:400 1.75rem/1.2 var(--grave)}
-  .fiche p{max-width:42ch;font-size:1.0625rem;line-height:1.5;color:#c3d2d9}
-  .fiche .plein{margin-top:.8rem}
-  .fiche.change>*{animation:entre .5s var(--doux) both}
-  .pays{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.35fr);gap:1.5rem 2rem;padding-top:1.5rem;border-top:1px solid rgb(255 255 255/.2)}
-  .pays>:first-child{grid-row:span 2}
-  .pays h3{margin-bottom:.35rem;font-weight:400;font-size:1rem;line-height:1.4;color:#9fb5bf}
-  .pays button{display:block;width:100%;min-height:44px;padding:.35rem 0;border:0;background:none;color:inherit;font:500 1.0625rem/1.3 var(--font-sans);text-align:left;cursor:pointer;transition:color .2s,transform .3s var(--doux)}
-  .pays button:hover{color:var(--orange)}
-  .pays [aria-pressed=true]{color:var(--orange);transform:translateX(.5rem)}
-  .parcours{margin-top:1.5rem;font-size:1rem;color:#9fb5bf}
-  @media (min-width:1001px){.planete{-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}}
-  @media (max-width:1000px){
-    .nations{grid-template-columns:minmax(0,1fr)}
-    .planete{min-height:0;aspect-ratio:1;max-height:75vh;width:100%}
-    .lieux{padding:1rem var(--spacing-marge) 4rem}
-  }
 
   /* Le fond reprend celui du portrait : la photo n'a pas de bord. */
   .visionnaire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#d9dfe5;overflow:hidden}
@@ -173,21 +109,9 @@
   .semaine .suivant b::after{content:"";display:inline-block;width:10px;height:10px;margin-left:.75rem;border-radius:50%;background:var(--orange);vertical-align:.15em;animation:pouls 2.4s infinite}
   @media (max-width:700px){.semaine li{grid-template-columns:minmax(0,1fr)}.semaine b{order:-1}}
 
-  .place{padding:clamp(4rem,10vw,9rem) var(--spacing-marge);background:var(--color-brume);text-align:center}
-  .place h2{max-width:16ch;margin-inline:auto;font-size:clamp(2.5rem,6.4vw,6rem);line-height:1.03}
-  .place nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:clamp(2rem,4vw,3rem)}
-  .place a{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:54px;padding:.75rem 1.5rem;border:1px solid var(--color-petrole);border-radius:99px;font-weight:600;font-size:1.0625rem;text-decoration:none;transition:background-color .25s,color .25s}
-  .place a:hover,.place a:first-child{background:var(--color-petrole);color:var(--color-blanc)}
-  .place a:first-child:hover{background:var(--color-encre)}
-  @media (max-width:560px){.place a{flex:1 1 100%}}
-
-  .vitrine .pied blockquote{font-family:var(--grave);font-weight:400;letter-spacing:-.01em}
-  .vitrine .signature b{font:400 1.5rem/1.2 var(--grave)}
 }
 
 @keyframes approche{from{transform:scale(1.12)}}
 @keyframes eclaire{from{--jour:12%}to{--jour:150%}}
-@keyframes pouls{0%{box-shadow:0 0 0 0 rgb(245 134 52/.6)}70%,to{box-shadow:0 0 0 12px rgb(245 134 52/0)}}
-@keyframes trait{0%{background-size:100% 1.5px;background-position:100% 82%}45%{background-size:0 1.5px;background-position:100% 82%}46%{background-size:0 1.5px;background-position:0 82%}to{background-size:100% 1.5px;background-position:0 82%}}
 @keyframes recule{from{transform:scale(1.18)}to{transform:scale(1)}}
 @keyframes monte-photo{from{transform:translateY(12%);opacity:.2}}

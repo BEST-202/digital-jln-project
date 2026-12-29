@@ -32,11 +32,14 @@ Les anciennes adresses en `.html` mènent aux nouvelles. `a-propos.html`, `struc
 - `src/styles/` : le style ([Tailwind CSS](https://tailwindcss.com) 4). Les couleurs, la police, l'en-tête et le pied de page sont dans `commun.css`.
 - `src/public/` : images, police, scripts, `.htaccess` et `robots.txt`, copiés tels quels.
 
-### La page d'accueil
+### Le style des pages
 
-`src/pages/index.html` a son propre style (`src/styles/vitrine.css`) et deux scripts : `accueil.js` (en-tête, sept centres) et `globe.js` (globe des églises). Pour ajouter une église, copier un bouton de la liste : `data-lieu` donne la latitude et la longitude, `data-adresse` l'adresse.
+- `socle.css` : ce que toutes les pages partagent (titres Marcellus, boutons, en-tête posé sur la photo, dernière invitation).
+- `vitrine.css` : l'accueil. `site.css` : les pages intérieures. `contact.css` : les formulaires. `accueil.css` : la page de maintenance. `nations.css` : le globe.
+- `corps: class="vitrine"` en tête d'une page pose l'en-tête sur la photo ; il devient blanc quand on descend.
+- Les églises du globe sont dans `src/gabarit/villes.html`, commun à l'accueil et à Nos églises. Pour en ajouter une, copier un bouton : `data-lieu` donne la latitude et la longitude, `data-adresse` l'adresse. `eglises#paris` ouvre le globe sur Paris.
 
-- Textes, adresses, couvertures de livres et photos d'ATMO, d'Alliance et de Matondo : [missionjln.org](https://missionjln.org). Aucune image n'est générée par IA.
+- Adresses, couvertures de livres et photos d'ATMO, d'Alliance, de Matondo et des dédicaces : [missionjln.org](https://missionjln.org). Aucune image n'est générée par IA.
 - Image de la Terre : NASA, domaine public. Titres : police Marcellus, licence SIL OFL.
 
 ## Modifier le site
@@ -85,13 +88,13 @@ Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien
 
 ## À compléter avec la mission
 
-- Adresse de chaque église, et pasteur de Paris
+- Adresses de Matadi, Lubumbashi, Bunia, Paris, Tours et Berlin, et pasteur de Paris
 - Responsable de Mbanza-Ngungu
 - Moyens officiels pour les dons (Mobile Money, noms des comptes)
 - Adresse e-mail officielle et adresse du siège
 - Liens de Kenawe, Losambo et Allô Grossesse
 - Dates des temps forts : Alliance, Matondo, Trône Blanc et nuits de prière
 - Témoignages, avec l'accord des personnes
-- L'accord des personnes visibles sur `culte-assemblee.jpg` (Nos églises) et sur les photos de la consécration (Événements), avant la mise en ligne
+- L'accord des personnes visibles sur les photos (cultes, prières, Alliance, dédicaces, consécration), avant la mise en ligne
 - Informations manquantes des vidéos (cases vides de `src/donnees/videos.txt`)
 - Photos et dates des vernissages des Éditions Kenawe et des activités de Losambo

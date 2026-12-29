@@ -1,9 +1,12 @@
 // Transforme les fichiers de src/donnees/ en galeries. Dans une page, on écrit :
 //   {{filtres}}              les boutons de choix des prédications
 //   {{videos}}               toutes les vidéos ; {{videos nuits 3}} les trois premières de ce filtre
+//   {{derniere}}             le bouton de la vidéo la plus récente
 //   {{liste ID ID}}          une liste courte, avec les vidéos choisies
 //   {{photos matondo}}       les photos de cette galerie
 //   {{publications}}         le choix des pages Facebook et Instagram
+//   {{villes}}               les églises à choisir sur le globe (gabarit/villes.html)
+//   {{place}}                la dernière invitation, avant le pied de page (gabarit/place.html)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -70,7 +73,10 @@ export function galeries(src) {
     v.orateur ? `<span>${echapper(v.orateur)}</span>` : ''}${
     v.date ? `<time datetime="${v.date}">${jour(v.date)}</time>` : ''}</a></li>`;
 
+  const morceau = nom => readFileSync(join(src, 'gabarit', `${nom}.html`), 'utf8').trim();
   const faire = {
+    villes: () => morceau('villes'),
+    place: () => morceau('place'),
     filtres: () => Object.entries(FILTRES).filter(([f]) => videos.some(v => v.filtres.includes(f)))
       .map(([f, nom]) => `<button type="button" id="${f}" data-filtre="${f}" aria-pressed="false">${nom}</button>`).join(''),
     videos: (filtre, nombre) => {
@@ -78,6 +84,7 @@ export function galeries(src) {
       if (!choix.length) throw new Error(`Aucune vidéo pour « ${filtre} »`);
       return `<ul class="videos">\n${choix.map(carte).join('\n')}\n    </ul>`;
     },
+    derniere: () => `${lien(videos[0]).replace('<a ', '<a class="plein" ')}<svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg>Regarder le dernier message</a>`,
     liste: (...ids) => `<ul class="messages">\n${ids.map(id => {
       const v = videos.find(w => w.id === id);
       if (!v) throw new Error(`Vidéo absente de videos.txt : ${id}`);

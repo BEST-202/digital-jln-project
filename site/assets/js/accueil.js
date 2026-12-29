@@ -1,10 +1,4 @@
 {
-  // L'en-tête est posé sur la photo, puis devient blanc dès qu'on descend.
-  const haut = document.querySelector('.haut');
-  const poser = () => haut.classList.toggle('pose', scrollY > 40);
-  addEventListener('scroll', poser, { passive: true });
-  poser();
-
   // Sept centres : la bande survolée, touchée ou atteinte au clavier s'ouvre.
   const bandes = [...document.querySelectorAll('.centres li')];
   const large = matchMedia('(min-width:1001px)');
