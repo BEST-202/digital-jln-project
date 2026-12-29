@@ -6,12 +6,18 @@ Site statique en français de la structure de prière Losambo, distinct de `jlnm
 |---|---|
 | Accueil | `index.html` |
 | Mission (textes bibliques, objectifs, postes de prière, projets) | `mission.html` |
-| Activités (photos, messages) | `activites.html` |
-| Prier (province du jour, sujets, livres) | `prier.html` |
+| Activités (rencontres datées, photos, messages) | `activites.html` |
+| Prier (carte, province du jour, versets, livres) | `prier.html` |
 | Contact (message préparé pour WhatsApp) | `contact.html` |
 | Page introuvable | `404.html` |
 
 L'en-tête et le pied de page sont répétés dans chaque fichier : un changement de menu se fait dans les six.
+
+## Le design
+
+- **La carte** est l'élément central (accueil et Prier). L'homme en prière du logo se penche sur le pays. Chaque jour une province s'allume en jaune ; celles déjà portées pendant le tour de 26 jours restent en bleu ciel.
+- **« Prier pour… »** ouvre une prière guidée en plein écran : trois sujets, l'un après l'autre, puis le partage sur WhatsApp.
+- Couleurs du logo et du drapeau, polices Jost et Young Serif (licence OFL, hébergées sur le site).
 
 ## Mettre en ligne
 
@@ -27,6 +33,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 - Page Facebook Losambo (100087900603824) et profil Losambo Rdc (100087680560896) : présentation, coordonnées, messages, versets, photos et logo. Publications publiques de novembre 2022 à septembre 2023.
 - Document « La vision de la communauté JLN », partie 5.3 : objectifs, postes de prière et projets.
+- Carte : limites des provinces d'Overture Maps, version 2026-12-16.0, d'après OpenStreetMap (licence ODbL), simplifiées. La mention en pied de page est obligatoire.
 - Le nom des 26 provinces, leur rotation et les phrases des sujets de prière ont été ajoutés pour le site : à valider par l'équipe.
 
 ## À savoir

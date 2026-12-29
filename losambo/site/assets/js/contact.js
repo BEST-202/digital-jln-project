@@ -5,7 +5,7 @@
   // ----------------------------------------------------------------
   const form = document.querySelector('form');
   const pret = document.querySelector('.pret');
-  const envoyer = pret.querySelector('.bouton');
+  const envoyer = pret.querySelector('.whatsapp');
   const copier = pret.querySelector('[data-copier]');
   form.noValidate = true;
 
@@ -42,10 +42,11 @@
     pret.querySelector('pre').textContent = message;
     envoyer.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
     copier.textContent = 'Copier le message';
-    copier.classList.remove('fait');
+
     form.hidden = true;
     pret.hidden = false;
-    pret.focus();
+    pret.focus({ preventScroll: true });
+    pret.scrollIntoView({ block: 'start' });
   });
 
   copier.addEventListener('click', async () => {
@@ -53,7 +54,7 @@
     try {
       await navigator.clipboard.writeText(pre.textContent);
       copier.textContent = 'Message copié';
-      copier.classList.add('fait');
+
     } catch {
       getSelection().selectAllChildren(pre);
       copier.textContent = 'Texte sélectionné, copiez-le';
