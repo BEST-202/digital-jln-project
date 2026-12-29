@@ -1,7 +1,7 @@
 {
   // ---- Destination des messages : c'est ici qu'on la change. ----
   const WHATSAPP = '243999964995'; // numéro international, sans + ni espaces
-  // Changer aussi le numéro affiché dans contact.html et aider.html.
+  // Changer aussi le numéro affiché, dans construire.py.
   // ----------------------------------------------------------------
   const form = document.querySelector('form');
   const pret = document.querySelector('.pret');

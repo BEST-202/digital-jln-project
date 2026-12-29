@@ -2,6 +2,7 @@
   "name": "refuge-amour",
   "private": true,
   "scripts": {
+    "pages": "python3 construire.py",
     "styles": "tailwindcss -i styles/site.css -o site/assets/css/site.css --minify"
   },
   "devDependencies": {

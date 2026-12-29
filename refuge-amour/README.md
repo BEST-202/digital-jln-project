@@ -9,7 +9,9 @@ Site statique en français du centre d’aide de JLN, distinct de `jlnmission.or
 | Nous écrire (message préparé pour WhatsApp) | `contact.html` |
 | Page introuvable | `404.html` |
 
-L’en-tête et le pied de page sont répétés dans chaque fichier : un changement de menu se fait dans les quatre.
+Les pages sont fabriquées par `construire.py` : c’est lui qu’on modifie, puis `npm run pages`. Ne pas modifier `site/*.html` à la main.
+
+Chaque page renvoie au site mère `jlnmission.org`, en haut et en bas, et aux sept autres centres en bas. Toutes ces adresses sont au début de `construire.py`.
 
 ## Parti pris
 
@@ -23,9 +25,12 @@ L’en-tête et le pied de page sont répétés dans chaque fichier : un changem
 
 Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l’accueil s’ouvre, car les adresses n’ont pas « .html ».
 
+Adresse prévue : `refugeamour.jlnmission.org`. Les liens vers les autres centres mènent à des adresses prévues, qui ne marcheront qu’une fois ces sites en ligne ; seule `aa.jlnmission.org` (Alliance Academy) existe déjà, selon BEST.
+
 ## Modifier
 
-- **Numéro** : dans `assets/js/contact.js`, `contact.html` et `aider.html`.
+- **Textes, menu, adresses des centres** : `construire.py`, puis `npm run pages`.
+- **Numéro** : dans `construire.py` et `site/assets/js/contact.js`.
 - **Styles** : Tailwind CSS 4, dans `styles/site.css`, puis `npm install` et `npm run styles`.
 
 ## Sources
@@ -43,4 +48,4 @@ L’image d’ouverture de la page sur `missionjln.org` est générée (son fich
 
 - Numéro propre au centre : celui de JLN Mission est utilisé en attendant
 - Photos des actions (avec l’accord des personnes, et des tuteurs pour les enfants)
-- Adresse du site, puis `canonical`, `og:url` et `og:image`
+- Adresse du site confirmée, puis `canonical`, `og:url` et `og:image`
