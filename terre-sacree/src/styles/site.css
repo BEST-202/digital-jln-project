@@ -67,6 +67,8 @@
   .bloc > .bouton, .duo > div > .bouton, .bloc > .lien, .duo > div > .lien { margin-top: 2.25rem; }
 
   /* En-tête */
+  .mere { @apply flex items-center bg-gris; min-height: 2.5rem; padding: 0 var(--marge); font-size: .95rem; font-weight: 600; text-decoration: none; }
+  .mere:hover { text-decoration: underline; text-underline-offset: .25em; }
   .haut { @apply sticky top-0 z-40 flex items-center justify-between bg-white; padding: .8rem var(--marge); view-transition-name: haut; }
   .marque { @apply inline-flex items-center; gap: .8rem; font-weight: 750; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
   .marque svg { height: 3.6rem; width: auto; transition: height .3s var(--ease-net); }
@@ -94,7 +96,7 @@
   }
 
   /* Ouverture : le cadre arrondi du logo devient la photo, le S le traverse */
-  .ouverture { position: relative; margin: .25rem max(.75rem, 1.6vw) 0; min-height: min(calc(100svh - 11rem), 52rem); @apply flex items-end; }
+  .ouverture { position: relative; margin: .25rem max(.75rem, 1.6vw) 0; min-height: min(calc(100svh - 13.5rem), 52rem); @apply flex items-end; }
   .cadre-photo { @apply absolute inset-0 overflow-hidden bg-noir; border-radius: var(--rond); }
   .cadre-photo img { @apply h-full w-full; object-fit: cover; object-position: 36% 30%; animation: reculer 2s var(--ease-net) both; }
   .cadre-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(75deg, rgb(0 0 0 / .78), rgb(0 0 0 / .1) 62%), linear-gradient(transparent 55%, rgb(0 0 0 / .45)); }
@@ -105,7 +107,7 @@
   .titre h1 { max-width: 7.6em; font-size: clamp(3rem, 1.6rem + 4vw, 5.75rem); animation: monter 1s var(--ease-net) both; }
   .titre .boutons { gap: .75rem; animation: monter 1s .15s var(--ease-net) both; }
   @media (width < 48rem) {
-    .ouverture { min-height: calc(100svh - 11.5rem); }
+    .ouverture { min-height: calc(100svh - 14rem); }
     .cadre-photo img { object-position: 41% 30%; }
     .cadre-photo::after { background: linear-gradient(rgb(0 0 0 / .05) 25%, rgb(0 0 0 / .85) 78%); }
     .essor { height: 47%; right: 4%; top: -3%; }
@@ -307,7 +309,13 @@
   .pied { @apply grid bg-noir text-white; gap: 2.5rem 4rem; padding: clamp(3rem, 6vw, 5rem) var(--marge); }
   .pied .marque { font-size: 1.6rem; } .pied .marque svg { height: 5rem; }
   .pied p { margin-top: 1.25rem; max-width: 22em; }
-  .pied p a { text-underline-offset: .25em; }
+  .jln { @apply inline-flex items-center; gap: .9rem; margin-top: 1.75rem; text-decoration: none; line-height: 1.35; }
+  .jln img { width: auto; height: 2.75rem; }
+  .jln b { display: block; font-weight: 700; font-size: 1.15rem; }
+  .jln:hover b { text-decoration: underline; text-underline-offset: .25em; }
+  .pied .centres { grid-column: 1 / -1; padding-top: 2rem; border-top: 1px solid #3d3d3a; }
+  .centres h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+  .centres div { @apply flex flex-wrap; gap: 0 2rem; margin-top: .75rem; }
   .pied nav a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
   .pied nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
   @media (width >= 30rem) { .pied { grid-template-columns: 1fr 1fr; } .pied > :first-child { grid-column: 1 / -1; } }

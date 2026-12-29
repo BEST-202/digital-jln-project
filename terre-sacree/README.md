@@ -35,3 +35,7 @@ Les couleurs, le cadre arrondi et le S viennent du logo, tracé en vectoriel dan
 - Adresses de Matadi, Lubumbashi, Bunia, Paris, Tours, Berlin, Cotonou et Johannesburg.
 - Adresse du site, puis `canonical`, `og:url` et `og:image`.
 - Lecture des vidéos sur le site en ligne : YouTube autorise l'intégration des quatre, mais la lecture n'a pas été testée.
+
+## Liens avec le site mère et les autres centres
+
+Chaque page renvoie à `www.jlnmission.org` (bandeau du haut et pied de page) et aux sept autres sites (« Nos autres centres »). Toutes ces adresses sont dans `src/sites.json` : les changer là, puis `npm run site`. Les sous-domaines sont prévus, pas encore en ligne ; celui d'Alliance Academy, `aa.jlnmission.org`, est confirmé par BEST.
