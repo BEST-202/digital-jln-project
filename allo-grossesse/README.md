@@ -42,3 +42,22 @@ La page Facebook officielle demande une connexion : son contenu n'a pas été re
 - Le cercle vert et la future mère reprennent le motif du logo. L’illustration `site/assets/img/future-mere.svg` est un dessin original, pas une personne réelle.
 - Le bas de la robe a la couleur de la bande vert forêt (`--foret`) : changer les deux ensemble.
 - Le rose est réservé aux avertissements médicaux et au foulard.
+
+## Styles et boutons
+
+Les styles sont écrits avec Tailwind CSS 4 dans `styles/site.css`. Le fichier servi, `site/assets/css/site.css`, est produit par :
+
+```
+npm install
+npm run styles
+```
+
+Relancer `npm run styles` après avoir changé `styles/site.css` ou ajouté une classe Tailwind dans une page. L'hébergement ne demande rien de plus : seul le dossier `site/` est mis en ligne.
+
+Boutons : `bouton`, avec `sombre` (action principale sur fond clair), `contour` (action secondaire) ou `petit` (menu). L'icône se choisit avec `ic-whatsapp`, `ic-copie`, `ic-retour` ou `ic-fermer`, flèche par défaut.
+
+## Vidéos
+
+Les vidéos se lisent dans le site avec le lecteur YouTube. Il faut une vraie adresse web : YouTube refuse la lecture depuis un fichier ouvert sur l'ordinateur.
+
+Trois vidéos de 2019 portent `data-dehors` car YouTube refuse leur lecture sur d'autres sites (vérifié le 29 décembre 2026) : `3jcb2VsFovc`, `vGlGJ4ZbVzU`, `vHfoEA-nYiY`. Dans YouTube Studio, cocher « Autoriser l'intégration », puis retirer `data-dehors` et l'étiquette « S'ouvre sur YouTube » dans `site/emissions.html`.
