@@ -28,27 +28,27 @@
   </nav>
 </header>
 <main id="contenu">
-<section>
+<section class="pousse">
   <h1>Du désir d’enfant à la naissance</h1>
   <p class="chapeau">Un cadre d’écoute, d’intercession et d’enseignement biblique, en complément du suivi médical.</p>
   <ol class="etapes">
-    <li><h2>Avant</h2><p>Des temps de prière et d’écoute pour les couples qui ont du mal à concevoir.</p></li>
-    <li><h2>Quarante semaines</h2><p>Un suivi spirituel de la mère et du couple, semaine après semaine, jusqu’à l’accouchement.</p></li>
-    <li><h2>Après</h2><p>La prière et l’enseignement pour accueillir l’enfant et grandir comme parents.</p></li>
+    <li><svg aria-hidden="true" viewBox="0 0 92 56" fill="none" stroke="#002d10" stroke-width="4"><circle cx="28" cy="28" r="26"/><circle cx="64" cy="28" r="26"/></svg><h2>Avant</h2><p>Des temps de prière et d’écoute pour les couples qui ont du mal à concevoir.</p></li>
+    <li><svg aria-hidden="true" viewBox="0 0 762 29" preserveAspectRatio="xMinYMax meet" fill="#72ba28"><circle cx="2.5" cy="26.5" r="2.5"/><circle cx="10.2" cy="26.2" r="2.8"/><circle cx="18.5" cy="25.9" r="3.1"/><circle cx="27.4" cy="25.6" r="3.4"/><circle cx="36.9" cy="25.3" r="3.7"/><circle cx="47.0" cy="25.0" r="4.0"/><circle cx="57.7" cy="24.7" r="4.3"/><circle cx="69.0" cy="24.4" r="4.6"/><circle cx="80.9" cy="24.1" r="4.9"/><circle cx="93.4" cy="23.8" r="5.2"/><circle cx="106.5" cy="23.5" r="5.5"/><circle cx="120.2" cy="23.2" r="5.8"/><circle cx="134.5" cy="22.9" r="6.1"/><circle cx="149.4" cy="22.6" r="6.4"/><circle cx="164.9" cy="22.3" r="6.7"/><circle cx="181.0" cy="22.0" r="7.0"/><circle cx="197.7" cy="21.7" r="7.3"/><circle cx="215.0" cy="21.4" r="7.6"/><circle cx="232.9" cy="21.1" r="7.9"/><circle cx="251.4" cy="20.8" r="8.2"/><circle cx="270.5" cy="20.5" r="8.5"/><circle cx="290.2" cy="20.2" r="8.8"/><circle cx="310.5" cy="19.9" r="9.1"/><circle cx="331.4" cy="19.6" r="9.4"/><circle cx="352.9" cy="19.3" r="9.7"/><circle cx="375.0" cy="19.0" r="10.0"/><circle cx="397.7" cy="18.7" r="10.3"/><circle cx="421.0" cy="18.4" r="10.6"/><circle cx="444.9" cy="18.1" r="10.9"/><circle cx="469.4" cy="17.8" r="11.2"/><circle cx="494.5" cy="17.5" r="11.5"/><circle cx="520.2" cy="17.2" r="11.8"/><circle cx="546.5" cy="16.9" r="12.1"/><circle cx="573.4" cy="16.6" r="12.4"/><circle cx="600.9" cy="16.3" r="12.7"/><circle cx="629.0" cy="16.0" r="13.0"/><circle cx="657.7" cy="15.7" r="13.3"/><circle cx="687.0" cy="15.4" r="13.6"/><circle cx="716.9" cy="15.1" r="13.9"/><circle cx="747.4" cy="14.8" r="14.2"/></svg><h2>Quarante semaines</h2><p>Un suivi spirituel de la mère et du couple, semaine après semaine, jusqu’à l’accouchement.</p></li>
+    <li><svg aria-hidden="true" viewBox="0 0 92 56"><g fill="none" stroke="#002d10" stroke-width="4"><circle cx="28" cy="28" r="26"/><circle cx="64" cy="28" r="26"/></g><circle cx="46" cy="42" r="14" fill="#72ba28"/></svg><h2>Après</h2><p>La prière et l’enseignement pour accueillir l’enfant et grandir comme parents.</p></li>
   </ol>
-  <div class="actions"><a class="bouton" href="contact">Demander un accompagnement</a></div>
+  <div class="actions"><a class="bouton sombre" href="contact">Demander un accompagnement</a></div>
 </section>
-<section class="foret calcul">
+<section class="foret calcul" id="calcul">
   <div>
     <h2>À quelle semaine êtes-vous&nbsp;?</h2>
-    <p class="chapeau" style="margin-bottom:1.75rem">Indiquez la semaine dans votre message, pour que nous priions avec vous au bon moment.</p>
+    <p class="chapeau">Indiquez la semaine dans votre message, pour que nous priions avec vous au bon moment.</p>
     <label for="regles">Premier jour de vos dernières règles</label>
     <input type="date" id="regles" autocomplete="off">
-    <p style="margin-top:.75rem;font-size:1rem">Cette date reste sur votre appareil.</p>
+    <p class="note">Cette date reste sur votre appareil.</p>
   </div>
-  <div><span class="jauge" aria-hidden="true"></span><output id="semaine" for="regles"><b>40 semaines</b><span>C’est la durée d’une grossesse, comptée depuis les dernières règles.</span></output></div>
+  <div class="resultat"><div class="jauge" aria-hidden="true"><i></i></div><output id="semaine" for="regles"><b>40 semaines</b><span>C’est la durée d’une grossesse, comptée depuis les dernières règles.</span></output></div>
 </section>
-<section id="livres">
+<section id="livres" class="pousse">
   <div class="entete"><h2>Les livres de l’Apôtre Levi Kongolo</h2><a class="lien" href="contact#livre">Commander un livre</a></div>
   <ul class="livres">
     <li><img src="assets/img/livre-40-semaines.webp" alt="" width="474" height="760" loading="lazy"><h3>40 semaines pour mon bébé</h3><p>Un compagnon de prière pendant la grossesse, semaine après semaine.</p></li>
@@ -57,7 +57,8 @@
     <li><img src="assets/img/livre-la-sterilite.webp" alt="" width="560" height="606" loading="lazy"><h3>La stérilité</h3><p>Un programme de prière de quatorze semaines.</p></li>
   </ul>
 </section>
-<section id="urgence" class="rose">
+<section id="urgence">
+  <div class="soin plein rose">
   <h2>Allez tout de suite à la maternité si vous avez</h2>
   <ul class="signes">
     <li>des saignements</li>
@@ -72,12 +73,14 @@
     <li>des contractions avant 37 semaines</li>
   </ul>
   <p class="source">N’attendez pas une réponse de notre part. D’après les <a href="https://www.inspq.qc.ca/mieux-vivre/grossesse/sante-securite/problemes-sante/signaux-d-alarme">signaux d’alarme de l’Institut national de santé publique du Québec</a> et les signes d’urgence des <a href="https://www.cdc.gov/hearher/resources/download-share/docs/pdf/Warning-Signs-Poster_LTR_whitebkg_French.pdf">CDC</a>.</p>
+  </div>
 </section>
 </main>
 <footer class="pied">
   <div>
     <a class="marque" href="./"><img src="assets/img/logo.webp" alt="" width="448" height="446">Allô Grossesse</a>
     <p>Une œuvre de la Mission Jésus Lumière des Nations. L’accompagnement est spirituel et ne remplace pas le suivi médical.</p>
+    <a class="numero" href="tel:+243810500503">+243&nbsp;810&nbsp;500&nbsp;503</a>
   </div>
   <ul>
     <li><a href="./">Accueil</a></li>

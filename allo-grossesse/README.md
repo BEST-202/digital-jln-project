@@ -36,3 +36,9 @@ La page Facebook officielle demande une connexion : son contenu n'a pas été re
 - Textes et photos de la page Facebook
 - Jour, heure et chaîne de l'émission, si elle continue
 - Accord des couples qui témoignent
+
+## Design
+
+- Le cercle vert et la future mère reprennent le motif du logo. L’illustration `site/assets/img/future-mere.svg` est un dessin original, pas une personne réelle.
+- Le bas de la robe a la couleur de la bande vert forêt (`--foret`) : changer les deux ensemble.
+- Le rose est réservé aux avertissements médicaux et au foulard.

@@ -22,7 +22,7 @@
   const depart = [sortie.querySelector('b').textContent, sortie.querySelector('span').textContent];
 
   champ.addEventListener('input', () => {
-    if (!champ.value) return dire(...depart, 0);
+    if (!champ.value) return dire(...depart, 100);
     const debut = Date.parse(champ.value);
     const jours = Math.round((auj - debut) / JOUR);
     if (jours < 0 || jours > 300) return dire('Vérifiez la date', 'Elle doit se situer dans les dix derniers mois.', 0);
