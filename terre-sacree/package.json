@@ -1,0 +1,11 @@
+{
+  "name": "terre-sacree",
+  "private": true,
+  "scripts": {
+    "site": "node construire.mjs && tailwindcss -i src/styles/site.css -o site/assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
