@@ -35,13 +35,25 @@ La page Facebook officielle demande une connexion : son contenu n'a pas été re
 - Adresse du site (domaine ou sous-domaine), puis `canonical`, `og:url`, image de partage et plan du site
 - Textes et photos de la page Facebook
 - Jour, heure et chaîne de l'émission, si elle continue
-- Accord des couples qui témoignent
+- Accord des couples qui témoignent, et de la femme visible sur `couple.webp`
 
 ## Design
 
-- Le cercle vert et la future mère reprennent le motif du logo. L’illustration `site/assets/img/future-mere.svg` est un dessin original, pas une personne réelle.
-- Le bas de la robe a la couleur de la bande vert forêt (`--foret`) : changer les deux ensemble.
-- Le rose est réservé aux avertissements médicaux et au foulard.
+Même niveau de présentation que missionjln.org et le nouvel accueil de jlnmission.org, avec les couleurs du logo Allô Grossesse. Titres en Marcellus, textes en Roboto.
+
+- L'en-tête est posé sur l'ouverture et devient blanc quand on descend ; sur téléphone, le menu couvre l'écran (`site/assets/js/site.js`).
+- Les textes de présentation sont ceux de missionjln.org.
+- Le rose est réservé aux avertissements médicaux.
+
+Images, toutes réelles et seulement recadrées (`main-bebe.webp` est aussi éclaircie) :
+
+| Fichier | Origine |
+|---|---|
+| `ouverture.webp`, `main-bebe.webp` | Émission du 19 mai 2023 (vCczQB1D0gU) |
+| `emissions.webp` | Émission du 28 octobre (QkSh32N2bsA) |
+| `couple.webp` | Film du vernissage de « 40 semaines pour mon bébé » (m808JGSc28Q) |
+| `grossesse.webp` | Couverture de « Comprendre l'esprit de stérilité » |
+| `apotre-levi.webp` | Portrait fourni par la mission |
 
 ## Styles et boutons
 
@@ -54,7 +66,7 @@ npm run styles
 
 Relancer `npm run styles` après avoir changé `styles/site.css` ou ajouté une classe Tailwind dans une page. L'hébergement ne demande rien de plus : seul le dossier `site/` est mis en ligne.
 
-Boutons : `bouton`, avec `sombre` (action principale sur fond clair), `contour` (action secondaire) ou `petit` (menu). L'icône se choisit avec `ic-whatsapp`, `ic-copie`, `ic-retour` ou `ic-fermer`, flèche par défaut.
+Boutons : `bouton`, avec `sombre` (action principale sur fond clair), `contour` (action secondaire) ou `petit` (menu). L'icône se choisit avec `ic-whatsapp`, `ic-copie`, `ic-retour` ou `ic-fermer`, `ic-lecture` pour une vidéo, flèche par défaut.
 
 ## Vidéos
 
