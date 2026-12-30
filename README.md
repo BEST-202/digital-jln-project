@@ -85,9 +85,19 @@ Un lien vers `https://www.youtube.com/watch?v=…` ouvre la vidéo dans la page 
 
 Dans `.htaccess`, retirer le `#` devant les lignes du bloc « Mode maintenance ». Seules les pages Maintenance, Qui sommes-nous et Contact restent alors ouvertes ; les autres adresses affichent la page de maintenance avec le code 503. Remettre les `#` pour rouvrir le site.
 
+## Mesurer les visites
+
+`src/public/visites/` compte les visites des huit sites sur l'hébergement même, sans Google ni cookie.
+
+- `compter.js` signale chaque page vue à `compter.php`. `outils/assembler.py` l'ajoute à toutes les pages, sites des centres compris, sauf 404 et maintenance.
+- Les chiffres se lisent sur `https://www.jlnmission.org/visites/`, avec le lien privé `?cle=…`. Ne jamais écrire la clé dans ce dépôt.
+- Les données sont dans `visites-donnees/`, à côté de `public_html` : remplacer le site ne les efface pas. `acces.txt` y contient l'empreinte SHA-256 de la clé ; la remplacer change le lien.
+- Un visiteur compte une fois par jour. L'adresse IP n'est pas enregistrée : elle sert à calculer un code, avec un « sel » effacé le lendemain. Un changement de réseau dans la journée peut compter deux fois la même personne.
+- Le pays vient du fuseau horaire de l'appareil. Les robots connus sont écartés.
+
 ## Formulaires
 
-Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne stocke rien et n'envoie rien à un autre service. Le numéro se change au début de `src/public/assets/js/contact.js`, et dans les liens des pages et du pied de page.
+Le visiteur envoie lui-même son message depuis WhatsApp. Le site ne garde pas ces messages et ne les envoie à aucun autre service. Le numéro se change au début de `src/public/assets/js/contact.js`, et dans les liens des pages et du pied de page.
 
 ## À compléter avec la mission
 
