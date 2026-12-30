@@ -14,7 +14,9 @@ L'en-tête et le pied de page sont répétés dans chaque fichier : un changemen
 
 ## Mettre en ligne
 
-Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ». Le site ne fonctionne pas dans un sous-dossier : la page 404 et `.htaccess` partent de la racine.
+Adresse prévue : https://www.jlnmission.org/allogrossesse/. Dans l'hébergement de jlnmission.org, créer le dossier `allogrossesse` à la racine et y téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché). Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
+
+Le nom du dossier est écrit dans `.htaccess`, `404.html`, et dans les balises `canonical` et `og:` des quatre pages : le changer partout si l'adresse change. Le mode maintenance de jlnmission.org ne ferme pas ce dossier, qui a son propre `.htaccess`.
 
 ## Modifier
 
@@ -33,7 +35,6 @@ La page Facebook officielle demande une connexion : son contenu n'a pas été re
 
 ## À compléter avec la mission
 
-- Adresse du site (domaine ou sous-domaine), puis `canonical`, `og:url`, image de partage et plan du site
 - Textes et photos de la page Facebook
 - Jour, heure et chaîne de l'émission, si elle continue
 - Accord des couples qui témoignent, et de la femme visible sur `couple.webp`
@@ -54,6 +55,7 @@ Images, toutes réelles et seulement recadrées (`main-bebe.webp` est aussi écl
 | `emissions.webp` | Émission du 28 octobre (QkSh32N2bsA) |
 | `couple.webp` | Film du vernissage de « 40 semaines pour mon bébé » (m808JGSc28Q) |
 | `grossesse.webp` | Couverture de « Comprendre l'esprit de stérilité » |
+| `partage.jpg` | Image de partage : l'ouverture de l'accueil |
 | `apotre-levi.webp` | Portrait fourni par la mission |
 
 ## Styles et boutons

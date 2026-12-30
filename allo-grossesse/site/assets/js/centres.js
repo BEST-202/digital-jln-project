@@ -2,13 +2,13 @@
   // ---- Adresses des autres centres de JLN Mission : c'est ici, et seulement ici, qu'on les change. ----
   // Pour masquer un centre dont le site n'est pas encore en ligne, supprimer sa ligne.
   const CENTRES = [
-    ['Terre Sacrée', 'https://terresacree.jlnmission.org/'],
-    ['Refuge d’Amour', 'https://refugeamour.jlnmission.org/'],
-    ['Kenawe Éditions', 'https://kenawe.jlnmission.org/'],
+    ['Terre Sacrée', 'https://www.jlnmission.org/terresacree/'],
+    ['Refuge d’Amour', 'https://www.jlnmission.org/refugeamour/'],
+    ['Kenawe Éditions', 'https://www.jlnmission.org/kenawe/'],
     ['Alliance Academy', 'https://aa.jlnmission.org/'],
-    ['JLN Partenaire', 'https://partenaire.jlnmission.org/'],
-    ['JLN Média', 'https://media.jlnmission.org/'],
-    ['Losambo', 'https://losambo.jlnmission.org/'],
+    ['JLN Partenaire', 'https://www.jlnmission.org/partenaire/'],
+    ['JLN Média', 'https://www.jlnmission.org/media/'],
+    ['Losambo', 'https://www.jlnmission.org/losambo/'],
   ];
   // -----------------------------------------------------------------------------------------------------
   const bloc = document.querySelector('.centres');
