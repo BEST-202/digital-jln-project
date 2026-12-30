@@ -1,0 +1,23 @@
+# Site Terre Sacrée, dans le dossier /terresacree/ de jlnmission.org.
+# Écrit par construire.mjs depuis src/htaccess.
+ErrorDocument 404 /terresacree/404.html
+
+RewriteEngine On
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Adresses sans « .html » : cultes.html mène à cultes.
+RewriteCond %{THE_REQUEST} /index\.html[\s?]
+RewriteRule ^index\.html$ /terresacree/ [L,R=301]
+RewriteCond %{THE_REQUEST} \.html[\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\.)([^/]+)\.html$ /terresacree/$1 [L,R=301]
+# Une barre à la fin : cultes/ mène à cultes.
+RewriteCond %{DOCUMENT_ROOT}/terresacree/$1.html -f
+RewriteRule ^([^/.]+)/$ /terresacree/$1 [L,R=301]
+
+# L'adresse cultes affiche le fichier cultes.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
