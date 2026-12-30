@@ -28,6 +28,7 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 - **Ajouter une vidéo** : une ligne en haut de `src/donnees/videos.txt`, et sa miniature `src/public/assets/img/videos/IDENTIFIANT.webp` (640 × 360).
 - **Vidéos courtes** : `src/donnees/brefs.txt`. **Photos** : `src/donnees/photos.txt`.
 - **Programmes de l'écran d'ouverture** : la liste `ecrans` de `src/build.js`. Chaque image vient du programme nommé, et le bouton lance une de ses vidéos.
+- **Adresses du site mère et des centres** : `src/donnees/centres.txt`, seul endroit où elles sont écrites. Sauf jlnmission.org et aa.jlnmission.org, elles sont prévues et pas encore en ligne.
 - **Menu, pied de page** : `src/gabarit.html`.
 
 ## Vidéos
@@ -46,7 +47,7 @@ Elles se lisent dans le site avec le lecteur YouTube, y compris les vidéos cour
 
 - Logo propre à JLN Média : le site porte le monogramme JLN suivi de « Média ». Le logo dessiné pour Canal Mission a été écarté.
 - Numéro ou adresse propres au centre, s'il y en a.
-- Adresse du site, puis `canonical`, `og:url` et image de partage.
+- Adresse du site (prévue : media.jlnmission.org), puis `canonical`, `og:url` et image de partage.
 
 ## Design
 

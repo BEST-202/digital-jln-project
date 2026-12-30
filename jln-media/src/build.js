@@ -42,7 +42,12 @@ const ecrans = [
   ['trone', 'Trône Blanc', 'uQox3OYe53g', '48% 20%'],
   ['entretiens', 'Entretiens', 'zl4R8dJcXu4', '45% 20%'],
 ];
+// Le site mère et les autres centres (src/donnees/centres.txt)
+const centres = lignes('donnees/centres.txt');
+const mere = centres.find(c => c[0] === 'mission')[3];
 const blocs = {
+  mere,
+  centres: centres.filter(c => !['mission', 'media'].includes(c[0])).map(([, nom, role, url]) => `<li><a href="${url}"><b>${nom}</b><small>${role}</small></a></li>`).join('\n      '),
   ecrans: ecrans.map(([f, , , cadre], i) => `<img src="assets/img/ecrans/${f}.webp" alt="" style="object-position:${cadre}"${i ? ' loading="lazy" hidden' : ' fetchpriority="high"'}>`).join('\n    '),
   fiches: ecrans.map(([, , id], i) => {
     const v = video(id);

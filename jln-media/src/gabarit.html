@@ -20,6 +20,7 @@
 {{icones}}
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
+  <a class="mere" href="{{mere}}">Un centre de <b>JLN Mission</b><svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
   <a class="marque" href="{{base}}index.html" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
   <button class="bascule" type="button" aria-expanded="false" aria-controls="pages"><span class="sr">Menu</span><i></i></button>
   <nav id="pages" aria-label="Pages du site">
@@ -33,20 +34,24 @@
 {{page}}
 </main>
 <footer class="pied">
-  <a class="marque" href="{{base}}index.html" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
-  <p>Centre de production de la Mission Jésus Lumière des Nations</p>
+  <a class="mission" href="{{mere}}"><svg aria-hidden="true"><use href="#i-jln"/></svg><span><b>JLN Mission</b>JLN Média est le centre de production de la Mission Jésus Lumière des Nations</span></a>
   <ul class="reseaux">
     <li><a href="https://www.youtube.com/@TERRESACREETV-CANALMISSION"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="sr">YouTube</span></a></li>
     <li><a href="https://www.facebook.com/pasteurlevi"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="sr">Facebook</span></a></li>
     <li><a href="https://www.tiktok.com/@levikongolo.officiel"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span class="sr">TikTok</span></a></li>
     <li><a href="https://www.instagram.com/levi_kongolo/"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="sr">Instagram</span></a></li>
   </ul>
+  <nav class="centres" aria-labelledby="autres-centres">
+    <h2 id="autres-centres">Nos autres centres</h2>
+    <ul>
+      {{centres}}
+    </ul>
+  </nav>
   <ul class="liens">
     <li><a href="{{base}}videos.html">Vidéos</a></li>
     <li><a href="{{base}}photos.html">Photos</a></li>
     <li><a href="{{base}}centre.html">Le centre</a></li>
     <li><a href="{{base}}centre.html#contact">Contact</a></li>
-    <li><a href="https://www.jlnmission.org/">JLN Mission</a></li>
   </ul>
 </footer>
 <script src="{{base}}assets/js/site.js"></script>
