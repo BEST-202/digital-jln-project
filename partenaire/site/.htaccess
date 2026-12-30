@@ -1,0 +1,24 @@
+# Ce site vit dans jlnmission.org/partenaire. Si le dossier change de nom,
+# remplacer « /partenaire/ » partout dans ce fichier et dans les pages.
+ErrorDocument 404 /partenaire/404.html
+
+RewriteEngine On
+RewriteBase /partenaire/
+
+# Forcer HTTPS (la règle du site principal ne s'applique pas dans ce dossier)
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Adresses sans « .html » : mission.html mène à mission.
+RewriteCond %{THE_REQUEST} /index\.html[\s?]
+RewriteRule ^index\.html$ /partenaire/ [L,R=301]
+RewriteCond %{THE_REQUEST} \.html[\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\.)([^/]+)\.html$ /partenaire/$1 [L,R=301]
+# Une barre à la fin : mission/ mène à mission.
+RewriteCond %{DOCUMENT_ROOT}/partenaire/$1.html -f
+RewriteRule ^([^/.]+)/$ /partenaire/$1 [L,R=301]
+
+# mission affiche le fichier mission.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
