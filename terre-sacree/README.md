@@ -1,6 +1,6 @@
 # Site Terre Sacrée
 
-Site statique en français de Terre Sacrée, église et centre de formation de JLN, distinct de `jlnmission.org`. Seul le dossier `site/` est mis en ligne.
+Site statique en français de Terre Sacrée, église et centre de formation de JLN, publié dans `www.jlnmission.org/terresacree/`. Seul le dossier `site/` est mis en ligne.
 
 | Page | Fichier |
 |---|---|
@@ -33,9 +33,10 @@ Les couleurs, le cadre arrondi et le S viennent du logo, tracé en vectoriel dan
 - Adresse de Ma Campagne : 9 avenue Colonel Mpia sur `missionjln.org`, mais 7 sur l'affiche de Matondo 2026.
 - Numéro à utiliser : pour l'instant celui de JLN Mission.
 - Adresses de Matadi, Lubumbashi, Bunia, Paris, Tours, Berlin, Cotonou et Johannesburg.
-- Adresse du site, puis `canonical`, `og:url` et `og:image`.
 - Lecture des vidéos sur le site en ligne : YouTube autorise l'intégration des quatre, mais la lecture n'a pas été testée.
 
-## Liens avec le site mère et les autres centres
+## Adresse et liens avec les autres sites
 
-Chaque page renvoie à `www.jlnmission.org` (bandeau du haut et pied de page) et aux sept autres sites (« Nos autres centres »). Toutes ces adresses sont dans `src/sites.json` : les changer là, puis `npm run site`. Les sous-domaines sont prévus, pas encore en ligne ; celui d'Alliance Academy, `aa.jlnmission.org`, est confirmé par BEST.
+Le site va dans le dossier `terresacree/` de `www.jlnmission.org` (choix de BEST, 30 décembre 2026). Chaque page renvoie au site mère (bandeau du haut et pied de page) et aux sept autres centres. Toutes ces adresses, la sienne comprise, sont dans `src/sites.json` : les changer là, puis `npm run site`. Les balises de partage, `site/.htaccess` et la page 404 suivent.
+
+Les adresses n'ont pas de « .html ». C'est `site/.htaccess` (écrit depuis `src/htaccess`) qui les fait marcher, donc il faut le mettre en ligne avec le reste. L'image de partage est `site/assets/img/partage.jpg`.

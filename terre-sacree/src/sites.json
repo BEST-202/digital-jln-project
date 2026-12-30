@@ -1,12 +1,13 @@
 {
+  "ici": "https://www.jlnmission.org/terresacree/",
   "mere": "https://www.jlnmission.org/",
   "centres": {
-    "Allô Grossesse": "https://allogrossesse.jlnmission.org/",
-    "Refuge d’Amour": "https://refugeamour.jlnmission.org/",
-    "Kenawe Éditions": "https://kenawe.jlnmission.org/",
+    "Allô Grossesse": "https://www.jlnmission.org/allogrossesse/",
+    "Refuge d’Amour": "https://www.jlnmission.org/refugeamour/",
+    "Kenawe Éditions": "https://www.jlnmission.org/kenawe/",
     "Alliance Academy": "https://aa.jlnmission.org/",
-    "JLN Partenaire": "https://partenaire.jlnmission.org/",
-    "JLN Média": "https://media.jlnmission.org/",
-    "Losambo": "https://losambo.jlnmission.org/"
+    "JLN Partenaire": "https://www.jlnmission.org/partenaire/",
+    "JLN Média": "https://www.jlnmission.org/media/",
+    "Losambo": "https://www.jlnmission.org/losambo/"
   }
 }
