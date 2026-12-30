@@ -45,8 +45,12 @@ const ecrans = [
 // Le site mère et les autres centres (src/donnees/centres.txt)
 const centres = lignes('donnees/centres.txt');
 const mere = centres.find(c => c[0] === 'mission')[3];
+// L'adresse de ce site, et son dossier sur le serveur : /media/
+const ici = centres.find(c => c[0] === 'media')[3];
+const dossier = new URL(ici).pathname;
 const blocs = {
   mere,
+  ici,
   centres: centres.filter(c => !['mission', 'media'].includes(c[0])).map(([, nom, role, url]) => `<li><a href="${url}"><b>${nom}</b><small>${role}</small></a></li>`).join('\n      '),
   ecrans: ecrans.map(([f, , , cadre], i) => `<img src="assets/img/ecrans/${f}.webp" alt="" style="object-position:${cadre}"${i ? ' loading="lazy" hidden' : ' fetchpriority="high"'}>`).join('\n    '),
   fiches: ecrans.map(([, , id], i) => {
@@ -69,13 +73,17 @@ const blocs = {
 rmSync(site, { recursive: true, force: true });
 mkdirSync(site, { recursive: true });
 cpSync(join(src, 'public'), site, { recursive: true });
+writeFileSync(join(site, '.htaccess'), lire('public/.htaccess').replaceAll('{{dossier}}', dossier));
 const gabarit = lire('gabarit.html');
 for (const f of readdirSync(join(src, 'pages'))) {
   const [, tete, corps] = lire(`pages/${f}`).match(/^<!--\n([\s\S]*?)-->\n([\s\S]*)$/);
   const infos = Object.fromEntries(tete.trim().split('\n').map(l => l.split(/: (.*)/s)));
-  // La page 404 s'affiche à n'importe quelle adresse : ses liens partent de la racine.
-  const valeurs = { ...infos, base: f === '404.html' ? '/' : '', icones: lire('icones.svg').trim(), page: corps.trim(), ...blocs };
   const nom = f.replace('.html', '');
+  // La page 404 s'affiche à n'importe quelle adresse : ses liens partent du dossier du site.
+  const base = nom === '404' ? dossier : '';
+  const url = ici + (nom === 'index' ? '' : nom);
+  const reference = nom === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">`;
+  const valeurs = { ...infos, base, accueil: base || './', reference, icones: lire('icones.svg').trim(), page: corps.trim(), ...blocs };
   const remplir = t => t.replace(/{{([\w-]+)}}/g, (tout, c) => {
     if (c.startsWith('ici-')) return c === `ici-${nom}` ? ' aria-current="page"' : '';
     if (!(c in valeurs)) throw new Error(`${f} : ${tout} inconnu`);

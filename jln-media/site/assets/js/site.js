@@ -139,7 +139,7 @@ for (const piste of tous('.piste')) {
   new ResizeObserver(etat).observe(piste);
 }
 
-// Page Vidéos : recherche, filtres, et affichage par groupes. videos.html#matondo ouvre le filtre Matondo.
+// Page Vidéos : recherche, filtres, et affichage par groupes. videos#matondo ouvre le filtre Matondo.
 const tri = un('.tri');
 if (tri) {
   tri.hidden = false;

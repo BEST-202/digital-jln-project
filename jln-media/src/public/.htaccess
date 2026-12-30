@@ -1,6 +1,19 @@
-ErrorDocument 404 /404.html
+# Ce fichier va dans le dossier {{dossier}} du site jlnmission.org
+ErrorDocument 404 {{dossier}}404.html
+
 RewriteEngine On
+RewriteBase {{dossier}}
 
 # Forcer HTTPS
 RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Adresses sans « .html » : videos.html mène à videos, index.html à l'accueil
+RewriteCond %{THE_REQUEST} \s[^\s?]*/index\.html[\s?]
+RewriteRule ^index\.html$ {{dossier}} [L,R=301]
+RewriteCond %{THE_REQUEST} \s[^\s?]*\.html[\s?]
+RewriteRule ^(videos|photos|centre)\.html$ {{dossier}}$1 [L,R=301]
+RewriteRule ^(videos|photos|centre)/$ {{dossier}}$1 [L,R=301]
+
+# videos affiche le fichier videos.html
+RewriteRule ^(videos|photos|centre)$ $1.html [L]

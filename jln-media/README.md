@@ -1,6 +1,6 @@
 # Site JLN Média
 
-Site statique en français du centre de production de JLN, distinct de `jlnmission.org`.
+Site statique en français du centre de production de JLN, dans le dossier `/media/` de `jlnmission.org`.
 
 | Page | Fichier |
 |---|---|
@@ -21,14 +21,16 @@ npm run build
 
 ## Mettre en ligne
 
-Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. La page 404 part de la racine : le site ne va pas dans un sous-dossier.
+Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), dans le dossier `media` de `www.jlnmission.org`. Les pages ont des adresses sans `.html` (`/media/videos`), grâce à `.htaccess`.
+
+Pour changer de dossier, modifier la ligne `media` de `src/donnees/centres.txt`, puis relancer `npm run build` : la page 404, `.htaccess`, les liens canoniques et de partage suivent.
 
 ## Modifier
 
 - **Ajouter une vidéo** : une ligne en haut de `src/donnees/videos.txt`, et sa miniature `src/public/assets/img/videos/IDENTIFIANT.webp` (640 × 360).
 - **Vidéos courtes** : `src/donnees/brefs.txt`. **Photos** : `src/donnees/photos.txt`.
 - **Programmes de l'écran d'ouverture** : la liste `ecrans` de `src/build.js`. Chaque image vient du programme nommé, et le bouton lance une de ses vidéos.
-- **Adresses du site mère et des centres** : `src/donnees/centres.txt`, seul endroit où elles sont écrites. Sauf jlnmission.org et aa.jlnmission.org, elles sont prévues et pas encore en ligne.
+- **Adresses du site mère et des centres** : `src/donnees/centres.txt`, seul endroit où elles sont écrites. Les centres sont des dossiers de jlnmission.org, sauf Alliance Academy (aa.jlnmission.org).
 - **Menu, pied de page** : `src/gabarit.html`.
 
 ## Vidéos
@@ -47,7 +49,6 @@ Elles se lisent dans le site avec le lecteur YouTube, y compris les vidéos cour
 
 - Logo propre à JLN Média : le site porte le monogramme JLN suivi de « Média ». Le logo dessiné pour Canal Mission a été écarté.
 - Numéro ou adresse propres au centre, s'il y en a.
-- Adresse du site (prévue : media.jlnmission.org), puis `canonical`, `og:url` et image de partage.
 
 ## Design
 

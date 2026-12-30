@@ -10,6 +10,11 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{{titre}}">
 <meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{ici}}assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{reference}}
 <meta name="theme-color" content="#08071a">
 <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{base}}assets/polices/sofia-condensee.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,12 +26,12 @@
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
   <a class="mere" href="{{mere}}">Un centre de <b>JLN Mission</b><svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
-  <a class="marque" href="{{base}}index.html" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
+  <a class="marque" href="{{accueil}}" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
   <button class="bascule" type="button" aria-expanded="false" aria-controls="pages"><span class="sr">Menu</span><i></i></button>
   <nav id="pages" aria-label="Pages du site">
-    <a href="{{base}}videos.html"{{ici-videos}}>Vidéos</a>
-    <a href="{{base}}photos.html"{{ici-photos}}>Photos</a>
-    <a href="{{base}}centre.html"{{ici-centre}}>Le centre</a>
+    <a href="{{base}}videos"{{ici-videos}}>Vidéos</a>
+    <a href="{{base}}photos"{{ici-photos}}>Photos</a>
+    <a href="{{base}}centre"{{ici-centre}}>Le centre</a>
     <a class="bouton" href="https://www.youtube.com/@TERRESACREETV-CANALMISSION?sub_confirmation=1"><svg aria-hidden="true"><use href="#i-youtube"/></svg>S’abonner</a>
   </nav>
 </header>
@@ -48,10 +53,10 @@
     </ul>
   </nav>
   <ul class="liens">
-    <li><a href="{{base}}videos.html">Vidéos</a></li>
-    <li><a href="{{base}}photos.html">Photos</a></li>
-    <li><a href="{{base}}centre.html">Le centre</a></li>
-    <li><a href="{{base}}centre.html#contact">Contact</a></li>
+    <li><a href="{{base}}videos">Vidéos</a></li>
+    <li><a href="{{base}}photos">Photos</a></li>
+    <li><a href="{{base}}centre">Le centre</a></li>
+    <li><a href="{{base}}centre#contact">Contact</a></li>
   </ul>
 </footer>
 <script src="{{base}}assets/js/site.js"></script>
