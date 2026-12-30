@@ -1,6 +1,6 @@
 # Site JLN Partenaire
 
-Site statique en français de JLN Partenaire, le centre de partenariat de la Mission Jésus Lumière des Nations. Il est distinct de `jlnmission.org`. Seul le dossier `site/` est mis en ligne.
+Site statique en français de JLN Partenaire, le centre de partenariat de la Mission Jésus Lumière des Nations. Son adresse sera `https://www.jlnmission.org/partenaire/`. Seul le dossier `site/` est mis en ligne.
 
 | Page | Fichier |
 |---|---|
@@ -22,11 +22,13 @@ L'en-tête et le pied de page sont répétés dans chaque fichier : un changemen
 
 ## Mettre en ligne
 
-Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
+Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), dans un dossier `partenaire` à côté des pages de `jlnmission.org`. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
+
+Le nom du dossier est écrit dans `.htaccess`, `404.html` et les balises `canonical`, `og:url` et `og:image` des pages. Les autres liens sont relatifs. Les règles du `.htaccess` principal, dont le mode maintenance, ne s'appliquent pas dans ce dossier.
 
 ## Site mère et autres centres
 
-Chaque page mène à `jlnmission.org` (mention tout en haut et logo du pied de page) et aux sept autres centres. Les adresses sont dans `centres.json` : les corriger là, puis lancer `npm run centres`, qui les écrit dans toutes les pages. Le 29 décembre 2026, les sous-domaines sont prévus mais pas en ligne, sauf `aa.jlnmission.org` (Alliance Academy).
+Chaque page mène à `jlnmission.org` (mention tout en haut et logo du pied de page) et aux sept autres centres. Les adresses sont dans `centres.json` : les corriger là, puis lancer `npm run centres`, qui les écrit dans toutes les pages. Les centres sont des dossiers de `jlnmission.org`, sauf Alliance Academy, qui reste à `aa.jlnmission.org`. Le 30 décembre 2026, ces dossiers ne sont pas encore en ligne.
 
 ## Modifier
 
@@ -53,5 +55,4 @@ La même description YouTube donne deux autres moyens, laissés de côté en att
 ## À compléter avec l'équipe
 
 - Confirmation du compte bancaire et du numéro qui reçoit les demandes de partenariat
-- Adresse du site, puis `canonical`, `og:url` et `og:image` (`assets/img/partage.jpg` est prête)
 - Logo du centre, s'il en existe un
