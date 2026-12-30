@@ -165,6 +165,8 @@ for (const { fichier } of pages) {
   const html = lire(site, fichier).replace(/<style>[\s\S]*?<\/style>/, '');
   for (const [, lien] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     if (/^(https?:|tel:|data:)/.test(lien)) continue;
+    // Les sites des centres sont des dossiers ajoutés à la mise en ligne (outils/assembler.py).
+    if (CENTRES.some(c => c.site === lien)) continue;
     const [chemin, ancre] = lien.split('?')[0].split('#');
     const cible = chemin.replace(/^\//, '') || (chemin === '/' ? 'index.html' : fichier);
     if (!existsSync(join(site, cible))) casses.push(`${fichier} → ${lien}`);

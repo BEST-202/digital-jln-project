@@ -18,16 +18,17 @@ export const MENU = [
 ];
 
 // Le site de chaque centre : toutes les pages prennent l'adresse ici.
+// Sept sites sont des dossiers de jlnmission.org ; Alliance Academy a son sous-domaine.
 // Adresse vide ('') : le centre n'a pas de lien « Visiter le site », et sa carte mène à Nos centres.
 export const CENTRES = [
-  { id: 'terre-sacree', nom: 'Terre Sacrée', site: 'https://terresacree.jlnmission.org' },
-  { id: 'allo-grossesse', nom: 'Allô Grossesse', site: 'https://allogrossesse.jlnmission.org' },
-  { id: 'refuge-amour', nom: 'Refuge d’Amour', site: 'https://refugeamour.jlnmission.org' },
-  { id: 'kenawe', nom: 'Kenawe Éditions', site: 'https://kenawe.jlnmission.org' },
+  { id: 'terre-sacree', nom: 'Terre Sacrée', site: '/terresacree/' },
+  { id: 'allo-grossesse', nom: 'Allô Grossesse', site: '/allogrossesse/' },
+  { id: 'refuge-amour', nom: 'Refuge d’Amour', site: '/refugeamour/' },
+  { id: 'kenawe', nom: 'Kenawe Éditions', site: '/kenawe/' },
   { id: 'alliance-academy', nom: 'Alliance Academy', site: 'https://aa.jlnmission.org' },
-  { id: 'partenaire', nom: 'JLN Partenaire', site: 'https://partenaire.jlnmission.org' },
-  { id: 'jln-media', nom: 'JLN Média', site: 'https://media.jlnmission.org' },
-  { id: 'losambo', nom: 'Losambo', site: 'https://losambo.jlnmission.org' },
+  { id: 'partenaire', nom: 'JLN Partenaire', site: '/partenaire/' },
+  { id: 'jln-media', nom: 'JLN Média', site: '/media/' },
+  { id: 'losambo', nom: 'Losambo', site: '/losambo/' },
 ];
 
 export const VERSETS = {

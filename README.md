@@ -40,7 +40,7 @@ Les anciennes adresses en `.html` mènent aux nouvelles. `a-propos.html`, `struc
 - `vitrine.css` : l'accueil. `site.css` : les pages intérieures. `contact.css` : les formulaires. `accueil.css` : la page de maintenance. `nations.css` : le globe.
 - `corps: class="vitrine"` en tête d'une page pose l'en-tête sur la photo ; il devient blanc quand on descend.
 - Les églises du globe sont dans `src/gabarit/villes.html`, commun à l'accueil et à Nos églises. Pour en ajouter une, copier un bouton : `data-lieu` donne la latitude et la longitude, `data-adresse` l'adresse. `eglises#paris` ouvre le globe sur Paris. `data-parcours` marque une ville de l’histoire de JLN, dessinée en cercle vide.
-- Les adresses des sites des centres sont dans `CENTRES`, dans `src/site.js`. L'accueil, Nos centres et le pied de page les reprennent. Une adresse vide retire le lien.
+- Les adresses des sites des centres sont dans `CENTRES`, dans `src/site.js`. L'accueil, Nos centres et le pied de page les reprennent. Une adresse vide retire le lien. Sept sites sont des dossiers de jlnmission.org : `python3 outils/assembler.py` les réunit avec le site mère dans un seul zip.
 
 - Adresses, couvertures de livres et photos d'ATMO, d'Alliance, de Matondo et des dédicaces : [missionjln.org](https://missionjln.org). Aucune image n'est générée par IA.
 - Image de la Terre : NASA, domaine public. Titres : police Marcellus, licence SIL OFL.
