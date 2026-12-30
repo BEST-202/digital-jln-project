@@ -36,8 +36,9 @@
   .haut{position:relative;z-index:5;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem var(--spacing-marge);background:var(--color-blanc);box-shadow:0 1px 0 #d9e3e7;view-transition-name:haut}
   .marque{display:flex;align-items:center;gap:.9rem;color:var(--color-encre);text-decoration:none}
   .marque svg{flex:none;width:52px;height:auto;fill:var(--color-petrole)}
-  .marque b{display:block;font:700 1.375rem/1.15 var(--font-sans);letter-spacing:-.01em}
-  .marque small{display:block;font-size:.9375rem;line-height:1.3;color:var(--color-doux)}
+  /* « Jésus Lumière des Nations » passe avant « Mission ». */
+  .marque b{display:block;font:500 .875rem/1.2 var(--font-sans);color:var(--color-doux)}
+  .marque small{display:block;font:400 1.375rem/1.2 var(--grave,var(--font-sans));white-space:nowrap}
   .pages{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem}
   .pages a{position:relative;display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.5rem .8rem;white-space:nowrap;border-radius:12px;font-weight:500;font-size:1.0625rem;line-height:1.2;color:var(--color-encre);text-decoration:none;transition:background-color .2s,color .2s}
   .pages a:hover{background:var(--color-brume)}
@@ -96,11 +97,12 @@
   @media (max-width:760px){
     .marque{gap:.75rem}
     .marque svg{width:46px}
-    .marque b{font-size:1.25rem}
-    .marque small{font-size:.875rem}
+    .marque b{font-size:.8125rem}
+    .marque small{font-size:clamp(1rem,4.9vw,1.25rem)}
   }
 
-  @media (max-width:360px){.marque small{font-size:.8125rem;letter-spacing:-.01em}.marque svg{width:42px}.haut{gap:.6rem}}
+  @media (min-width:1024px) and (max-width:1200px){.marque{gap:.75rem}.marque small{font-size:1.125rem}}
+  @media (max-width:360px){.marque small{font-size:clamp(.875rem,4.7vw,1.0625rem)}.marque svg{width:42px}.haut{gap:.6rem}}
 
   /* Titre : les mots montent l'un après l'autre. */
   .mot{display:inline-block;overflow:hidden;padding:.06em .04em .2em 0;margin:-.06em -.04em -.2em 0;vertical-align:top}
