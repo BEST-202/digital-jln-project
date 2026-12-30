@@ -39,7 +39,7 @@
       un('ul', liste).replaceChildren(...commande.map(l => {
         const li = document.createElement('li'), i = new Image(), a = document.createElement('a'), q = document.createElement('div');
         i.src = `assets/img/livres/${l.id}-320.webp`; i.alt = ''; i.width = 320; i.height = 480;
-        a.href = `livres/${l.id}.html`; a.textContent = l.titre;
+        a.href = `livre/${l.id}`; a.textContent = l.titre;
         const n = document.createElement('output'); n.textContent = l.n;
         const b = (s, nom, d) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = s; x.setAttribute('aria-label', `${nom}, ${l.titre}`); x.addEventListener('click', () => { l.n += d; commande = commande.filter(z => z.n > 0); garder(); montrer(); }); return x; };
         q.className = 'quantite'; q.append(b('−', 'Un de moins', -1), n, b('+', 'Un de plus', 1));
@@ -115,7 +115,7 @@
 
   // La couverture touchée grandit jusqu'à la page du livre
   document.addEventListener('click', v => {
-    const i = v.target.closest?.('a[href*="livres/"]')?.querySelector('.livre img');
+    const i = v.target.closest?.('a[href*="livre/"]')?.querySelector('.livre img');
     if (i && !v.defaultPrevented) { tous('.volume img').forEach(x => { x.style.viewTransitionName = 'none'; }); i.style.viewTransitionName = 'couverture'; }
   });
   addEventListener('pageshow', v => { if (v.persisted) { tous('.livre img').forEach(i => { i.style.viewTransitionName = ''; }); tous('.volume img').forEach(x => { x.style.viewTransitionName = ''; }); } });

@@ -1,12 +1,14 @@
 # Site Kenawe Éditions
 
-Site vitrine statique en français de Kenawe Éditions, distinct de `jlnmission.org`. Seul le dossier `site/` se met en ligne.
+Site vitrine statique en français de Kenawe Éditions, prévu à `https://www.jlnmission.org/kenawe/`. Le contenu de `site/` va dans le dossier `kenawe/` de jlnmission.org.
+
+Les adresses n'ont pas de « .html » : c'est `site/.htaccess` qui les fait marcher, donc le site se teste avec Apache, dans un dossier `kenawe/`.
 
 | Page | Fichier |
 |---|---|
 | Accueil | `index.html` |
 | Catalogue des 65 livres, par rayon, avec recherche | `livres.html` |
-| Une page par livre | `livres/*.html` |
+| Une page par livre | `livre/*.html` |
 | Vocation et photos | `maison.html` |
 | Commande de plusieurs livres sur WhatsApp | `commander.html` |
 
@@ -16,7 +18,7 @@ Les pages sont fabriquées : ne pas les corriger à la main dans `site/`.
 
 - **Un livre** : une ligne dans `donnees/livres.json`, et deux couvertures à plat dans `site/assets/img/livres/` (`id.webp` en 640 × 960, `id-320.webp` en 320 × 480). `couleur` est le fond de la page ; il porte du texte blanc.
 - **Textes, menu, numéro WhatsApp** : `construire.mjs`.
-- **Adresses de JLN Mission et des autres centres** : `donnees/reseau.json`, le seul endroit où elles sont écrites.
+- **Adresses de ce site, de JLN Mission et des autres centres** : `donnees/reseau.json`, le seul endroit où elles sont écrites. Changer `ici` met aussi à jour `.htaccess`, la page 404, le plan du site et les liens de partage.
 - **Styles** : Tailwind CSS 4, dans `styles/site.css`.
 - Puis `npm install` et `npm run build`.
 
@@ -41,5 +43,4 @@ Ajout de notre part : « La prière accompagne le suivi médical, elle ne le rem
 - Le titre « L'administration dans l'Église », écrit ainsi sur la couverture ; le catalogue dit « de l'Église ».
 - Le dos de « Je m'oppose au divorce » porte « Je m'oppose au mariage » sur l'image du livre.
 - « Pouvoir invisible des femmes des serviteurs de Dieu » (David Kalonji Kabunga), édité par Kenawe selon Amazon, et « 1000 prières pour ma nation », en vente sur Eglise Shop : absents du catalogue.
-- Les adresses en `.jlnmission.org` des centres : prévues, pas encore en ligne, sauf Alliance Academy (`aa.jlnmission.org`).
-- L'adresse du site, prévue à `kenawe.jlnmission.org`. Ensuite, mettre une adresse complète dans `og:image` et ajouter `canonical` et le plan du site.
+- Les autres centres dans jlnmission.org : leurs liens ne marcheront qu'une fois leurs dossiers en ligne.

@@ -5,7 +5,11 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 const lire = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const livres = lire('donnees/livres.json');
 const logo = lire('donnees/logo.json');
-const { mere, centres } = lire('donnees/reseau.json'); // adresses de JLN Mission et des autres centres
+const { ici: ADRESSE, mere, centres } = lire('donnees/reseau.json'); // adresses de ce site, de JLN Mission et des autres centres
+const DOSSIER = new URL(ADRESSE).pathname; // « /kenawe/ »
+const plan = [];
+// Les pages sont servies sans « .html » (voir .htaccess) : livres.html s'affiche à l'adresse livres.
+const sansHtml = h => h.replace(/(^|\/)index\.html/, '$1').replace(/\.html/, '');
 const parId = Object.fromEntries(livres.map(l => [l.id, l]));
 const NUMERO = '243999964995', NUMERO_LU = '+243 999 964 995';
 
@@ -40,11 +44,13 @@ const marque = `<svg class="logo" viewBox="200 190 1900 570" role="img" aria-lab
 const jln = `<svg class="jln" viewBox="66 62 380 320" aria-hidden="true"><path d="M94 62H163V132H94ZM66 274H143C143 295 149 312 163 312V382H155C105 382 66 345 66 290ZM177.500 62H247.500V290C247.500 335 222 370 177.500 380ZM262 312H360.500V382H213C240 364 256 340 262 312ZM262 98L375.500 198V62H445.500V382H375.500V292L262 191Z"/></svg>`;
 
 const img = (l, o = {}) => `<img src="${o.r || ''}assets/img/livres/${l.id}${o.petit ? '-320' : ''}.webp" ${o.petit ? 'width="320" height="480"' : 'width="640" height="960"'} alt="${o.alt ?? ''}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const lien = (l, r = '') => `${r}livres/${l.id}.html`;
+const lien = (l, r = '') => `${r}livre/${l.id}.html`;
 const photo = (n, alt, o = {}) => `<img src="${o.r || ''}assets/img/photos/${n}.webp" alt="${e(alt)}" width="${o.w || 1080}" height="${o.h || 720}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 function page({ fichier, titre, description, corps, r = '', classe = '', couleur = '#3b3b3a', ici = '', image = 'assets/img/partage.jpg' }) {
   const nav = [['livres.html', 'Les livres'], ['livres.html#home-library', 'Alliance Home Library'], ['maison.html', 'La maison']];
+  const adresse = ADRESSE + sansHtml(fichier);
+  if (ici !== '404') plan.push(adresse);
   const html = `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -53,12 +59,14 @@ function page({ fichier, titre, description, corps, r = '', classe = '', couleur
 <title>${e(titre)}</title>
 <meta name="description" content="${e(description)}">
 <meta name="theme-color" content="${couleur}">
+${ici === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${adresse}">
+<meta property="og:url" content="${adresse}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kenawe Éditions">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${e(titre)}">
 <meta property="og:description" content="${e(description)}">
-<meta property="og:image" content="${r}${image}">
+<meta property="og:image" content="${ADRESSE}${image}">
 <link rel="icon" href="${r}assets/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r}assets/img/icone.png">
 <link rel="preload" href="${r}assets/polices/alegreya.woff2" as="font" type="font/woff2" crossorigin>
@@ -88,7 +96,7 @@ ${corps}
   <nav aria-label="Rayons">${rayons.map(y => `<a href="${r}livres.html#${y.id}">${y.nom}</a>`).join('')}</nav>
   <nav aria-label="Contact"><a href="${wa('Bonjour Kenawe Éditions, ')}">WhatsApp ${NUMERO_LU.replace(/ /g, '\u00a0')}</a><a href="${r}commander.html">Commander</a><a href="${r}maison.html">La maison</a></nav>
   <div class="reseau">
-    <a class="vers-mere" href="${mere.url}">${jln}<span>Un centre de ${mere.nom}<small>${mere.url.replace('https://www.', '')}</small></span></a>
+    <a class="vers-mere" href="${mere.url}">${jln}<span>Un centre de ${mere.nom}<small>${new URL(mere.url).host.replace('www.', '')}</small></span></a>
     <nav aria-labelledby="centres"><h2 id="centres">Nos autres centres</h2><ul>${centres.map(c => `<li><a href="${c.url}">${c.nom}</a></li>`).join('')}</ul></nav>
   </div>
 </footer>
@@ -96,7 +104,7 @@ ${corps}
 </body>
 </html>
 `;
-  writeFileSync(new URL(`site/${fichier}`, import.meta.url), html);
+  writeFileSync(new URL(`site/${fichier}`, import.meta.url), html.replace(/href="(?!https?:)([^"]*\.html[^"]*)"/g, (_, h) => `href="${sansHtml(h) || './'}"`));
 }
 
 /* ---------- Accueil ---------- */
@@ -179,8 +187,8 @@ ${y.id === 'home-library' ? Object.entries(themes).map(([t, n]) => `<div class="
 });
 
 /* ---------- Une page par livre ---------- */
-rmSync(new URL('site/livres/', import.meta.url), { recursive: true, force: true });
-mkdirSync(new URL('site/livres/', import.meta.url));
+rmSync(new URL('site/livre/', import.meta.url), { recursive: true, force: true });
+mkdirSync(new URL('site/livre/', import.meta.url));
 for (const l of livres) {
   const r = '../', rayon = rayons.find(y => y.id === l.rayon);
   const memes = livres.filter(x => x.rayon === l.rayon && (!l.theme || x.theme === l.theme));
@@ -195,7 +203,7 @@ for (const l of livres) {
     (l.table || l.extraits) && `<div class="plus">${l.extraits ? `<h2>Lire un extrait</h2><ul class="extraits">${l.extraits.map(([t, h]) => `<li><a href="${h}">${f(t)}${fleche}</a></li>`).join('')}</ul>` : ''}${l.table ? `<details${l.table.length < 5 ? ' open' : ''}><summary>Table des matières</summary><ol>${l.table.map(t => `<li>${f(t)}</li>`).join('')}</ol></details>` : ''}</div>`,
   ].filter(Boolean);
   page({
-    fichier: `livres/${l.id}.html`, r, classe: 'colore', couleur: l.couleur, ici: 'livre', image: `assets/img/livres/${l.id}.webp`,
+    fichier: `livre/${l.id}.html`, r, classe: 'colore', couleur: l.couleur, ici: 'livre', image: `assets/img/livres/${l.id}.webp`,
     titre: `${l.titre} · Kenawe Éditions`, description: l.description || l.sousTitre,
     corps: `<article class="fiche" style="--c:${l.couleur}">
   <div class="scene"><div class="volume">${img(l, { r, vite: true, alt: `Couverture du livre ${e(l.titre)}` })}</div></div>
@@ -253,8 +261,40 @@ ${livres.filter(l => l.boutique || l.amazon).map(l => `<li><a class="titre" href
 });
 
 page({
-  fichier: '404.html', ici: '404', classe: 'clair', r: '/', titre: 'Page introuvable · Kenawe Éditions', description: 'Cette page n’existe pas.',
-  corps: `<div class="entree"><h1>Page introuvable</h1><p>Cette page n’existe pas ou a changé d’adresse. <a href="/livres.html">Voir les livres</a></p></div>`,
+  fichier: '404.html', ici: '404', classe: 'clair', r: DOSSIER, titre: 'Page introuvable · Kenawe Éditions', description: 'Cette page n’existe pas.',
+  corps: `<div class="entree"><h1>Page introuvable</h1><p>Cette page n’existe pas ou a changé d’adresse. <a href="${DOSSIER}livres.html">Voir les livres</a></p></div>`,
 });
 writeFileSync(new URL('site/assets/img/icone.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 130 700 700"><rect x="170" y="130" width="700" height="700" rx="110" fill="#fff"/><g fill="#bbbcb4">${pages.map(p => `<polygon points="${p}"/>`).join('')}</g><path fill="#3b3b3a" d="${logo.K}"/></svg>`);
+writeFileSync(new URL('site/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${plan.map(a => `<url><loc>${a}</loc></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync(new URL('site/.htaccess', import.meta.url), `# Fabriqué par construire.mjs pour le dossier ${DOSSIER} de jlnmission.org.
+# Ce fichier remplace, dans ce dossier, les règles du .htaccess du site mère.
+ErrorDocument 404 ${DOSSIER}404.html
+Options -Indexes
+RewriteEngine On
+RewriteBase ${DOSSIER}
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# livres.html mène à livres, index.html à l'accueil. 404.html garde son nom.
+RewriteCond %{THE_REQUEST} \\s/+[^\\s?]*index\\.html[\\s?]
+RewriteRule ^index\\.html$ ${DOSSIER} [L,R=301]
+RewriteCond %{THE_REQUEST} \\s/+[^\\s?]+\\.html[\\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\\.)(.+)\\.html$ ${DOSSIER}$1 [L,R=301]
+
+# Une barre en trop : livres/ mène à livres. Le dossier livre/ seul mène au catalogue.
+RewriteRule ^livre/?$ ${DOSSIER}livres [L,R=301]
+RewriteCond %{DOCUMENT_ROOT}${DOSSIER}$1.html -f
+RewriteRule ^(.+)/$ ${DOSSIER}$1 [L,R=301]
+
+# livres affiche le fichier livres.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^.]+)$ $1.html [L]
+`);
 console.log(`${livres.length + 5} pages`);
