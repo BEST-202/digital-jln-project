@@ -1,0 +1,13 @@
+{
+  "ici": "https://www.jlnmission.org/kenawe/",
+  "mere": {"nom": "JLN Mission", "url": "https://www.jlnmission.org/"},
+  "centres": [
+    {"nom": "Terre Sacrée", "url": "https://www.jlnmission.org/terresacree/"},
+    {"nom": "Allô Grossesse", "url": "https://www.jlnmission.org/allogrossesse/"},
+    {"nom": "Refuge d’Amour", "url": "https://www.jlnmission.org/refugeamour/"},
+    {"nom": "Alliance Academy", "url": "https://aa.jlnmission.org"},
+    {"nom": "JLN Partenaire", "url": "https://www.jlnmission.org/partenaire/"},
+    {"nom": "JLN Média", "url": "https://www.jlnmission.org/media/"},
+    {"nom": "Losambo", "url": "https://www.jlnmission.org/losambo/"}
+  ]
+}

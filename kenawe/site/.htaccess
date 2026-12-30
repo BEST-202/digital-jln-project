@@ -1,0 +1,26 @@
+# Fabriqué par construire.mjs pour le dossier /kenawe/ de jlnmission.org.
+# Ce fichier remplace, dans ce dossier, les règles du .htaccess du site mère.
+ErrorDocument 404 /kenawe/404.html
+Options -Indexes
+RewriteEngine On
+RewriteBase /kenawe/
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# livres.html mène à livres, index.html à l'accueil. 404.html garde son nom.
+RewriteCond %{THE_REQUEST} \s/+[^\s?]*index\.html[\s?]
+RewriteRule ^index\.html$ /kenawe/ [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+[^\s?]+\.html[\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\.)(.+)\.html$ /kenawe/$1 [L,R=301]
+
+# Une barre en trop : livres/ mène à livres. Le dossier livre/ seul mène au catalogue.
+RewriteRule ^livre/?$ /kenawe/livres [L,R=301]
+RewriteCond %{DOCUMENT_ROOT}/kenawe/$1.html -f
+RewriteRule ^(.+)/$ /kenawe/$1 [L,R=301]
+
+# livres affiche le fichier livres.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^.]+)$ $1.html [L]
