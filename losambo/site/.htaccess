@@ -1,0 +1,24 @@
+# Le site vit dans jlnmission.org/losambo/. S'il change de dossier, corriger « /losambo/ » ici.
+ErrorDocument 404 /losambo/404.html
+DirectoryIndex index.html
+RewriteEngine On
+RewriteBase /losambo/
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Adresses sans « .html » : /losambo/contact.html mène à /losambo/contact.
+RewriteCond %{THE_REQUEST} \s\S*/index\.html[\s?]
+RewriteRule ^index\.html$ /losambo/ [L,R=301]
+RewriteCond %{THE_REQUEST} \s\S*/[^/\s?]+\.html[\s?]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!404\.)([^/]+)\.html$ /losambo/$1 [L,R=301]
+
+# Une barre à la fin : /losambo/contact/ mène à /losambo/contact.
+RewriteCond %{DOCUMENT_ROOT}/losambo/$1.html -f
+RewriteRule ^([^/.]+)/$ /losambo/$1 [L,R=301]
+
+# /losambo/contact affiche le fichier contact.html. À garder en dernier.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
