@@ -2,16 +2,33 @@
 export const ADRESSE = 'https://www.jlnmission.org';
 
 // `maintenance` : page qui reste ouverte quand le mode maintenance est activé (voir public/.htaccess).
+// `groupe` : les pages d'un même groupe se rangent sous un seul nom du menu ; elles doivent se suivre ici.
 export const MENU = [
-  { fichier: 'index.html', nom: 'Accueil', icone: 'house', maintenance: true },
-  { fichier: 'qui-sommes-nous.html', nom: 'Qui sommes-nous', icone: 'people-group', maintenance: true },
-  { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church' },
-  { fichier: 'oeuvres.html', nom: 'Nos œuvres', icone: 'handshake-angle' },
-  { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play' },
-  { fichier: 'evenements.html', nom: 'Événements', icone: 'images' },
-  { fichier: 'agenda.html', nom: 'Agenda', icone: 'calendar-days' },
+  { fichier: 'index.html', nom: 'Accueil', icone: 'house', maintenance: true, accueil: true },
+  { fichier: 'qui-sommes-nous.html', nom: 'Qui sommes-nous', icone: 'people-group', maintenance: true, groupe: 'La mission' },
+  { fichier: 'eglises.html', nom: 'Nos églises', icone: 'church', groupe: 'La mission' },
+  { fichier: 'centres.html', nom: 'Nos centres', icone: 'handshake-angle', groupe: 'La mission' },
+  { fichier: 'programmes.html', nom: 'Grands programmes', icone: 'hands-praying', groupe: 'Programmes' },
+  { fichier: 'agenda.html', nom: 'Agenda', icone: 'calendar-days', groupe: 'Programmes' },
+  { fichier: 'predications.html', nom: 'Prédications', icone: 'circle-play', groupe: 'Programmes' },
+  { fichier: 'galerie.html', nom: 'Galerie', icone: 'images', groupe: 'Programmes' },
+  { fichier: 'ressources.html', nom: 'Ressources', icone: 'book-open' },
   { fichier: 'soutenir.html', nom: 'Soutenir', icone: 'hand-holding-heart' },
   { fichier: 'contact.html', nom: 'Contact', icone: 'envelope', maintenance: true, bouton: true },
+];
+
+// Le site de chaque centre : toutes les pages prennent l'adresse ici.
+// Sept sites sont des dossiers de jlnmission.org ; Alliance Academy a son sous-domaine.
+// Adresse vide ('') : le centre n'a pas de lien « Visiter le site », et sa carte mène à Nos centres.
+export const CENTRES = [
+  { id: 'terre-sacree', nom: 'Terre Sacrée', site: '/terresacree/' },
+  { id: 'allo-grossesse', nom: 'Allô Grossesse', site: '/allogrossesse/' },
+  { id: 'refuge-amour', nom: 'Refuge d’Amour', site: '/refugeamour/' },
+  { id: 'kenawe', nom: 'Kenawe Éditions', site: '/kenawe/' },
+  { id: 'alliance-academy', nom: 'Alliance Academy', site: 'https://aa.jlnmission.org' },
+  { id: 'partenaire', nom: 'JLN Partenaire', site: '/partenaire/' },
+  { id: 'jln-media', nom: 'JLN Média', site: '/media/' },
+  { id: 'losambo', nom: 'Losambo', site: '/losambo/' },
 ];
 
 export const VERSETS = {
@@ -33,6 +50,7 @@ export const FICHE = {
     'https://www.facebook.com/terresacree.jln',
     'https://www.youtube.com/@terresacreetv-canalmission',
     'https://www.instagram.com/levi_kongolo/',
+    'https://www.tiktok.com/@levikongolo.officiel',
   ],
   areaServed: ['Kinshasa', 'Lubumbashi', 'Mbanza-Ngungu', 'Brazzaville', 'Paris'],
 };

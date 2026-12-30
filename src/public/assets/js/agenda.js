@@ -1,4 +1,7 @@
 {
+  // La semaine : aujourd'hui, à l'heure de Kinshasa (UTC+1 toute l'année).
+  document.querySelector(`[data-jour="${new Date(Date.now() + 3600e3).getUTCDay()}"]`).classList.add('auj');
+
   // Les prochains mardis et jeudis des Cliniques de l'âme, à partir d'aujourd'hui.
   const JOURS = [2, 4], NOMBRE = 6;
   const liste = document.querySelector('.jours');

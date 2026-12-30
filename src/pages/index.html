@@ -1,121 +1,129 @@
 <!--
-titre: JLN Mission · Mission Jésus Lumière des Nations
-description: La Mission Jésus Lumière des Nations (JLN) : notre vision, nos œuvres, nos églises à Kinshasa, Lubumbashi, Mbanza-Ngungu, Brazzaville et Paris, et nos messages.
-style: accueil
-scripts: lumiere prochain video
-verset: esaie
+titre: JLN Mission · Jésus Lumière des Nations
+description: La Mission Jésus Lumière des Nations (JLN) : nos églises en Afrique, en Europe et dans le monde, nos huit centres, ATMO, Alliance, Matondo, nos livres et nos messages.
+style: vitrine
+corps: class="vitrine"
+scripts: prochain video accueil globe
+verset: jean
 -->
 <main id="contenu">
-<div class="scene">
-  <canvas aria-hidden="true"></canvas>
-  <div class="texte">
-    <h1><span class="mot" style="--n:0"><span>La</span></span> <span class="mot" style="--n:1"><span>lumière</span></span> <span class="mot" style="--n:2"><span>de</span></span> <span class="mot" style="--n:3"><span>Christ</span></span> <span class="mot" style="--n:4"><span>pour</span></span> <span class="mot" style="--n:5"><span>toutes</span></span> <span class="mot" style="--n:6"><span>les</span></span> <span class="mot" style="--n:7"><span>nations</span></span></h1>
-    <p class="devise"><span class="entre" style="--n:0">Sainteté,</span> <span class="entre" style="--n:2">Discipline,</span> <span class="entre" style="--n:4">Obéissance</span></p>
-    <p class="entre" style="--n:5">La Mission Jésus Lumière des Nations annonce Jésus-Christ, forme des disciples et sert les plus vulnérables.</p>
-    <div class="actions entre" style="--n:6">
-      <a class="rdv" href="contact.html#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Prendre rendez-vous</a>
-      <a class="priere" href="contact.html#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg>Demander une prière</a>
-      <a class="question" href="contact.html#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg>Poser une question</a>
+<section class="ouverture">
+  <picture class="nuit">
+    <source media="(max-width:760px)" srcset="assets/img/accueil/atmo-mobile.webp">
+    <img src="assets/img/accueil/atmo.webp" width="2200" height="1034" alt="La foule devant la scène d’ATMO, la nuit, lors d’un rassemblement en plein air" fetchpriority="high">
+  </picture>
+  <div class="titre">
+    <h1><span class="mot" style="--n:0"><span>Jésus</span></span> <span class="mot" style="--n:1"><span>Lumière</span></span><br> <span class="mot" style="--n:2"><span>des</span></span> <span class="mot" style="--n:3"><span>Nations</span></span></h1>
+    <p class="entre" style="--n:6">Sainteté, Discipline, Obéissance</p>
+    <div class="gestes entre" style="--n:8">
+      <a class="plein" href="#nations">Trouver une église</a>
+      <a class="verre" href="#messages"><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg>Regarder un message</a>
     </div>
   </div>
-  <!-- Logo JLN. Le script lit ces tracés (commandes M, L, C et Z uniquement) pour calculer les ombres. -->
-  <svg class="logo" viewBox="66 62 379.500 320" role="img" aria-label="Logo JLN">
-    <path d="M94 62 L163 62 L163 132 L94 132 Z"/>
-    <path d="M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z"/>
-    <path d="M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z"/>
-    <path d="M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z"/>
-    <path d="M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/>
-  </svg>
-</div>
-<!-- Accès rapides. Le script remplace le premier par le prochain programme de la semaine. -->
-<ul class="acces">
-  <li><a href="agenda.html" id="prochain"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span><b>Culte des Découvertes</b><span>Dans nos églises, dimanche, 9&nbsp;h à 12&nbsp;h</span></span></a></li>
-  <li><a href="#villes"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><span><b>Trouver une église</b><span>Dans cinq villes</span></span></a></li>
-  <li><a href="#messages"><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg><span><b>Regarder un message</b><span>Sur notre chaîne YouTube</span></span></a></li>
-  <li><a href="soutenir.html"><svg class="ic" aria-hidden="true"><use href="#i-hand-holding-heart"/></svg><span><b>Soutenir la mission</b><span>Prier, donner, servir</span></span></a></li>
-</ul>
-<section class="rencontre">
-  <div>
-    <h2>Une mission née à Kinshasa</h2>
-    <p>En 1995, Levi Kongolo prêche dans les rues de la ville, debout sur des casiers. Aujourd’hui, la mission réunit des églises, une école biblique et des œuvres au service des autres.</p>
-    <a class="lien" href="qui-sommes-nous.html">Lire notre histoire et rencontrer nos pasteurs</a>
-  </div>
-  <figure><img src="assets/img/pasteur-levi.webp" width="640" height="800" loading="lazy" alt="Portrait de l’Apôtre Levi Kongolo, la main au menton, en veste bleu marine"><figcaption><b>Levi Kongolo Kazadi Lukuna</b>Apôtre, fondateur et président</figcaption></figure>
-  <figure><img src="assets/img/pasteur-marianne.webp" width="640" height="800" loading="lazy" alt="Portrait de la Prophétesse Marianne Kongolo, en robe claire, un micro à la main"><figcaption><b>Marianne Kongolo</b>Prophétesse, <span>vice-présidente</span> de la mission</figcaption></figure>
+  <!-- Le script y met le prochain programme de la semaine. -->
+  <a class="prochain entre" style="--n:10" href="agenda.html" id="prochain"><i aria-hidden="true"></i><span><b>Culte des Découvertes</b><span>Dans nos églises, dimanche, 9&nbsp;h à 12&nbsp;h</span></span></a>
 </section>
-<section class="mission">
+
+<section class="nations" id="nations">
+  <div class="planete">
+    <canvas class="terre" data-image="assets/img/accueil/terre.webp" aria-hidden="true"></canvas>
+    <canvas class="points" aria-hidden="true"></canvas>
+  </div>
+  <div class="lieux">
+    <h2>Une seule lumière pour toutes les nations</h2>
+    {{villes}}
+  </div>
+</section>
+
+<section class="visionnaire">
+  <figure><img src="assets/img/accueil/visionnaire.webp" width="1300" height="1637" loading="lazy" alt="L’Apôtre Levi Kongolo, les mains ouvertes, en costume prune"></figure>
   <div>
-    <h2>Notre mission</h2>
-    <a class="lien" href="qui-sommes-nous.html">Découvrir notre vision et nos valeurs</a>
+    <h2>Apôtre Levi Kongolo</h2>
+    <p>Fondateur, professeur et auteur. Depuis plus de trente ans, il porte la vision de faire briller la lumière de Jésus-Christ sur les nations.</p>
+    <a class="trait" href="qui-sommes-nous.html">Découvrir le visionnaire</a>
+  </div>
+</section>
+
+<section class="centres">
+  <div class="tete">
+    <h2>Un Évangile complet pour l’homme tout entier</h2>
+    <a class="trait" href="centres.html">Nos centres</a>
   </div>
   <ul>
-    <li>Faire connaître Jésus-Christ, la seule véritable lumière du monde.</li>
-    <li>Former des disciples enracinés dans la Parole, prêts à servir.</li>
-    <li>Bâtir l’homme tout entier&nbsp;: sa foi, son caractère et sa place dans la société.</li>
-    <li>Transformer nos communautés par des œuvres sociales, éducatives et missionnaires.</li>
+    <li><a href="{{site terre-sacree}}"><img src="assets/img/accueil/terre-sacree.webp" width="960" height="640" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><img src="assets/img/logo-terre-sacree.webp" width="320" height="320" loading="lazy" alt=""></i><b>Terre Sacrée</b></span><small>Vivre les bénéfices de la croix.</small></span></a></li>
+    <li><a href="{{site allo-grossesse}}"><img style="object-position:18% 50%" src="assets/img/accueil/allo-grossesse.webp" width="1100" height="619" loading="lazy" alt=""><span><span class="nom"><i class="sceau rond"><img src="assets/img/logo-allo-grossesse.webp" width="320" height="320" loading="lazy" alt=""></i><b>Allô Grossesse</b></span><small>Accompagner les couples sur le chemin de la parentalité.</small></span></a></li>
+    <li><a href="{{site refuge-amour}}"><img src="assets/img/accueil/refuge.webp" width="472" height="472" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><img src="assets/img/logo-refuge-amour.svg" width="440" height="440" alt="" loading="lazy"></i><b>Refuge d’Amour</b></span><small>Donner à l’amour de Dieu une expression concrète auprès des personnes vulnérables.</small></span></a></li>
+    <li><a href="{{site kenawe}}"><img style="object-position:22% 50%" src="assets/img/accueil/kenawe.webp" width="590" height="345" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><img src="assets/img/logo-kenawe.webp" width="320" height="320" loading="lazy" alt=""></i><b>Kenawe Éditions</b></span><small>Écrire pour transmettre. Publier pour pérenniser.</small></span></a></li>
+    <li><a href="{{site alliance-academy}}"><img src="assets/img/accueil/alliance-academy.webp" width="1170" height="696" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><img src="assets/img/logo-alliance-academy.webp" width="320" height="320" loading="lazy" alt=""></i><b>Alliance Academy</b></span><small>Former aujourd’hui les serviteurs de Dieu de demain.</small></span></a></li>
+    <li><a href="{{site partenaire}}"><img src="assets/img/matondo-consecration.jpg" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><svg viewBox="66 62 379.500 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><b>JLN Partenaire</b></span><small>Plusieurs contributions, une même mission.</small></span></a></li>
+    <li><a href="{{site jln-media}}"><img style="object-position:46% 50%" src="assets/img/accueil/matondo-orateur.webp" width="1170" height="1090" loading="lazy" alt=""><span><span class="nom"><i class="sceau"><svg viewBox="66 62 379.500 320" aria-hidden="true"><path d="M94 62 L163 62 L163 132 L94 132 Z M66 274 L143 274 C143 295 149 312 163 312 L163 382 L155 382 C105 382 66 345 66 290 Z M177.500 62 L247.500 62 L247.500 290 C247.500 335 222 370 177.500 380 Z M262 312 L360.500 312 L360.500 382 L213 382 C240 364 256 340 262 312 Z M262 98 L375.500 198 L375.500 62 L445.500 62 L445.500 382 L375.500 382 L375.500 292 L262 191 Z"/></svg></i><b>JLN Média</b></span><small>L’Évangile au quotidien.</small></span></a></li>
+    <li><a href="{{site losambo}}"><img style="object-position:52% 50%" src="assets/img/accueil/losambo.webp" width="960" height="640" loading="lazy" alt=""><span><span class="nom"><i class="sceau fonce"><img src="assets/img/logo-losambo.webp" width="320" height="320" loading="lazy" alt=""></i><b>Losambo</b></span><small>Prier pour notre nation, la RDC.</small></span></a></li>
   </ul>
 </section>
-<nav class="oeuvres" aria-label="Nos œuvres">
-  <h2>Nos œuvres</h2>
-  <div class="cases quatre">
-    <a href="oeuvres.html#terre-sacree"><img src="assets/img/logo-terre-sacree.webp" width="320" height="320" loading="lazy" alt=""><span><b>Églises Terre Sacrée</b>Notre réseau d’églises</span></a>
-    <a href="oeuvres.html#alliance-academy"><img src="assets/img/logo-alliance-academy.webp" width="320" height="320" loading="lazy" alt=""><span><b>Alliance Academy</b>École biblique en ligne</span></a>
-    <a href="oeuvres.html#kenawe"><img src="assets/img/logo-kenawe.webp" width="320" height="320" loading="lazy" alt=""><span><b>Éditions Kenawe</b>Maison d’édition</span></a>
-    <a href="oeuvres.html#canal-mission"><span class="nom" aria-hidden="true">Canal<br>Mission</span><span><b>Canal Mission</b>Création audiovisuelle</span></a>
-    <a href="oeuvres.html#losambo"><img class="nuit" src="assets/img/logo-losambo.webp" width="320" height="320" loading="lazy" alt=""><span><b>Losambo</b>Prière pour la RDC</span></a>
-    <a href="oeuvres.html#allo-grossesse"><img src="assets/img/logo-allo-grossesse.webp" width="320" height="320" loading="lazy" alt=""><span><b>Allô Grossesse</b>Prière pour les couples</span></a>
-    <a href="oeuvres.html#aide-moi"><img src="assets/img/logo-aide-moi.webp" width="320" height="320" loading="lazy" alt=""><span><b>Aide-moi</b>Action sociale</span></a>
-    <a href="oeuvres.html#cliniques-de-l-ame"><img src="assets/img/logo-cliniques.svg" width="320" height="320" loading="lazy" alt=""><span><b>Cliniques de l’âme</b>Écoute et accompagnement</span></a>
+
+<section class="programmes" aria-label="Nos grands programmes">
+  <article>
+    <img src="assets/img/accueil/atmo-foule.webp" width="2000" height="1075" loading="lazy" alt="Des centaines de personnes rassemblées le soir pour ATMO">
+    <div><h2>ATMO</h2><p>Porter l’Évangile aux multitudes.</p><a class="verre" href="programmes.html#atmo">Découvrir ATMO</a></div>
+  </article>
+  <article>
+    <img src="assets/img/accueil/alliance.webp" width="1170" height="854" loading="lazy" alt="Un prédicateur au pupitre du Sommet Alliance 2026">
+    <div><h2>Conférence Alliance</h2><p>Rassembler les serviteurs de Dieu. Transmettre. Servir ensemble.</p><a class="verre" href="programmes.html#alliance">Découvrir la conférence</a></div>
+  </article>
+  <article>
+    <img src="assets/img/accueil/matondo.webp" width="1170" height="837" loading="lazy" alt="L’assemblée en prière pendant la Convention Matondo 2026">
+    <div><h2>Matondo</h2><p>Vivre par les actions de grâce.</p><a class="verre" href="programmes.html#matondo">Découvrir Matondo</a></div>
+  </article>
+</section>
+
+<section class="livres">
+  <div class="tete">
+    <h2>Un patrimoine au service des générations</h2>
+    <a class="trait" href="ressources.html">Explorer les publications</a>
   </div>
-</nav>
-<section class="moments">
-  <h2>Les grands moments de la mission</h2>
-  <ul>
-    <li><a href="evenements.html#matondo"><img class="photo" src="assets/img/matondo-consecration-groupe.jpg" width="590" height="393" loading="lazy" alt=""><b>Convention Matondo</b><span>Deux semaines de convention, chaque année en décembre.</span></a></li>
-    <li><a href="evenements.html#alliance"><img class="photo" src="assets/img/alliance-2026-cloture.jpg" width="1440" height="960" loading="lazy" alt=""><b>Alliance</b><span>Une semaine de séminaires, chaque année en août.</span></a></li>
-    <li><a href="oeuvres.html#kenawe"><img src="assets/img/logo-kenawe.webp" width="320" height="320" loading="lazy" alt=""><b>Vernissages des Éditions Kenawe</b><span>Nos nouveaux ouvrages sont présentés au public.</span></a></li>
-    <li><a href="oeuvres.html#losambo"><img class="nuit" src="assets/img/logo-losambo.webp" width="320" height="320" loading="lazy" alt=""><b>Activités de Losambo</b><span>Des chrétiens de différentes églises prient ensemble pour la RDC.</span></a></li>
+  <ul tabindex="0" aria-label="Livres de Kenawe Éditions">
+    <li><img src="assets/img/accueil/livres/saint-esprit.webp" width="460" height="737" loading="lazy" alt="">Saint-Esprit, mon intime</li>
+    <li><img src="assets/img/accueil/livres/matondo.webp" width="460" height="735" loading="lazy" alt="">Matondo&nbsp;: Vivre par les actions de grâces</li>
+    <li><img src="assets/img/accueil/livres/mille-prieres.webp" width="460" height="739" loading="lazy" alt="">1000 prières pour la RDC</li>
+    <li><img src="assets/img/accueil/livres/disciple.webp" width="460" height="734" loading="lazy" alt="">Le disciple</li>
+    <li><img src="assets/img/accueil/livres/quarante-semaines.webp" width="460" height="737" loading="lazy" alt="">40 semaines pour mon bébé</li>
+    <li><img src="assets/img/accueil/livres/atmosphere.webp" width="460" height="736" loading="lazy" alt="">Atmosphère de sa présence</li>
+    <li><img src="assets/img/accueil/livres/mariage.webp" width="460" height="734" loading="lazy" alt="">Les 10 commandements du mariage</li>
+    <li><img src="assets/img/accueil/livres/guerison.webp" width="460" height="736" loading="lazy" alt="">Comprendre et recevoir la guérison</li>
+    <li><img src="assets/img/accueil/livres/puissance.webp" width="460" height="738" loading="lazy" alt="">Comment libérer la puissance du Saint-Esprit</li>
   </ul>
 </section>
-<section class="ecoute" id="messages">
-  <div class="phare">
-    <img src="assets/img/pasteur-levi-souriant.webp" width="1000" height="1250" loading="lazy" alt="L’Apôtre Levi Kongolo, souriant, en veste noire à col montant">
-    <div>
-      <h2>Convention Matondo 2026</h2>
-      <p>Premier jour, avec l’Apôtre Levi Kongolo.</p>
-      <a class="clair" data-titre="Convention Matondo 2026, premier jour" href="https://www.youtube.com/watch?v=gC0jfOIOeFE"><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg>Regarder le message</a>
-    </div>
-  </div>
+
+<section class="ecouter" id="messages">
+  <a class="grand" data-titre="Convention Matondo 2026, premier jour" href="https://www.youtube.com/watch?v=gC0jfOIOeFE">
+    <img src="assets/img/accueil/matondo-paris.webp" width="1080" height="864" loading="lazy" alt="">
+    <svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg>
+    <span><b>Convention Matondo 2026</b>Premier jour, Apôtre Levi Kongolo</span>
+  </a>
   <div>
-    <h3>D’autres messages</h3>
-    {{liste VYSWT-lcCEs Eh6yjn4nO8Y mwuEFKGt-9c}}
-    <a class="lien" href="predications.html">Toutes les prédications</a>
+    <h2>Nos messages</h2>
+    <ul class="messages">
+      <li><a href="https://www.youtube.com/watch?v=VYSWT-lcCEs" data-titre="Dieu donne des ordres, Apôtre Levi Kongolo"><img src="assets/img/videos/VYSWT-lcCEs.jpg" width="480" height="360" loading="lazy" alt=""><span><b>Dieu donne des ordres</b>Apôtre Levi Kongolo</span><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg></a></li>
+      <li><a href="https://www.youtube.com/watch?v=Eh6yjn4nO8Y" data-titre="Les œuvres de présences, Pasteur Grace Tshiashala"><img src="assets/img/videos/Eh6yjn4nO8Y.jpg" width="480" height="360" loading="lazy" alt=""><span><b>Les œuvres de présences</b>Pasteur Grace Tshiashala</span><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg></a></li>
+      <li><a href="https://www.youtube.com/watch?v=mwuEFKGt-9c" data-titre="Comment prier dans l’atmosphère, Apôtre Levi Kongolo"><img src="assets/img/videos/mwuEFKGt-9c.jpg" width="480" height="360" loading="lazy" alt=""><span><b>Comment prier dans l’atmosphère</b>Apôtre Levi Kongolo</span><svg class="ic" aria-hidden="true"><use href="#i-circle-play"/></svg></a></li>
+    </ul>
+    <a class="trait" href="predications.html">Toutes les prédications</a>
   </div>
 </section>
-<section class="cultes">
-  <h2>Les programmes de nos églises</h2>
-  <p>Chaque semaine, ces programmes ont lieu dans toutes les églises de la mission, à Kinshasa comme à Paris.</p>
-  <ul>
-    <li data-programme="breche"><span>Lundi à vendredi</span><b>Monte à la Brèche</b><p>Dévotion de nos églises, sur Zoom</p><strong>5&nbsp;h à 6&nbsp;h</strong></li>
-    <li data-programme="cliniques"><span>Mardi</span><b>Cliniques de l’âme</b><p>Un pasteur vous reçoit. Le jeudi matin, sur rendez-vous.</p><strong>8&nbsp;h à 15&nbsp;h</strong></li>
-    <li data-programme="impact"><span>Mercredi</span><b>Culte d’Impact</b><p>Intercession et enseignement</p><strong>17&nbsp;h à 19&nbsp;h</strong></li>
-    <li data-programme="jeunesse"><span>Samedi</span><b>Jeunesse Sacrée</b><p>La rencontre des jeunes</p><strong>17&nbsp;h à 19&nbsp;h</strong></li>
-    <li data-programme="decouvertes"><span>Dimanche</span><b>Culte des Découvertes</b><p>Le culte du dimanche</p><strong>9&nbsp;h à 12&nbsp;h</strong></li>
-  </ul>
-  <a class="lien" href="agenda.html">Voir tout l’agenda</a>
-</section>
-<section class="villes" id="villes">
-  <div>
-    <h2>Une seule famille, cinq villes</h2>
-    <p>Vous venez pour la première fois&nbsp;? Dites-nous votre ville&nbsp;: nous vous donnerons l’adresse.</p>
-    <a class="bouton" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20venir%20pour%20la%20premi%C3%A8re%20fois.%20Ma%20ville%20est%20%3A%20">Préparer ma visite</a>
+
+<section class="semaine">
+  <div class="tete">
+    <h2>Chaque semaine, dans nos églises</h2>
+    <a class="trait" href="agenda.html">Tout l’agenda</a>
   </div>
   <ul>
-    <li><a href="eglises.html#kinshasa"><b>Kinshasa</b><span>RD Congo</span></a></li>
-    <li><a href="eglises.html#lubumbashi"><b>Lubumbashi</b><span>RD Congo</span></a></li>
-    <li><a href="eglises.html#brazzaville"><b>Brazzaville</b><span>République du Congo</span></a></li>
-    <li><a href="eglises.html#mbanza-ngungu"><b>Mbanza-Ngungu</b><span>RD Congo</span></a></li>
-    <li><a href="eglises.html#paris"><b>Paris</b><span>France</span></a></li>
+    <li data-programme="breche"><span>Lundi à vendredi</span><b>Monte à la Brèche</b><strong>5&nbsp;h à 6&nbsp;h, sur Zoom</strong></li>
+    <li data-programme="cliniques"><span>Mardi</span><b>Cliniques de l’âme</b><strong>8&nbsp;h à 15&nbsp;h</strong></li>
+    <li data-programme="impact"><span>Mercredi</span><b>Culte d’Impact</b><strong>17&nbsp;h à 19&nbsp;h</strong></li>
+    <li data-programme="jeunesse"><span>Samedi</span><b>Jeunesse Sacrée</b><strong>17&nbsp;h à 19&nbsp;h</strong></li>
+    <li data-programme="decouvertes"><span>Dimanche</span><b>Culte des Découvertes</b><strong>9&nbsp;h à 12&nbsp;h</strong></li>
   </ul>
 </section>
+
+{{place}}
 </main>

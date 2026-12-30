@@ -3,97 +3,58 @@ titre: Nos églises · JLN Mission
 description: Les églises de la Mission Jésus Lumière des Nations à Kinshasa, Lubumbashi, Brazzaville, Mbanza-Ngungu et Paris, et leurs pasteurs.
 style: site
 verset: jean
+corps: class="vitrine"
+scripts: globe
 -->
 <main id="contenu">
-<section class="ouverture">
-  <h1><span class="mot" style="--n:0"><span>Nos</span></span> <span class="mot" style="--n:1"><span>églises</span></span></h1>
-  <p class="entre" style="--n:0">JLN Mission implante des églises dans plusieurs pays. La plupart portent le nom de Terre Sacrée. Choisissez votre ville et écrivez-nous&nbsp;: nous vous donnerons l’adresse. Les <a href="evenements.html">programmes de la semaine</a> sont les mêmes partout.</p>
-  <ul class="raccourcis entre" style="--n:1">
-    <li><a href="#kinshasa">Kinshasa</a></li>
-    <li><a href="#lubumbashi">Lubumbashi</a></li>
-    <li><a href="#brazzaville">Brazzaville</a></li>
-    <li><a href="#mbanza-ngungu">Mbanza-Ngungu</a></li>
-    <li><a href="#paris">Paris</a></li>
+<section class="nations ouvre" id="nations">
+  <div class="planete">
+    <canvas class="terre" data-image="assets/img/accueil/terre.webp" aria-hidden="true"></canvas>
+    <canvas class="points" aria-hidden="true"></canvas>
+  </div>
+  <div class="lieux">
+    <h1><span class="mot" style="--n:0"><span>Nos</span></span> <span class="mot" style="--n:1"><span>églises</span></span></h1>
+    {{villes}}
+  </div>
+</section>
+
+<section class="bande">
+  <p class="annonce">Plusieurs nations, une même mission.</p>
+  <p class="chapeau">La présence internationale de JLN exprime sa volonté de porter la lumière de Christ au-delà des frontières. Chaque implantation locale est appelée à servir les personnes et les familles dans son environnement.</p>
+  <p class="chapeau">Bienvenue à Terre Sacrée. Nous vous invitons à partager des temps de prière, d’enseignement et de communion fraternelle.</p>
+</section>
+
+<section class="photos" aria-label="La vie de nos églises">
+  <img src="assets/img/culte-assemblee.jpg" width="960" height="640" alt="L’assemblée assise dans la salle, attentive à l’enseignement" loading="lazy">
+  <img src="assets/img/culte-predication.jpg" width="960" height="640" alt="Un prédicateur au micro, devant l’écran du Culte des Découvertes" loading="lazy">
+  <img src="assets/img/culte-levi.jpg" width="960" height="640" alt="L’Apôtre Levi Kongolo au micro, en noir et blanc, au Culte des Découvertes" loading="lazy">
+</section>
+
+<section class="bande">
+  <div class="tete">
+    <h2>Ils vous accueillent</h2>
+    <a class="trait" href="contact.html#rendez-vous">Rencontrer un pasteur</a>
+  </div>
+  {{equipe}}
+</section>
+
+<section class="bande sable" id="services">
+  <div class="tete">
+    <h2>Une place pour chacun, à tout âge</h2>
+    <a class="trait" href="agenda.html">Les programmes de la semaine</a>
+  </div>
+  <ul class="lignes">
+    <li><h3>Union Musicale</h3><p>La musique et la louange</p></li>
+    <li><h3>Jeunesse Sacrée</h3><p>Les jeunes</p><b>Samedi, 17&nbsp;h à 19&nbsp;h</b></li>
+    <li><h3>Hommes Sacrés</h3><p>Les hommes adultes</p></li>
+    <li><h3>Femmes Sacrées</h3><p>Les mamans et les femmes adultes</p></li>
+    <li><h3>Enfants Sacrés</h3><p>Les enfants de l’école du dimanche</p></li>
   </ul>
 </section>
-  <section class="ville" id="kinshasa">
-    <div>
-      <h2>Kinshasa</h2>
-      <p>Terre Sacrée, paroisse mère. République Démocratique du Congo.</p>
-      <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20l%E2%80%99adresse%20de%20votre%20%C3%A9glise%20%C3%A0%20Kinshasa.">Demander l’adresse</a>
-    </div>
-    <ul class="pasteurs">
-        <li><img src="assets/img/pasteur-grace.webp" width="640" height="800" loading="lazy" alt="Portrait du Pasteur Grace Tshiashala, en costume à carreaux et cravate bleue"><h3>Grace Tshiashala</h3><p>Pasteur résident de l’église principale</p></li>
-        <li><img src="assets/img/pasteur-arlette.webp" width="480" height="600" loading="lazy" alt="Portrait du Pasteur Arlette Manegabe, souriant, en chemisier rose à pois"><h3>Arlette Manegabe</h3><p>Pasteur, Terre Sacrée Kinshasa (paroisse&nbsp;mère)</p></li>
-        <li><img src="assets/img/pasteur-abner.webp" width="480" height="600" loading="lazy" alt="Portrait du Pasteur Abner Muamba Mubiayi, souriant, en veste orange et chemise blanche"><h3>Abner Muamba Mubiayi</h3><p>Pasteur, Terre Sacrée Kinshasa (paroisse&nbsp;mère)</p></li>
-    </ul>
-  </section>
-  <section class="ville" id="lubumbashi">
-    <div>
-      <h2>Lubumbashi</h2>
-      <p>Terre Sacrée. République Démocratique du Congo.</p>
-      <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20l%E2%80%99adresse%20de%20votre%20%C3%A9glise%20%C3%A0%20Lubumbashi.">Demander l’adresse</a>
-    </div>
-    <ul class="pasteurs">
-        <li><img src="assets/img/pasteur-kolu.webp" width="480" height="600" loading="lazy" alt="Portrait du Pasteur Kolu Kongolo, costume bleu et cravate violette, un micro à la main"><h3>Kolu Kongolo</h3><p>Pasteur principal, Terre Sacrée Lubumbashi</p></li>
-    </ul>
-  </section>
-  <section class="ville" id="brazzaville">
-    <div>
-      <h2>Brazzaville</h2>
-      <p>Terre Sacrée. République du Congo.</p>
-      <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20l%E2%80%99adresse%20de%20votre%20%C3%A9glise%20%C3%A0%20Brazzaville.">Demander l’adresse</a>
-    </div>
-    <ul class="pasteurs">
-        <li><img src="assets/img/pasteur-joel.webp" width="480" height="600" loading="lazy" alt="Portrait du Pasteur Joel Kateba, costume gris et cravate sombre"><h3>Joel Kateba</h3><p>Pasteur principal, Terre Sacrée Brazzaville</p></li>
-    </ul>
-  </section>
-  <section class="ville" id="mbanza-ngungu">
-    <div>
-      <h2>Mbanza-Ngungu</h2>
-      <p>JLN Mission. République Démocratique du Congo.</p>
-      <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20l%E2%80%99adresse%20de%20votre%20%C3%A9glise%20%C3%A0%20Mbanza-Ngungu.">Demander l’adresse</a>
-    </div>
-  </section>
 
-  <section class="ville" id="paris">
-    <div>
-      <h2>Paris</h2>
-      <p>Terre Sacrée. France.</p>
-      <a class="lien" href="https://wa.me/243999964995?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20l%E2%80%99adresse%20de%20votre%20%C3%A9glise%20%C3%A0%20Paris.">Demander l’adresse</a>
-    </div>
-  </section>
-
-  <section class="vie">
-    <div>
-      <h2>La vie de nos églises</h2>
-      <p>Chaque semaine, nous prions et nous écoutons la Parole ensemble.</p>
-    </div>
-    <div class="photos">
-      <img src="assets/img/culte-assemblee.jpg" width="960" height="640" loading="lazy" alt="L’assemblée assise dans la salle, attentive à l’enseignement">
-      <img src="assets/img/culte-predication.jpg" width="960" height="640" loading="lazy" alt="Un prédicateur au micro, devant l’écran du Culte des Découvertes">
-      <img src="assets/img/culte-levi.jpg" width="960" height="640" loading="lazy" alt="L’Apôtre Levi Kongolo au micro, en noir et blanc, au Culte des Découvertes">
-    </div>
-  </section>
-
-  <section class="sable hebdo" id="services">
-    <div>
-      <h2>Les services de l’église</h2>
-      <p>Il y a une place pour chacun, à tout âge.</p>
-      <a class="lien" href="agenda.html">Voir les programmes de la semaine</a>
-    </div>
-    <ul class="programme services">
-      <li><h3>Union Musicale</h3><p>Chargée de la musique.</p></li>
-      <li><h3>Jeunesse Sacrée</h3><p>Pour les jeunes, chaque samedi de 17&nbsp;h à 19&nbsp;h.</p></li>
-      <li><h3>Hommes Sacrés</h3><p>Pour les hommes adultes.</p></li>
-      <li><h3>Femmes Sacrées</h3><p>Pour les mamans et les femmes adultes.</p></li>
-      <li><h3>Enfants Sacrés</h3><p>Pour les enfants de l’école du dimanche.</p></li>
-    </ul>
-  </section>
-
-  <section class="brume appel-large">
-    <h2>Votre église veut nous rejoindre&nbsp;?</h2>
-    <p>JLN accueille aussi des églises qui existent déjà et qui partagent sa vision. Elles gardent leur identité et entrent dans une famille unie par les mêmes valeurs.</p>
-    <a class="bouton" href="contact.html#question">En parler avec nous</a>
-  </section>
+<section class="place">
+  <h2>Votre église veut nous rejoindre&nbsp;?</h2>
+  <p class="chapeau">JLN accueille aussi des églises qui existent déjà et partagent sa vision. Elles gardent leur identité.</p>
+  <nav aria-label="Rejoindre JLN"><a href="contact.html#question">En parler avec nous</a></nav>
+</section>
 </main>

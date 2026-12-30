@@ -1,0 +1,59 @@
+/* Le style de toutes les pages : grands titres gravés (Marcellus), en-tête posé sur la photo, boutons, dernière invitation. */
+@import "./commun.css";
+@import "./messages.css";
+
+@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(../polices/marcellus.woff2) format("woff2")}
+
+@layer base{
+  :root{--nuit:#08151c;--orange:#f58634;--grave:Marcellus,"Trajan Pro",Georgia,serif;--doux:cubic-bezier(.2,.8,.2,1)}
+  *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
+  html{scroll-padding-top:4.5rem}
+  body{margin:0;background:var(--color-blanc);color:var(--color-encre);font:400 1.125rem/1.6 var(--font-sans);overflow-x:clip}
+  a{color:inherit}
+  h1,h2{margin:0;font-family:var(--grave);font-weight:400;text-wrap:balance}
+  h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.015em}
+  h3,p,figure{margin:0}
+  main ul{margin:0;padding:0;list-style:none}
+  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+}
+
+@layer components{
+  .ic{flex:none;width:1.2em;height:1.2em;fill:currentColor}
+  .plein,.verre{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:54px;padding:.75rem 1.6rem;border-radius:99px;font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;transition:background-color .25s,color .25s,transform .15s}
+  .plein{background:var(--color-blanc);color:var(--color-encre)}
+  .plein:hover{background:var(--color-sable)}
+  .verre{border:1px solid rgb(255 255 255/.55);color:var(--color-blanc);background:rgb(8 21 28/.35)}
+  .verre:hover{background:var(--color-blanc);color:var(--color-encre)}
+  .plein:active,.verre:active{transform:scale(.98)}
+  /* Lien : le trait se retire puis se redessine. */
+  .trait{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:1.0625rem;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 82%/100% 1.5px no-repeat;transition:background-size .35s var(--doux)}
+  .trait:hover{animation:trait .7s var(--doux)}
+  .tete{display:flex;align-items:end;justify-content:space-between;gap:1rem 3rem}
+  .tete h2{max-width:17ch}
+  .tete .trait{flex:none}
+  @media (max-width:760px){.tete{flex-direction:column;align-items:start}}
+
+  /* En-tête posé sur la photo ; il devient blanc dès qu'on descend. */
+  .vitrine .haut{position:fixed;inset:0 0 auto;padding-block:1.25rem;background:transparent;box-shadow:none;transition:background-color .35s,padding .35s var(--doux),box-shadow .35s}
+  .vitrine .haut:not(.pose,.ouvert){--color-encre:#fff;--color-petrole:#fff;--color-doux:#dfe8ec;--color-brume:rgb(255 255 255/.14);color:#fff}
+  .vitrine .haut:not(.pose,.ouvert) .appel{background:#fff;color:#16303b}
+  .vitrine .haut:is(.pose,.ouvert){padding-block:.6rem;background:#fff;box-shadow:0 1px 0 #d9e3e7}
+  .vitrine .marque svg,.vitrine .marque b,.vitrine .marque small,.vitrine .pages :is(a,button){transition:color .35s,fill .35s,background-color .25s}
+  .pages .appel{border-radius:99px}
+  .pages>:is(a,button),.groupe>button{border-radius:99px}
+
+  .place{padding:clamp(4rem,10vw,9rem) var(--spacing-marge);background:var(--color-brume);text-align:center}
+  .place h2{max-width:16ch;margin-inline:auto;font-size:clamp(2.5rem,6.4vw,6rem);line-height:1.03}
+  .place nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:clamp(2rem,4vw,3rem)}
+  .place a{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:54px;padding:.75rem 1.5rem;border:1px solid var(--color-petrole);border-radius:99px;font-weight:600;font-size:1.0625rem;text-decoration:none;transition:background-color .25s,color .25s}
+  .place a:hover,.place a:first-child{background:var(--color-petrole);color:var(--color-blanc)}
+  .place a:first-child:hover{background:var(--color-encre)}
+  @media (max-width:560px){.place a{flex:1 1 100%}}
+
+  .pied blockquote{font-family:var(--grave);font-weight:400;letter-spacing:-.01em}
+  .signature b{font:400 1.5rem/1.2 var(--grave)}
+}
+
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgb(245 134 52/.6)}70%,to{box-shadow:0 0 0 12px rgb(245 134 52/0)}}
+@keyframes trait{0%{background-size:100% 1.5px;background-position:100% 82%}45%{background-size:0 1.5px;background-position:100% 82%}46%{background-size:0 1.5px;background-position:0 82%}to{background-size:100% 1.5px;background-position:0 82%}}

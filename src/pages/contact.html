@@ -8,6 +8,7 @@ corps: data-onglet="rendez-vous"
 -->
 <main class="corps" id="contenu">
 <div class="choix">
+  <img src="assets/img/pages/accompagner.webp" width="1080" height="720" alt="" fetchpriority="high">
   <div class="titre">
     <h1><span class="mot" style="--n:0"><span>Contact</span></span></h1>
     <p class="entre" style="--n:0">Un rendez-vous, une prière, une question&nbsp;: nous vous lisons.</p>
@@ -17,6 +18,7 @@ corps: data-onglet="rendez-vous"
       <li data-onglet="rendez-vous"><a href="#rendez-vous"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span class="long">Prendre rendez-vous</span><span class="court">Rendez-vous</span></span></a></li>
       <li data-onglet="priere"><a href="#priere"><svg class="ic" aria-hidden="true"><use href="#i-hands-praying"/></svg><span><span class="long">Demander une prière</span><span class="court">Prière</span></span></a></li>
       <li data-onglet="question"><a href="#question"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><span><span class="long">Poser une question</span><span class="court">Question</span></span></a></li>
+      <li data-onglet="intervention"><a href="#intervention"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><span><span class="long">Solliciter une intervention</span><span class="court">Intervention</span></span></a></li>
     </ul>
   </nav>
 </div>
@@ -57,6 +59,14 @@ corps: data-onglet="rendez-vous"
               <label><input type="radio" id="rdv-past-5" name="Pasteur" value="Pasteur Joel Kateba (Brazzaville)"><img src="assets/img/vignette-joel.webp" width="176" height="176" alt=""><span>Pasteur Joel Kateba <small>Brazzaville</small></span></label>
               <label><input type="radio" id="rdv-past-6" name="Pasteur" value="Pasteur Arlette Manegabe (Kinshasa)"><img src="assets/img/vignette-arlette.webp" width="176" height="176" alt=""><span>Pasteur Arlette Manegabe <small>Kinshasa</small></span></label>
               <label><input type="radio" id="rdv-past-7" name="Pasteur" value="Pasteur Abner Muamba Mubiayi (Kinshasa)"><img src="assets/img/vignette-abner.webp" width="176" height="176" alt=""><span>Pasteur Abner Muamba Mubiayi <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-9" name="Pasteur" value="Pasteur Gauthier Mugalu (Kinshasa)"><img src="assets/img/vignette-gauthier-mugalu.webp" width="176" height="176" alt=""><span>Pasteur Gauthier Mugalu <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-10" name="Pasteur" value="Pasteur Maurice Banza (Kinshasa)"><img src="assets/img/vignette-maurice-banza.webp" width="176" height="176" alt=""><span>Pasteur Maurice Banza <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-11" name="Pasteur" value="Pasteur Jérémie Mbambi (Kinshasa)"><img src="assets/img/vignette-jeremie-mbambi.webp" width="176" height="176" alt=""><span>Pasteur Jérémie Mbambi <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-12" name="Pasteur" value="Pasteur Joel Pamba (Bandundu-Ville)"><img src="assets/img/vignette-joel-pamba.webp" width="176" height="176" alt=""><span>Pasteur Joel Pamba <small>Bandundu-Ville</small></span></label>
+              <label><input type="radio" id="rdv-past-13" name="Pasteur" value="Pasteur Rhema Disanka (Kinshasa)"><img src="assets/img/vignette-rhema-disanka.webp" width="176" height="176" alt=""><span>Pasteur Rhema Disanka <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-14" name="Pasteur" value="Pasteur Tracien Boma (Kinshasa)"><img src="assets/img/vignette-tracien-boma.webp" width="176" height="176" alt=""><span>Pasteur Tracien Boma <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-15" name="Pasteur" value="Pasteur Gauthier Kayembe (Kinshasa)"><img src="assets/img/vignette-gauthier-kayembe.webp" width="176" height="176" alt=""><span>Pasteur Gauthier Kayembe <small>Kinshasa</small></span></label>
+              <label><input type="radio" id="rdv-past-16" name="Pasteur" value="Pasteur Nestor Musokayi (Kinshasa)"><img src="assets/img/vignette-nestor-musokayi.webp" width="176" height="176" alt=""><span>Pasteur Nestor Musokayi <small>Kinshasa</small></span></label>
             </div>
           </details>
         </fieldset>
@@ -115,7 +125,7 @@ corps: data-onglet="rendez-vous"
   </section>
 
   <section id="question" data-onglet="question">
-    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos œuvres. Aucune question n’est trop simple.</p></div></div>
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-circle-question"/></svg><div><h2>Poser une question</h2><p>Sur la foi, la Bible, nos églises ou nos centres. Aucune question n’est trop simple.</p></div></div>
     <form action="https://wa.me/243999964995" data-titre="Question">
       <div class="fiche">
         <label class="large">Votre question<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="que-texte" name="text" data-erreur="Écrivez votre question." data-nom="Question" maxlength="1500" required></textarea></span></label>
@@ -123,6 +133,27 @@ corps: data-onglet="rendez-vous"
         <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
       </div>
       <button><svg class="ic" aria-hidden="true"><use href="#i-comment-dots"/></svg>Préparer ma question</button>
+    </form>
+  </section>
+
+  <section id="intervention" data-onglet="intervention">
+    <div class="entete"><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><div><h2>Solliciter une intervention</h2><p>Vous êtes une église ou une institution&nbsp;? Invitez l’Apôtre Levi Kongolo pour une conférence ou une formation.</p></div></div>
+    <form action="https://wa.me/243999964995" data-titre="Demande d’intervention">
+      <div class="fiche">
+        <label>Votre église ou institution<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-church"/></svg><input id="int-inst" name="Église ou institution" data-erreur="Écrivez le nom de votre église ou institution." autocomplete="organization" maxlength="100" required></span></label>
+        <label>Votre nom<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><input id="int-nom" name="Nom" data-erreur="Écrivez votre nom." autocomplete="name" maxlength="80" required></span></label>
+        <label>Ville et pays<span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-location-dot"/></svg><input id="int-ville" name="Ville et pays" data-erreur="Écrivez votre ville et votre pays." maxlength="80" required></span></label>
+        <label><span>Date ou période <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><input id="int-date" name="Date ou période" maxlength="80"></span></label>
+        <fieldset class="large segments" style="--c2:3">
+          <legend>Votre demande</legend>
+          <label><input type="radio" id="int-type-1" name="Demande" value="Conférence" checked><span>Conférence</span></label>
+          <label><input type="radio" id="int-type-2" name="Demande" value="Formation"><span>Formation</span></label>
+          <label><input type="radio" id="int-type-3" name="Demande" value="Autre"><span>Autre</span></label>
+        </fieldset>
+        <label class="large"><span>Le thème, le public <small>(facultatif)</small></span><span class="champ"><svg class="ic" aria-hidden="true"><use href="#i-comments"/></svg><textarea id="int-texte" name="text" data-nom="Précisions" maxlength="1500"></textarea></span></label>
+        <p class="note large"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span data-note></span></p>
+      </div>
+      <button><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg>Préparer ma demande</button>
     </form>
   </section>
 

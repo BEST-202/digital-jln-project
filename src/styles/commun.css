@@ -36,8 +36,9 @@
   .haut{position:relative;z-index:5;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem var(--spacing-marge);background:var(--color-blanc);box-shadow:0 1px 0 #d9e3e7;view-transition-name:haut}
   .marque{display:flex;align-items:center;gap:.9rem;color:var(--color-encre);text-decoration:none}
   .marque svg{flex:none;width:52px;height:auto;fill:var(--color-petrole)}
-  .marque b{display:block;font:700 1.375rem/1.15 var(--font-sans);letter-spacing:-.01em}
-  .marque small{display:block;font-size:.9375rem;line-height:1.3;color:var(--color-doux)}
+  /* « Jésus Lumière des Nations » passe avant « Mission ». */
+  .marque b{display:block;font:500 .875rem/1.2 var(--font-sans);color:var(--color-doux)}
+  .marque small{display:block;font:400 1.375rem/1.2 var(--grave,var(--font-sans));white-space:nowrap}
   .pages{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem}
   .pages a{position:relative;display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.5rem .8rem;white-space:nowrap;border-radius:12px;font-weight:500;font-size:1.0625rem;line-height:1.2;color:var(--color-encre);text-decoration:none;transition:background-color .2s,color .2s}
   .pages a:hover{background:var(--color-brume)}
@@ -49,16 +50,30 @@
   .pages .appel::after{display:none}
   .pages svg{flex:none;width:1.1em;height:1.1em;fill:currentColor}
   .pages a:not(.appel) svg,.bascule{display:none}
-  /* Neuf liens : sur ordinateur, le logo mène à l'accueil ; sous 1280 px, le menu passe derrière le bouton. */
-  @media (min-width:1280px){.pages a[href="./"],.pages a[href="/"]{display:none}}
-  @media (min-width:1280px){
+  .pages button{display:flex;align-items:center;gap:.55rem;min-height:46px;padding:.5rem .8rem;border:0;border-radius:12px;background:none;color:var(--color-encre);font:500 1.0625rem/1.2 var(--font-sans);white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+  .pages button:hover{background:var(--color-brume)}
+  .pages button i{width:.45em;height:.45em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s,margin .25s}
+  .pages [aria-expanded=true] i{margin-top:.2em;transform:rotate(225deg)}
+  .ici>button{font-weight:600}
+  .haut:not(.pret) :is(.groupe,.volets){display:contents}
+  .haut:not(.pret) .groupe>button{display:none}
+  /* Sur ordinateur, le logo mène à l'accueil ; sous 1024 px, le menu passe derrière le bouton. */
+  @media (min-width:1024px){
+    .pages .accueil{display:none}
     .haut{gap:1rem}
-    .pages a{padding-inline:.55rem;font-size:1rem}
-    /* D'une page à l'autre, le trait glisse sous le nouveau lien. */
-    .pages a[aria-current]::after{inset-inline:.55rem;view-transition-name:repere}
-    .pages .appel{margin-left:.4rem;padding-inline:1.1rem}
+    /* D'une page à l'autre, le trait glisse sous le nouveau nom. */
+    .pages>a[aria-current]::after,.ici>button::after{content:"";position:absolute;inset:auto .8rem .3rem;height:2px;border-radius:2px;background:currentColor;view-transition-name:repere}
+    .groupe{position:relative}
+    /* Le panneau reste blanc, même quand l'en-tête est posé sur une photo. */
+    .pret .volets{--color-encre:#16303b;--color-petrole:#1d4556;--color-brume:#e6eef1;position:absolute;top:calc(100% + .5rem);left:-.4rem;display:grid;min-width:15.5rem;padding:.5rem;border-radius:16px;background:#fff;box-shadow:0 24px 48px -18px rgb(8 21 28/.5);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+    .pret .volets::before{content:"";position:absolute;inset:-.75rem 0 100%}
+    .deplie .volets{visibility:visible;opacity:1;transform:none}
+    .volets a{gap:.85rem;min-height:52px}
+    .volets a svg{display:block!important;color:var(--color-petrole)}
+    .volets a[aria-current]{background:var(--color-brume)}
+    .volets a::after{display:none}
   }
-  @media (max-width:1279px){
+  @media (max-width:1023px){
     .haut{gap:1rem;padding-block:.7rem}
     .haut:not(.pret){flex-wrap:wrap}
     .pret .bascule{flex:none;display:grid;place-content:center;gap:5px;width:48px;height:48px;min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:var(--color-brume);cursor:pointer}
@@ -68,21 +83,26 @@
     .ouvert .bascule i:last-child{transform:translateY(-7px) rotate(-45deg)}
     .pret .pages{position:absolute;inset:100% 0 auto;display:grid;gap:.35rem;padding:.75rem var(--spacing-marge) 1.25rem;border-radius:0 0 20px 20px;background:var(--color-blanc);box-shadow:0 24px 40px -20px rgb(22 48 59/.4);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
     .pret.ouvert .pages{visibility:visible;opacity:1;transform:none}
-    .pret.ouvert .pages a{animation:descend .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*28ms)}
+    .pret.ouvert .pages>*{animation:descend .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*28ms)}
     .pret .pages a{gap:.9rem;min-height:54px;padding-inline:1rem;font-size:1.125rem}
     .pret .pages a:not(.appel) svg{display:block;color:var(--color-petrole)}
     .pret .pages a[aria-current]:not(.appel){background:var(--color-brume)}
     .pret .pages .appel{justify-content:center;margin:.35rem 0 0;background:var(--color-petrole)}
     .pages a::after{display:none}
+    .pret .pages button{justify-content:space-between;width:100%;min-height:54px;padding-inline:1rem;font-size:1.125rem}
+    .pret .volets{display:grid;grid-template-rows:0fr;visibility:hidden;overflow:hidden;max-height:0;transition:max-height .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+    .pret .deplie .volets{visibility:visible;max-height:14rem}
+    .pret .pages .volets a{padding-left:1.75rem}
   }
   @media (max-width:760px){
     .marque{gap:.75rem}
     .marque svg{width:46px}
-    .marque b{font-size:1.25rem}
-    .marque small{font-size:.875rem}
+    .marque b{font-size:.8125rem}
+    .marque small{font-size:clamp(1rem,4.9vw,1.25rem)}
   }
 
-  @media (max-width:360px){.marque small{font-size:.8125rem;letter-spacing:-.01em}.marque svg{width:42px}.haut{gap:.6rem}}
+  @media (min-width:1024px) and (max-width:1200px){.marque{gap:.75rem}.marque small{font-size:1.125rem}}
+  @media (max-width:360px){.marque small{font-size:clamp(.875rem,4.7vw,1.0625rem)}.marque svg{width:42px}.haut{gap:.6rem}}
 
   /* Titre : les mots montent l'un après l'autre. */
   .mot{display:inline-block;overflow:hidden;padding:.06em .04em .2em 0;margin:-.06em -.04em -.2em 0;vertical-align:top}
@@ -120,6 +140,9 @@
   .clair{display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:.75rem 1.35rem;border-radius:10px;background:var(--color-blanc);color:var(--color-encre);font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;transition:background-color .2s,transform .15s}
   .clair:hover{background:var(--color-sable)}
   .clair:active{transform:scale(.98)}
+  .pied .sites{grid-column:1/-1;margin-top:calc(clamp(1.25rem,2.5vw,2rem) - clamp(2.5rem,5vw,4.5rem));display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 2.5rem;padding-top:1.25rem;border-top:1px solid #3f6677}
+  .sites p{margin:0;color:#cfdfe5}
+  .sites ul{display:flex;flex-wrap:wrap;gap:0 1.75rem}
   .suivre{display:grid;gap:.6rem}
   .suivre li{display:flex;align-items:center;gap:.5rem}
   .suivre span{flex:1;padding-right:1rem;line-height:1.3}
@@ -127,7 +150,7 @@
   .suivre a:hover{background:var(--color-brume)}
   .suivre a:active{transform:scale(.94)}
   .suivre svg{width:26px;height:26px}
-  .facebook{fill:#0866ff}.youtube{fill:red}.instagram{fill:url(#insta)}.whatsapp{fill:#25d366}
+  .facebook{fill:#0866ff}.youtube{fill:red}.instagram{fill:url(#insta)}.whatsapp{fill:#25d366}.tiktok{fill:#000}
   @media (max-width:1100px){
     .plan{grid-template-columns:minmax(0,1fr)}
     .suivre{max-width:24rem}
@@ -149,7 +172,7 @@
 ::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 /* Photo ouverte en grand : seule la photo se déplace. */
-.photo-ouvre .haut,.photo-ouvre .pages a::after{view-transition-name:none!important}
+.photo-ouvre .haut,.photo-ouvre .pages :is(a,button)::after{view-transition-name:none!important}
 /* Les liens d'une même page y conduisent en douceur. */
 html:focus-within{scroll-behavior:smooth}
 

@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { galeries } from './galeries.js';
-import { ADRESSE, FICHE, MENU, VERSETS } from './site.js';
+import { CENTRES, ADRESSE, FICHE, MENU, VERSETS } from './site.js';
 
 const src = dirname(fileURLToPath(import.meta.url));
 const site = join(src, '..', 'site');
@@ -79,14 +79,31 @@ for (const page of pages) {
   const courant = m => (m.fichier === ici ? ' aria-current="page"' : '');
   const [verset, reference] = VERSETS[page.verset];
 
+  const lien = m => `<a${m.bouton ? ' class="appel"' : m.accueil ? ' class="accueil"' : ''} href="${m.fichier}"${courant(m)}><svg aria-hidden="true"><use href="#i-${m.icone}"/></svg>${m.nom}</a>`;
+  // Un groupe d'une seule page (mode maintenance) reste un lien simple.
+  const groupes = [];
+  for (const m of menu) {
+    const dernier = groupes.at(-1);
+    if (m.groupe && dernier?.[0].groupe === m.groupe) dernier.push(m);
+    else groupes.push([m]);
+  }
   const entete = remplir(gabarit('entete.html'), {
-    menu: menu.map(m => `    <a${m.bouton ? ' class="appel"' : ''} href="${m.fichier}"${courant(m)}><svg aria-hidden="true"><use href="#i-${m.icone}"/></svg>${m.nom}</a>`).join('\n'),
+    menu: groupes.map((g, i) => (g.length === 1 ? `    ${lien(g[0])}` : `    <div class="groupe${g.some(courant) ? ' ici' : ''}">
+      <button type="button" aria-expanded="false" aria-controls="groupe-${i}">${g[0].groupe}<i aria-hidden="true"></i></button>
+      <div class="volets" id="groupe-${i}">
+${g.map(m => `        ${lien(m)}`).join('\n')}
+      </div>
+    </div>`)).join('\n'),
   });
-  const liens = [...menu.map(m => `<a href="${m.fichier}">${m.nom}</a>`), '<a href="https://aa.jlnmission.org">Alliance Academy</a>'];
-  const colonnes = liens.length > 5 ? [liens.slice(0, 5), liens.slice(5)] : [liens];
+  // Pied de page : une colonne par groupe. L'accueil et le contact y ont déjà leurs liens.
+  const plan = m => `<a href="${m.fichier}">${m.nom}</a>`;
+  const mission = menu.filter(m => m.groupe === 'La mission').map(plan);
+  const reste = menu.filter(m => !m.accueil && !m.bouton && m.groupe !== 'La mission').map(plan);
+  const colonnes = [mission, reste].filter(c => c.length);
   const pied = remplir(gabarit('pied.html'), {
     verset: `<blockquote>«&nbsp;${verset}&nbsp;»<cite>${reference}</cite></blockquote>`,
     plan: colonnes.map(c => `      <ul>\n${c.map(l => `        <li>${l}</li>\n`).join('')}      </ul>`).join('\n'),
+    centres: autonome ? '' : `<nav class="sites" aria-label="Les sites de nos centres">\n      <p>Les sites de nos centres</p>\n      <ul>${CENTRES.filter(c => c.site).map(c => `<li><a href="${c.site}">${c.nom}</a></li>`).join('')}</ul>\n    </nav>`,
   });
 
   const corps = `${entete}\n${page.contenu}\n${pied}`;
@@ -111,6 +128,11 @@ for (const page of pages) {
       `<meta property="og:title" content="${page.titre}">`,
       `<meta property="og:description" content="${page.description}">`,
       `<meta property="og:url" content="${adresse}">`,
+      `<meta property="og:image" content="${ADRESSE}/assets/img/partage.jpg">`,
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta property="og:image:alt" content="Logo de la Mission Jésus Lumière des Nations">',
+      '<meta name="twitter:card" content="summary_large_image">',
       ...(page.fichier === 'index.html' ? [`<script type="application/ld+json">${JSON.stringify(FICHE)}</script>`] : []),
     ].join('\n'),
     style: autonome
@@ -143,6 +165,8 @@ for (const { fichier } of pages) {
   const html = lire(site, fichier).replace(/<style>[\s\S]*?<\/style>/, '');
   for (const [, lien] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     if (/^(https?:|tel:|data:)/.test(lien)) continue;
+    // Les sites des centres sont des dossiers ajoutés à la mise en ligne (outils/assembler.py).
+    if (CENTRES.some(c => c.site === lien)) continue;
     const [chemin, ancre] = lien.split('?')[0].split('#');
     const cible = chemin.replace(/^\//, '') || (chemin === '/' ? 'index.html' : fichier);
     if (!existsSync(join(site, cible))) casses.push(`${fichier} → ${lien}`);
