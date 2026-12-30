@@ -46,6 +46,14 @@ if restes:
     dossiers = {d: sum(n.startswith(f'{d}/') for n in restes) for d in CENTRES}
     print('Anciennes adresses encore présentes :', {d: n for d, n in dossiers.items() if n} or restes)
 
+# Chaque page signale ses visites au compteur (src/public/visites/).
+compteur = b'<script src="/visites/compter.js" defer></script>'
+for n, c in fichiers.items():
+    if n.endswith('.html') and Path(n).name not in ('404.html', 'maintenance.html'):
+        if c.count(b'</body>') != 1:
+            sys.exit(f'{n} : </body> attendu une fois')
+        fichiers[n] = c.replace(b'</body>', compteur + b'</body>')
+
 with zipfile.ZipFile(sortie, 'w', zipfile.ZIP_DEFLATED) as z:
     for n, c in fichiers.items():
         z.writestr(n, c)
