@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { galeries } from './galeries.js';
-import { ADRESSE, FICHE, MENU, VERSETS } from './site.js';
+import { CENTRES, ADRESSE, FICHE, MENU, VERSETS } from './site.js';
 
 const src = dirname(fileURLToPath(import.meta.url));
 const site = join(src, '..', 'site');
@@ -97,13 +97,13 @@ ${g.map(m => `        ${lien(m)}`).join('\n')}
   });
   // Pied de page : une colonne par groupe. L'accueil et le contact y ont déjà leurs liens.
   const plan = m => `<a href="${m.fichier}">${m.nom}</a>`;
-  const ECOLE = '<a href="https://aa.jlnmission.org">Alliance Academy</a>';
   const mission = menu.filter(m => m.groupe === 'La mission').map(plan);
   const reste = menu.filter(m => !m.accueil && !m.bouton && m.groupe !== 'La mission').map(plan);
-  const colonnes = [[...mission, ECOLE], reste].filter(c => c.length);
+  const colonnes = [mission, reste].filter(c => c.length);
   const pied = remplir(gabarit('pied.html'), {
     verset: `<blockquote>«&nbsp;${verset}&nbsp;»<cite>${reference}</cite></blockquote>`,
     plan: colonnes.map(c => `      <ul>\n${c.map(l => `        <li>${l}</li>\n`).join('')}      </ul>`).join('\n'),
+    centres: autonome ? '' : `<nav class="sites" aria-label="Les sites de nos centres">\n      <p>Les sites de nos centres</p>\n      <ul>${CENTRES.filter(c => c.site).map(c => `<li><a href="${c.site}">${c.nom}</a></li>`).join('')}</ul>\n    </nav>`,
   });
 
   const corps = `${entete}\n${page.contenu}\n${pied}`;

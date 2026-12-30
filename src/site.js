@@ -17,6 +17,19 @@ export const MENU = [
   { fichier: 'contact.html', nom: 'Contact', icone: 'envelope', maintenance: true, bouton: true },
 ];
 
+// Le site de chaque centre : toutes les pages prennent l'adresse ici.
+// Adresse vide ('') : le centre n'a pas de lien « Visiter le site », et sa carte mène à Nos centres.
+export const CENTRES = [
+  { id: 'terre-sacree', nom: 'Terre Sacrée', site: 'https://terresacree.jlnmission.org' },
+  { id: 'allo-grossesse', nom: 'Allô Grossesse', site: 'https://allogrossesse.jlnmission.org' },
+  { id: 'refuge-amour', nom: 'Refuge d’Amour', site: 'https://refugeamour.jlnmission.org' },
+  { id: 'kenawe', nom: 'Kenawe Éditions', site: 'https://kenawe.jlnmission.org' },
+  { id: 'alliance-academy', nom: 'Alliance Academy', site: 'https://aa.jlnmission.org' },
+  { id: 'partenaire', nom: 'JLN Partenaire', site: 'https://partenaire.jlnmission.org' },
+  { id: 'jln-media', nom: 'JLN Média', site: 'https://media.jlnmission.org' },
+  { id: 'losambo', nom: 'Losambo', site: 'https://losambo.jlnmission.org' },
+];
+
 export const VERSETS = {
   jean: ['Cette lumière était la véritable lumière, qui, en venant dans le monde, éclaire tout homme.', 'Jean 1.9'],
   esaie: ['Lève-toi, sois éclairée, car ta lumière arrive', 'Ésaïe 60.1'],

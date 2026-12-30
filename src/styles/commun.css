@@ -138,6 +138,9 @@
   .clair{display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:.75rem 1.35rem;border-radius:10px;background:var(--color-blanc);color:var(--color-encre);font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;transition:background-color .2s,transform .15s}
   .clair:hover{background:var(--color-sable)}
   .clair:active{transform:scale(.98)}
+  .pied .sites{grid-column:1/-1;margin-top:calc(clamp(1.25rem,2.5vw,2rem) - clamp(2.5rem,5vw,4.5rem));display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 2.5rem;padding-top:1.25rem;border-top:1px solid #3f6677}
+  .sites p{margin:0;color:#cfdfe5}
+  .sites ul{display:flex;flex-wrap:wrap;gap:0 1.75rem}
   .suivre{display:grid;gap:.6rem}
   .suivre li{display:flex;align-items:center;gap:.5rem}
   .suivre span{flex:1;padding-right:1rem;line-height:1.3}

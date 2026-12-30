@@ -8,8 +8,11 @@
 //   {{livres nation}}        les livres de ce rayon, dans livres.txt
 //   {{publications}}         le choix des pages Facebook et Instagram
 //   {{villes}}               les églises à choisir sur le globe (gabarit/villes.html)
+//   {{site kenawe}}         l'adresse du site de ce centre ; voir CENTRES dans site.js
+//   {{visiter kenawe}}      son lien « Visiter le site »
 //   {{equipe}}               les pasteurs, par ville (gabarit/equipe.html)
 //   {{place}}                la dernière invitation, avant le pied de page (gabarit/place.html)
+import { CENTRES } from './site.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -100,9 +103,12 @@ export function galeries(src) {
     v.date ? `<time datetime="${v.date}">${jour(v.date)}</time>` : ''}</a></li>`;
 
   const morceau = nom => readFileSync(join(src, 'gabarit', `${nom}.html`), 'utf8').trim();
+  const centre = id => CENTRES.find(c => c.id === id) ?? (() => { throw new Error(`Centre inconnu : ${id}`); })();
   const faire = {
     villes: () => morceau('villes'),
     equipe: () => morceau('equipe'),
+    site: id => centre(id).site || `centres.html#${id}`,
+    visiter: id => (centre(id).site ? `<a class="visiter" href="${centre(id).site}">Visiter le site<span class="sr-only"> ${centre(id).nom}</span></a>` : ''),
     place: () => morceau('place'),
     filtres: () => Object.entries(FILTRES).filter(([f]) => videos.some(v => v.filtres.includes(f)))
       .map(([f, nom]) => `<button type="button" id="${f}" data-filtre="${f}" aria-pressed="false">${nom}</button>`).join(''),
