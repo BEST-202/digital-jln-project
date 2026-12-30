@@ -24,6 +24,10 @@ L'en-tête et le pied de page sont répétés dans chaque fichier : un changemen
 
 Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
 
+## Site mère et autres centres
+
+Chaque page mène à `jlnmission.org` (mention tout en haut et logo du pied de page) et aux sept autres centres. Les adresses sont dans `centres.json` : les corriger là, puis lancer `npm run centres`, qui les écrit dans toutes les pages. Le 29 décembre 2026, les sous-domaines sont prévus mais pas en ligne, sauf `aa.jlnmission.org` (Alliance Academy).
+
 ## Modifier
 
 - **Numéro WhatsApp** (`243999964995`) : `assets/js/formulaire.js`, le lien « Envoyer » de `devenir-partenaire.html`, `donner.html` et le pied de chaque page.
