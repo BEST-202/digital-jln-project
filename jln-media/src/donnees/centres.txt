@@ -1,0 +1,11 @@
+# Site mère et centres : clé | nom | rôle | adresse. Une adresse se change ici, puis npm run build la met à jour partout.
+# « mission » est le site mère. « media » est ce site-ci : son adresse donne aussi le dossier de la page 404, de .htaccess et des liens de partage. Il n'apparaît pas dans « Nos autres centres ».
+mission | JLN Mission | Mission Jésus Lumière des Nations | https://www.jlnmission.org/
+terresacree | Terre Sacrée | Église | https://www.jlnmission.org/terresacree/
+allogrossesse | Allô Grossesse | Couples et grossesse | https://www.jlnmission.org/allogrossesse/
+refugeamour | Refuge d’Amour | Centre d’aide | https://www.jlnmission.org/refugeamour/
+kenawe | Kenawe Éditions | Livres | https://www.jlnmission.org/kenawe/
+alliance | Alliance Academy | École biblique en ligne | https://aa.jlnmission.org/
+partenaire | JLN Partenaire | Soutien à la mission | https://www.jlnmission.org/partenaire/
+media | JLN Média | Centre de production | https://www.jlnmission.org/media/
+losambo | Losambo | Prière pour la nation | https://www.jlnmission.org/losambo/

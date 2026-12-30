@@ -1,0 +1,19 @@
+<!--
+titre: Vidéos · JLN Média
+description: Cultes, conventions, veillées, séminaires et entretiens : toutes les vidéos de Canal Mission, à regarder ici.
+-->
+<section class="tete">
+  <h1>Vidéos</h1>
+  <div class="tri" hidden>
+    <label class="sr" for="chercher">Chercher un thème, un orateur ou une année</label>
+    <input id="chercher" type="search" placeholder="Un thème, un orateur, une année" autocomplete="off">
+    <div class="filtres" role="group" aria-label="Choisir un programme"><button type="button" value="" aria-pressed="true">Tout</button>{{filtres}}</div>
+  </div>
+</section>
+<section class="videotheque">
+  <p class="compte" role="status"></p>
+  <ul class="grille">
+  {{videos}}
+  </ul>
+  <button class="bouton plus" type="button" hidden>Voir plus de vidéos</button>
+</section>

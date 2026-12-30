@@ -1,0 +1,77 @@
+# Une photo par ligne : fichier | galerie | légende | largeur | hauteur
+# Les fichiers sont dans src/public/assets/img/photos/. Galeries : atmo, alliance, matondo, cultes, nuits, trone, speciaux, vernissages.
+atmo-plaine | atmo | La plaine d’ATMO, la nuit | 1280 | 697
+atmo-direct-1 | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026 | 1280 | 720
+atmo-direct-2 | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026 | 1280 | 720
+atmo-scene | atmo | La scène d’ATMO | 1280 | 603
+atmo-direct-3 | atmo | Veillée d’Atmosphère (Atmo), 6 mars 2026 | 1280 | 720
+atmo-3 | atmo | La foule rassemblée pour ATMO | 1280 | 653
+atmo-4 | atmo | La prière dans la foule, à ATMO | 1280 | 688
+atmo-5 | atmo | ATMO, vu du ciel | 1280 | 671
+alliance-2026-cloture | alliance | La clôture du Sommet Alliance 2026 | 1280 | 853
+alliance-2026-orateur | alliance | Un orateur du Sommet Alliance 2026 | 1080 | 720
+alliance-2026-1 | alliance | Un orateur du Sommet Alliance 2026, au pupitre | 1170 | 966
+alliance-2026-3 | alliance | Une participante prend la parole | 1170 | 848
+alliance-2026-2 | alliance | Une session du matin, au Sommet Alliance 2026 | 1170 | 880
+alliance-2026-4 | alliance | Une session du soir, au Sommet Alliance 2026 | 1170 | 994
+alliance-2026-5 | alliance | Un échange entre deux orateurs | 1170 | 984
+alliance-2026-6 | alliance | La veillée d’Alliance | 1170 | 834
+alliance-1 | alliance | Une session du matin, au Sommet Alliance 2026 | 1170 | 1045
+alliance-2 | alliance | La remise d’un certificat, à la clôture du Sommet Alliance 2026 | 1170 | 1071
+matondo-consecration-groupe | matondo | Les personnes consacrées, avec leur certificat | 590 | 393
+matondo-consecration | matondo | Les personnes consacrées, dans la cour | 590 | 393
+matondo-consecration-cour | matondo | Le jour de la consécration | 393 | 590
+matondo-consecration-duo | matondo | Deux personnes consacrées | 393 | 590
+matondo-paris-levi | matondo | L’Apôtre Levi Kongolo à Paris | 1024 | 1280
+matondo-paris-predication | matondo | La prédication de l’Apôtre Levi Kongolo à Paris | 472 | 590
+matondo-2026-1 | matondo | L’assemblée pendant la Convention Matondo 2026 | 1170 | 931
+matondo-2026-2 | matondo | La Convention Matondo 2026, vue du fond de la salle | 1003 | 1280
+matondo-1 | matondo | Convention Matondo 2026 | 898 | 1280
+matondo-2 | matondo | Convention Matondo 2026, jour 3 | 894 | 1280
+matondo-3 | matondo | Convention Matondo 2026, jour 4 | 978 | 1280
+matondo-4 | matondo | Convention Matondo 2026 | 933 | 1280
+impact-1 | cultes | Culte d’Impact, 25 novembre 2026 | 1280 | 720
+impact-2 | cultes | Culte d’Impact, 28 octobre 2026 | 1280 | 720
+impact-4 | cultes | Culte d’Impact, 11 novembre 2026 | 1280 | 720
+impact-5 | cultes | Culte d’Impact, 16 septembre 2026 | 1280 | 720
+impact-6 | cultes | Culte d’Impact | 1280 | 720
+impact-7 | cultes | Culte d’Impact, 30 septembre 2026 | 1280 | 720
+impact-8 | cultes | Culte d’Impact, 14 octobre 2026 | 1280 | 720
+impact-9 | cultes | Culte d’Impact, 12 août 2026 | 1280 | 720
+impact-11 | cultes | Culte d’Impact, 19 août 2026 | 1280 | 720
+impact-12 | cultes | Culte d’Impact, 2 décembre 2026 | 1280 | 720
+decouvertes-1 | cultes | Culte des Découvertes, 29 novembre 2026 | 1280 | 720
+decouvertes-2 | cultes | Culte des Découvertes, 21 juin 2026 | 1280 | 720
+decouvertes-3 | cultes | Culte des Découvertes, 6 décembre 2026 | 1280 | 720
+decouvertes-4 | cultes | Culte des Découvertes, 25 octobre 2026 | 1280 | 720
+nuits-1 | nuits | Nuit des trésors, 23 octobre 2026 | 1280 | 720
+nuits-2 | nuits | Nuit des réponses, 19 juin 2026 | 1280 | 720
+nuits-3 | nuits | Nuit des réponses, 19 juin 2026 | 1280 | 720
+nuits-4 | nuits | Nuit des réponses | 1280 | 720
+nuits-5 | nuits | Veillée pascale, 10 avril 2026 | 1280 | 720
+nuits-6 | nuits | Nuit de la traversée, 31 décembre 2025 | 1280 | 720
+nuits-7 | nuits | Metamorphoo 2025, Veillée d’Atmosphère (Atmo) | 1280 | 720
+nuits-8 | nuits | Metamorphoo 2025, Veillée d’Atmosphère (Atmo) | 1280 | 720
+nuits-9 | nuits | Autorité 5, veillée de prière, 13 novembre 2026 | 1280 | 720
+trone-2 | trone | Trône Blanc, 14 juin 2026 | 1280 | 720
+trone-3 | trone | Culte des Découvertes, Trône Blanc, 7 septembre 2025 | 1280 | 720
+trone-4 | trone | Culte des Découvertes, Trône Blanc, 7 septembre 2025 | 1280 | 720
+trone-5 | trone | Trône Blanc, clôture de la Retraite 30, 22 février 2026 | 1280 | 720
+trone-6 | trone | Trône Blanc, clôture de la Retraite 30, 22 février 2026 | 1280 | 720
+speciaux-1 | speciaux | Jeunesse Sacrée, 28 mars 2026 | 1280 | 720
+speciaux-2 | speciaux | Culte des Femmes Sacrées, 20 novembre 2026 | 1280 | 720
+speciaux-3 | speciaux | Culte de Connexion, 20 septembre 2026 | 1280 | 720
+speciaux-4 | speciaux | Culte de Connexion, 20 septembre 2026 | 1280 | 720
+speciaux-5 | speciaux | Culte chanté, spécial adoration, 13 septembre 2026 | 1280 | 720
+speciaux-6 | speciaux | Culte chanté, spécial adoration, 13 septembre 2026 | 1280 | 720
+speciaux-7 | speciaux | Dimanche bénédiction, 15 novembre 2026 | 1280 | 720
+speciaux-8 | speciaux | Soirée des couples, 10 octobre 2026 | 1280 | 720
+speciaux-9 | speciaux | Culte d’édification, 28 décembre 2025 | 1280 | 720
+home-library-1 | vernissages | L’Apôtre Levi Kongolo présente Alliance Home Library | 1080 | 720
+home-library-2 | vernissages | La dédicace, à la sortie officielle d’Alliance Home Library | 1080 | 720
+home-library-3 | vernissages | L’Apôtre Levi Kongolo dédicace un livre | 1080 | 720
+home-library-4 | vernissages | Un livre dédicacé | 1080 | 720
+publications-2 | vernissages | La séance de dédicace | 1080 | 720
+publications-3 | vernissages | La prière pendant la séance de dédicace | 1080 | 720
+publications-4 | vernissages | La séance de dédicace | 1080 | 720
+publications-5 | vernissages | La rencontre avec l’auteur | 1080 | 720

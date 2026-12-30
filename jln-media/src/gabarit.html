@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JLN Média">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{titre}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{ici}}assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{reference}}
+<meta name="theme-color" content="#08071a">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/polices/sofia-condensee.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{{base}}assets/css/site.css">
+</head>
+<body>
+{{icones}}
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="mere" href="{{mere}}">Un centre de <b>JLN Mission</b><svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  <a class="marque" href="{{accueil}}" aria-label="JLN Média, accueil"><svg aria-hidden="true"><use href="#i-jln"/></svg><span>Média</span></a>
+  <button class="bascule" type="button" aria-expanded="false" aria-controls="pages"><span class="sr">Menu</span><i></i></button>
+  <nav id="pages" aria-label="Pages du site">
+    <a href="{{base}}videos"{{ici-videos}}>Vidéos</a>
+    <a href="{{base}}photos"{{ici-photos}}>Photos</a>
+    <a href="{{base}}centre"{{ici-centre}}>Le centre</a>
+    <a class="bouton" href="https://www.youtube.com/@TERRESACREETV-CANALMISSION?sub_confirmation=1"><svg aria-hidden="true"><use href="#i-youtube"/></svg>S’abonner</a>
+  </nav>
+</header>
+<main id="contenu">
+{{page}}
+</main>
+<footer class="pied">
+  <a class="mission" href="{{mere}}"><svg aria-hidden="true"><use href="#i-jln"/></svg><span><b>JLN Mission</b>JLN Média est le centre de production de la Mission Jésus Lumière des Nations</span></a>
+  <ul class="reseaux">
+    <li><a href="https://www.youtube.com/@TERRESACREETV-CANALMISSION"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span class="sr">YouTube</span></a></li>
+    <li><a href="https://www.facebook.com/pasteurlevi"><svg aria-hidden="true"><use href="#i-facebook"/></svg><span class="sr">Facebook</span></a></li>
+    <li><a href="https://www.tiktok.com/@levikongolo.officiel"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span class="sr">TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/levi_kongolo/"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="sr">Instagram</span></a></li>
+  </ul>
+  <nav class="centres" aria-labelledby="autres-centres">
+    <h2 id="autres-centres">Nos autres centres</h2>
+    <ul>
+      {{centres}}
+    </ul>
+  </nav>
+  <ul class="liens">
+    <li><a href="{{base}}videos">Vidéos</a></li>
+    <li><a href="{{base}}photos">Photos</a></li>
+    <li><a href="{{base}}centre">Le centre</a></li>
+    <li><a href="{{base}}centre#contact">Contact</a></li>
+  </ul>
+</footer>
+<script src="{{base}}assets/js/site.js"></script>
+</body>
+</html>
