@@ -23,9 +23,9 @@ Chaque page renvoie au site mère `jlnmission.org`, en haut et en bas, et aux se
 
 ## Mettre en ligne
 
-Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l’accueil s’ouvre, car les adresses n’ont pas « .html ».
+Le site se place dans le dossier `refugeamour` de `jlnmission.org` : `https://www.jlnmission.org/refugeamour/` (choix de BEST, 30 décembre 2026). Copier le contenu de `site/`, y compris `.htaccess` (fichier caché), dans ce dossier. Le zip livré contient déjà le dossier `refugeamour`.
 
-Adresse prévue : `refugeamour.jlnmission.org`. Les liens vers les autres centres mènent à des adresses prévues, qui ne marcheront qu’une fois ces sites en ligne ; seule `aa.jlnmission.org` (Alliance Academy) existe déjà, selon BEST.
+Pour changer de dossier, modifier `DOSSIER` dans `construire.py`, puis `npm run pages` : cela refait les pages, le `.htaccess`, la page introuvable et les adresses de partage. Les liens vers les autres centres mènent à leurs dossiers sur `jlnmission.org` et marcheront quand ils y seront ; Alliance Academy reste sur `aa.jlnmission.org`.
 
 ## Modifier
 
@@ -48,4 +48,3 @@ L’image d’ouverture de la page sur `missionjln.org` est générée (son fich
 
 - Numéro propre au centre : celui de JLN Mission est utilisé en attendant
 - Photos des actions (avec l’accord des personnes, et des tuteurs pour les enfants)
-- Adresse du site confirmée, puis `canonical`, `og:url` et `og:image`

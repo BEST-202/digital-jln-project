@@ -1,6 +1,6 @@
 """Fabrique les pages du site.
 
-  python3 construire.py                   écrit site/*.html
+  python3 construire.py                   écrit site/*.html et site/.htaccess
   python3 construire.py --apercu DOSSIER  écrit une copie du site dont les liens mènent aux aperçus
 """
 import re, shutil, sys
@@ -8,14 +8,16 @@ from pathlib import Path
 
 # ---- Site mère et autres centres : toutes les adresses se changent ici. ----
 MERE = 'https://www.jlnmission.org'
-CENTRES = [  # nom, adresse prévue, aperçu (None : l'adresse existe déjà)
-    ('Terre Sacrée', 'https://terresacree.jlnmission.org', 'https://claude.ai/artifact/97YvVusYYsq4P1CKoxBE2b'),
-    ('Allô Grossesse', 'https://allogrossesse.jlnmission.org', 'https://claude.ai/artifact/21RpHYXnC1gXab8iD7nGuq'),
-    ('Kenawe Éditions', 'https://kenawe.jlnmission.org', 'https://claude.ai/artifact/1x8Cy8MY7KRED8NdDVV5ri'),
+DOSSIER = '/refugeamour/'  # la place de ce site sur le site mère, avec une barre au début et à la fin
+SITE = MERE + DOSSIER
+CENTRES = [  # nom, adresse, aperçu (None : l'adresse existe déjà)
+    ('Terre Sacrée', MERE + '/terresacree/', 'https://claude.ai/artifact/97YvVusYYsq4P1CKoxBE2b'),
+    ('Allô Grossesse', MERE + '/allogrossesse/', 'https://claude.ai/artifact/21RpHYXnC1gXab8iD7nGuq'),
+    ('Kenawe Éditions', MERE + '/kenawe/', 'https://claude.ai/artifact/1x8Cy8MY7KRED8NdDVV5ri'),
     ('Alliance Academy', 'https://aa.jlnmission.org', None),
-    ('JLN Partenaire', 'https://partenaire.jlnmission.org', 'https://claude.ai/artifact/Uinp1BK4WkVzJciJkHVY7t'),
-    ('JLN Média', 'https://media.jlnmission.org', 'https://claude.ai/artifact/JgyKrj85UPE6kiyBz2xr3B'),
-    ('Losambo', 'https://losambo.jlnmission.org', 'https://claude.ai/artifact/WQECnE1u5252gg56cNKABx'),
+    ('JLN Partenaire', MERE + '/partenaire/', 'https://claude.ai/artifact/Uinp1BK4WkVzJciJkHVY7t'),
+    ('JLN Média', MERE + '/media/', 'https://claude.ai/artifact/JgyKrj85UPE6kiyBz2xr3B'),
+    ('Losambo', MERE + '/losambo/', 'https://claude.ai/artifact/WQECnE1u5252gg56cNKABx'),
 ]
 MERE_APERCU = 'https://claude.ai/artifact/6UJXWtURtr2j87EHzfzfE9'
 # -----------------------------------------------------------------------------
@@ -28,6 +30,32 @@ if APERCU:
     CENTRES = [(n, a or u, a) for n, u, a in CENTRES]
 RECHERCHE = ('Aperçu du site vitrine de Refuge d’Amour, centre d’aide de la Mission Jésus Lumière des Nations. On y découvre ses actions, '
     'les façons d’aider, et un formulaire qui prépare un message WhatsApp. Pages bordeaux et pétrole, logo en cœur, photos de mains dans une forme de maison.')
+
+
+HTACCESS = f"""# Écrit par construire.py : ne pas modifier ici.
+ErrorDocument 404 {DOSSIER}404.html
+RewriteEngine On
+
+# Forcer HTTPS
+RewriteCond %{{HTTPS}} off
+RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [L,R=301]
+
+# Adresses sans « .html » : {DOSSIER}contact.html mène à {DOSSIER}contact.
+RewriteCond %{{THE_REQUEST}} /index\\.html[\\s?]
+RewriteRule ^index\\.html$ {DOSSIER} [L,R=301]
+RewriteCond %{{THE_REQUEST}} \\.html[\\s?]
+RewriteCond %{{REQUEST_FILENAME}} -f
+RewriteRule ^(?!404\\.)([^/]+)\\.html$ {DOSSIER}$1 [L,R=301]
+# Une barre à la fin : {DOSSIER}contact/ mène à {DOSSIER}contact.
+RewriteCond %{{DOCUMENT_ROOT}}{DOSSIER}$1.html -f
+RewriteRule ^([^/.]+)/$ {DOSSIER}$1 [L,R=301]
+
+# {DOSSIER}contact affiche le fichier contact.html. À garder en dernier.
+RewriteCond %{{REQUEST_FILENAME}}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
+"""
+if not APERCU:
+    (RACINE / '.htaccess').write_text(HTACCESS, encoding='utf-8')
 
 
 def ecrire(f, html):
@@ -44,7 +72,9 @@ def ecrire(f, html):
 FL='<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 def page(f,titre,desc,main,js='',cur=''):
     c=lambda k:' aria-current="page"' if k==cur else ''
-    robots='<meta name="robots" content="noindex">\n<base href="/">\n' if f=='404' else ''
+    robots=f'<meta name="robots" content="noindex">\n<base href="{DOSSIER}">\n' if f=='404' else ''
+    adresse = SITE + ('' if f=='index' else f)
+    partage = '' if f=='404' else f'<link rel="canonical" href="{adresse}">\n<meta property="og:url" content="{adresse}">\n<meta property="og:image" content="{SITE}assets/img/partage.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
     centres='\n'.join(f'      <li><a href="{u}">{n}</a></li>' for n,u,_ in CENTRES)
     ecrire(f,f'''<!DOCTYPE html>
 <html lang="fr">
@@ -58,7 +88,7 @@ def page(f,titre,desc,main,js='',cur=''):
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#64101f">
+{partage}<meta name="theme-color" content="#64101f">
 <link rel="icon" href="assets/img/icone.svg">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
 <link rel="preload" href="assets/polices/marcellus.woff2" as="font" type="font/woff2" crossorigin>
