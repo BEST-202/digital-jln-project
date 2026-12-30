@@ -29,13 +29,15 @@ Parcours : quatre accès sur l'ouverture, des raccourcis en haut des pages longu
 
 ## Mettre en ligne
 
-Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à la racine du domaine ou du sous-domaine. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
+Adresse prévue : `https://www.jlnmission.org/losambo/`. Déposer le dossier `losambo/` du zip, y compris `.htaccess` (fichier caché), à la racine de jlnmission.org. Sans `.htaccess`, seul l'accueil s'ouvre, car les adresses n'ont pas « .html ».
+
+Pour changer de dossier : `centres.mjs` puis `npm run centres`, `site/.htaccess`, et les liens de `site/404.html`.
 
 ## Modifier
 
 - **Ajouter une rencontre** : copier une `<section>` dans `activites.html`, et la ligne correspondante dans `index.html`. Les photos se rangent seules ; mettre `class="h"` sur une photo en hauteur.
 - **Numéro** : il est écrit sur chaque page (`+243823067344` et la forme avec espaces).
-- **Adresses des centres et du site mère** : dans `centres.mjs`, à un seul endroit, puis `npm run centres` les écrit dans les six pages.
+- **Adresses de Losambo, des centres et du site mère** : dans `centres.mjs`, à un seul endroit, puis `npm run centres` les écrit dans les six pages.
 - **Styles** : Tailwind CSS 4, dans `styles/site.css`, puis `npm install` et `npm run styles`.
 
 ## Sources
@@ -52,6 +54,5 @@ Téléverser le contenu de `site/`, y compris `.htaccess` (fichier caché), à l
 
 ## À compléter avec l'équipe
 
-- Adresse du site, puis `canonical`, `og:url`, `og:image` (`assets/img/partage.jpg` est prête) et plan du site
 - Confirmation du numéro et du lieu de rencontre, prochaine rencontre
 - Vidéos à lire dans le site
