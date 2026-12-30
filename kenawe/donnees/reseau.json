@@ -1,0 +1,12 @@
+{
+  "mere": { "nom": "JLN Mission", "url": "https://www.jlnmission.org" },
+  "centres": [
+    { "nom": "Terre Sacrée", "url": "https://terresacree.jlnmission.org" },
+    { "nom": "Allô Grossesse", "url": "https://allogrossesse.jlnmission.org" },
+    { "nom": "Refuge d’Amour", "url": "https://refugeamour.jlnmission.org" },
+    { "nom": "Alliance Academy", "url": "https://aa.jlnmission.org" },
+    { "nom": "JLN Partenaire", "url": "https://partenaire.jlnmission.org" },
+    { "nom": "JLN Média", "url": "https://media.jlnmission.org" },
+    { "nom": "Losambo", "url": "https://losambo.jlnmission.org" }
+  ]
+}

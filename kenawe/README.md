@@ -16,6 +16,7 @@ Les pages sont fabriquées : ne pas les corriger à la main dans `site/`.
 
 - **Un livre** : une ligne dans `donnees/livres.json`, et deux couvertures à plat dans `site/assets/img/livres/` (`id.webp` en 640 × 960, `id-320.webp` en 320 × 480). `couleur` est le fond de la page ; il porte du texte blanc.
 - **Textes, menu, numéro WhatsApp** : `construire.mjs`.
+- **Adresses de JLN Mission et des autres centres** : `donnees/reseau.json`, le seul endroit où elles sont écrites.
 - **Styles** : Tailwind CSS 4, dans `styles/site.css`.
 - Puis `npm install` et `npm run build`.
 
@@ -40,4 +41,5 @@ Ajout de notre part : « La prière accompagne le suivi médical, elle ne le rem
 - Le titre « L'administration dans l'Église », écrit ainsi sur la couverture ; le catalogue dit « de l'Église ».
 - Le dos de « Je m'oppose au divorce » porte « Je m'oppose au mariage » sur l'image du livre.
 - « Pouvoir invisible des femmes des serviteurs de Dieu » (David Kalonji Kabunga), édité par Kenawe selon Amazon, et « 1000 prières pour ma nation », en vente sur Eglise Shop : absents du catalogue.
-- L'adresse du site. Ensuite, mettre une adresse complète dans `og:image` et ajouter `canonical` et le plan du site.
+- Les adresses en `.jlnmission.org` des centres : prévues, pas encore en ligne, sauf Alliance Academy (`aa.jlnmission.org`).
+- L'adresse du site, prévue à `kenawe.jlnmission.org`. Ensuite, mettre une adresse complète dans `og:image` et ajouter `canonical` et le plan du site.

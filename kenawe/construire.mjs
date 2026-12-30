@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 const lire = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const livres = lire('donnees/livres.json');
 const logo = lire('donnees/logo.json');
+const { mere, centres } = lire('donnees/reseau.json'); // adresses de JLN Mission et des autres centres
 const parId = Object.fromEntries(livres.map(l => [l.id, l]));
 const NUMERO = '243999964995', NUMERO_LU = '+243 999 964 995';
 
@@ -36,6 +37,8 @@ const pages = ['540 219 767 195 553 467 326 482', '761 254 811 259 591 537 374 5
 const symbole = `<g class="feuilles">${pages.map((p, i) => `<polygon style="--i:${i}" points="${p}"/>`).join('')}</g><path d="${logo.K}"/>`;
 const marque = `<svg class="logo" viewBox="200 190 1900 570" role="img" aria-label="Kenawe Édition">${symbole}<g transform="translate(506 -1237) scale(2)"><path d="${logo.mot}"/></g></svg>`;
 
+const jln = `<svg class="jln" viewBox="66 62 380 320" aria-hidden="true"><path d="M94 62H163V132H94ZM66 274H143C143 295 149 312 163 312V382H155C105 382 66 345 66 290ZM177.500 62H247.500V290C247.500 335 222 370 177.500 380ZM262 312H360.500V382H213C240 364 256 340 262 312ZM262 98L375.500 198V62H445.500V382H375.500V292L262 191Z"/></svg>`;
+
 const img = (l, o = {}) => `<img src="${o.r || ''}assets/img/livres/${l.id}${o.petit ? '-320' : ''}.webp" ${o.petit ? 'width="320" height="480"' : 'width="640" height="960"'} alt="${o.alt ?? ''}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 const lien = (l, r = '') => `${r}livres/${l.id}.html`;
 const photo = (n, alt, o = {}) => `<img src="${o.r || ''}assets/img/photos/${n}.webp" alt="${e(alt)}" width="${o.w || 1080}" height="${o.h || 720}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
@@ -64,6 +67,7 @@ function page({ fichier, titre, description, corps, r = '', classe = '', couleur
 <body class="${classe}" style="--c:${couleur}" data-racine="${r}">
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header class="haut">
+  <a class="mere" href="${mere.url}">${jln}Un centre de ${mere.nom}</a>
   <a class="marque" href="${r}index.html"${ici === 'index' ? ' aria-current="page"' : ''}>${marque}</a>
   <a class="panier" href="${r}commander.html"${ici === 'commander' ? ' aria-current="page"' : ''}>Commander<span class="nombre" hidden></span></a>
   <button type="button" class="ouvrir" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
@@ -82,7 +86,11 @@ ${corps}
     <p>Centre rédactionnel et éditorial de la mission Jésus Lumière des Nations.</p>
   </div>
   <nav aria-label="Rayons">${rayons.map(y => `<a href="${r}livres.html#${y.id}">${y.nom}</a>`).join('')}</nav>
-  <nav aria-label="Contact"><a href="${wa('Bonjour Kenawe Éditions, ')}">WhatsApp ${NUMERO_LU.replace(/ /g, '\u00a0')}</a><a href="${r}commander.html">Commander</a><a href="${r}maison.html">La maison</a><a href="https://www.jlnmission.org">jlnmission.org</a></nav>
+  <nav aria-label="Contact"><a href="${wa('Bonjour Kenawe Éditions, ')}">WhatsApp ${NUMERO_LU.replace(/ /g, '\u00a0')}</a><a href="${r}commander.html">Commander</a><a href="${r}maison.html">La maison</a></nav>
+  <div class="reseau">
+    <a class="vers-mere" href="${mere.url}">${jln}<span>Un centre de ${mere.nom}<small>${mere.url.replace('https://www.', '')}</small></span></a>
+    <nav aria-labelledby="centres"><h2 id="centres">Nos autres centres</h2><ul>${centres.map(c => `<li><a href="${c.url}">${c.nom}</a></li>`).join('')}</ul></nav>
+  </div>
 </footer>
 <script src="${r}assets/js/site.js" defer></script>
 </body>

@@ -54,10 +54,15 @@
   .bouton.contour:hover { background: var(--color-galet); }
 
   /* En-tête */
-  .haut { @apply fixed inset-x-0 top-0 z-40 flex items-center text-white; gap: .5rem 2.25rem; padding: 1.1rem var(--marge); view-transition-name: haut; transition: padding .3s var(--ease-page), background-color .3s; }
+  .haut { @apply fixed inset-x-0 top-0 z-40 flex flex-wrap items-center text-white; gap: .5rem 2.25rem; padding: 1.1rem var(--marge); view-transition-name: haut; transition: padding .3s var(--ease-page), background-color .3s; }
   .haut.bas { background: var(--c); padding-block: .55rem; }
   .clair .haut { @apply bg-white text-encre; }
   .surphoto .haut.bas { @apply bg-encre; }
+  /* Vers le site mère : visible en haut de page, replié dès qu'on descend */
+  .haut .mere { @apply flex items-center overflow-hidden; flex: 0 0 100%; gap: .55rem; height: 2.75rem; margin-block: -.9rem -.35rem; font-size: 1rem; opacity: .85; transition: height .3s var(--ease-page), margin .3s var(--ease-page), opacity .2s; }
+  .haut .mere:hover { opacity: 1; text-decoration: underline; }
+  .haut.bas .mere { height: 0; margin-block: 0 -.5rem; opacity: 0; visibility: hidden; }
+  .jln { height: 1.05rem; width: auto; fill: currentColor; flex: none; }
   .marque { @apply block; margin-right: auto; }
   .logo { height: 3.2rem; width: auto; fill: currentColor; overflow: visible; transition: height .3s var(--ease-page); }
   .bas .logo { height: 2.6rem; }
@@ -93,7 +98,7 @@
   .livre::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, rgb(255 255 255 / .2) 0 .8%, rgb(0 0 0 / .18) 2.6%, rgb(255 255 255 / .12) 4.2%, transparent 7%); }
 
   /* Ouverture : les livres s'écartent comme les pages du K */
-  .ouverture { @apply relative grid overflow-hidden text-white; background: var(--c); min-height: min(100svh, 62rem); padding: 7.5rem var(--marge) 2rem; --l: min(25vw, 36svh, 22rem); grid-template: 1fr auto / minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
+  .ouverture { @apply relative grid overflow-hidden text-white; background: var(--c); min-height: min(100svh, 62rem); padding: 9rem var(--marge) 2rem; --l: min(25vw, 36svh, 22rem); grid-template: 1fr auto / minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
   .mots { align-self: center; }
   .mots h1 span { display: block; animation: monter .8s var(--ease-page) both; }
   .mots h1 span + span { animation-delay: .12s; }
@@ -109,7 +114,7 @@
   .legende { @apply inline-flex items-center; min-height: 2.75rem; font-family: var(--font-titre); font-size: 1.35rem; line-height: 1.15; }
   .pause { min-height: 2.75rem; margin-left: auto; font-size: 1.05rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
   @media (width < 52rem) {
-    .ouverture { --l: min(44vw, 19svh); grid-template: auto 1fr auto / minmax(0, 1fr); padding-top: 6.2rem; padding-bottom: 1.25rem; gap: 1.75rem; min-height: 100svh; }
+    .ouverture { --l: min(44vw, 16svh); grid-template: auto 1fr auto / minmax(0, 1fr); padding-top: 7.7rem; padding-bottom: 1.25rem; gap: 1.75rem; min-height: 100svh; }
     .mots h1 { font-size: clamp(2.2rem, 10.4vw, 3.6rem); }
     .mots p { margin: .9rem 0 1.25rem; font-size: 1.15rem; }
     .eventail { margin-left: 13vw; }
@@ -174,7 +179,7 @@
   @media (width >= 60rem) { .dedicaces { grid-template-columns: 1.5fr 1fr; } .dedicaces .bloc { padding-left: clamp(2rem, 4vw, 4rem); } .grande { max-height: 40rem; } }
 
   /* Catalogue */
-  .entree { @apply flex flex-wrap items-end justify-between; gap: 1.5rem 3rem; padding: 8.5rem var(--marge) 1.75rem; }
+  .entree { @apply flex flex-wrap items-end justify-between; gap: 1.5rem 3rem; padding: 10rem var(--marge) 1.75rem; }
   .entree h1 { font-size: clamp(3rem, 2rem + 5vw, 6.2rem); }
   .recherche { flex: 0 1 26rem; font-weight: 500; }
   .recherche input { width: 100%; min-height: 3.2rem; font-size: 1.25rem; border-bottom: 2px solid var(--color-encre); background: none; }
@@ -198,7 +203,7 @@
   .vide { padding: 2rem var(--marge) 8rem; font-size: 1.35rem; }
 
   /* Page d'un livre */
-  .fiche { @apply grid items-center overflow-hidden text-white; background: var(--c); min-height: min(100svh, 60rem); padding: 7rem var(--marge) 4rem; gap: 2.5rem clamp(3rem, 7vw, 7rem); }
+  .fiche { @apply grid items-center overflow-hidden text-white; background: var(--c); min-height: min(100svh, 60rem); padding: 8.75rem var(--marge) 4rem; gap: 2.5rem clamp(3rem, 7vw, 7rem); }
   .scene { perspective: 1600px; display: grid; place-items: center; }
   .volume { --e: 2.4rem; position: relative; width: min(58vw, 38svh, 19rem); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -22deg)); transition: transform .5s var(--ease-page); }
   .volume img { view-transition-name: couverture; position: relative; width: 100%; border-radius: 2px 3px 3px 2px; }
@@ -279,6 +284,14 @@
   .pied nav a:hover { text-decoration: underline; }
   @media (width >= 34rem) { .pied { grid-template-columns: 1fr 1fr; } .pied > :first-child { grid-column: 1 / -1; } }
   @media (width >= 60rem) { .pied { grid-template-columns: 2fr 1fr 1fr; } .pied > :first-child { grid-column: auto; } }
+  .reseau { @apply grid; grid-column: 1 / -1; gap: 2rem 4rem; padding-top: 2.5rem; border-top: 1px solid rgb(255 255 255 / .22); }
+  .vers-mere { @apply flex items-center self-start; gap: 1.1rem; text-decoration: none; font-weight: 700; line-height: 1.3; }
+  .vers-mere:hover { text-decoration: underline; }
+  .vers-mere .jln { height: 3.4rem; }
+  .vers-mere small { display: block; font-size: 1rem; font-weight: 400; }
+  .reseau h2 { font-family: inherit; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+  .reseau ul { @apply flex flex-wrap; column-gap: 2rem; }
+  @media (width >= 60rem) { .reseau { grid-template-columns: 1fr 2fr; } }
 }
 
 @keyframes ouvrir { from { transform: rotate(-38deg) scaleX(.2); opacity: 0; } }
